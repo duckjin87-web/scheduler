@@ -459,6 +459,8 @@
   .vo-k{flex:1 1 0;min-width:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:7px 11px;}
   .vo-k span{font-size:11.5px;font-weight:700;color:var(--text-soft);overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;}
   .vo-k b{font-size:16px;font-weight:800;margin-left:auto;font-variant-numeric:tabular-nums;}
+  .vo-k b.vo-prod{color:var(--work);}
+  .vo-sup2 tr > :last-child{border-right:0;}
   .vo-k.wide{flex:1.75 1 0;} .vo-k.wide span{flex:none;}
   .vo-k small{font-size:11px;color:var(--text-soft);}
   .vo-k.bad{border-color:color-mix(in srgb, var(--urgent) 40%, var(--border));background:var(--urgent-soft);} .vo-k.bad span,.vo-k.bad b,.vo-k.bad small{color:var(--urgent);}
@@ -561,7 +563,9 @@
   .vo-wk td.xs{font-weight:700;color:var(--text);} .vo-wk td.xs .bad{color:var(--urgent);}
   .vo-wk td.sum small{display:inline;margin-left:2px;}
   .vo-wk th.wl .vo-wdel{margin-left:4px;}
-  .vo-wk th,.vo-wk td{border-bottom:1px solid var(--border);border-right:1px solid color-mix(in srgb, var(--border) 60%, transparent);padding:3px 5px;text-align:right;vertical-align:middle;}
+  .vo-wk,.vo-sup2{--vo-grid:color-mix(in srgb, var(--text) 13%, transparent);}   /* 표 안 옅은 실선 */
+  .vo-wk th,.vo-wk td{border-bottom:1px solid var(--vo-grid);border-right:1px solid var(--vo-grid);padding:3px 5px;text-align:right;vertical-align:middle;}
+  .vo-wk tr > :last-child{border-right:0;}
   .vo-wk thead th{background:var(--surface-3);font-size:11.5px;font-weight:700;color:var(--text-soft);text-align:center;padding:6px 5px;}
   .vo-wk thead th b{color:var(--text);}
   .vo-wk thead th.wl{text-align:left;color:var(--text);font-weight:800;font-size:13px;}
@@ -630,9 +634,9 @@
   /* A-1 자재 한 장 표 */
   .vo-supw{overflow-x:auto;border:1px solid var(--border);border-radius:10px;}
   .vo-sup2{border-collapse:collapse;width:100%;min-width:1120px;font-size:12.5px;}
-  .vo-sup2 th{background:var(--surface-3);color:var(--text-soft);font-size:11px;font-weight:800;padding:6px 8px;text-align:right;white-space:nowrap;}
+  .vo-sup2 th{border-right:1px solid var(--vo-grid);background:var(--surface-3);color:var(--text-soft);font-size:11px;font-weight:800;padding:6px 8px;text-align:right;white-space:nowrap;}
   .vo-sup2 th small{display:block;font-weight:600;font-size:10px;color:var(--text-faint);}
-  .vo-sup2 td{padding:6px 8px;border-top:1px solid var(--border);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--surface);}
+  .vo-sup2 td{padding:6px 8px;border-top:1px solid var(--vo-grid);border-right:1px solid var(--vo-grid);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--surface);}
   .vo-sup2 th:first-child,.vo-sup2 td:first-child{text-align:left;position:sticky;left:0;z-index:1;}
   .vo-sup2 th:first-child{background:var(--surface-3);}
   .vo-sup2 td small{display:block;font-size:10.5px;color:var(--text-faint);font-weight:500;}
@@ -2446,7 +2450,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-11-26 · 변동형 사내이동 D+2 · 긴급이동 D+1";
+const APP_VERSION = "2026-11-30 · 변동형 생산 누계 KPI · 표 격자선";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -3717,7 +3721,8 @@ function vorCalc(v) {
     cum += x.act != null ? x.act : x.req; if (!overAt && v.po && cum > v.po) overAt = d; });
   const excess = v.po ? Math.max(0, shipped + open - v.po) : 0, cc = voCons(v);
   const sup = v.sup.map((s) => voSupState(v, s, cc.out));
-  return { shipped, open, remain: v.po - shipped, need: v.po ? Math.max(0, v.po - shipped - open) : 0, excess, overAt, lateN, lateMax, sup, cons: cc.out, auto: cc.auto, capd: cc.capd, capShort: cc.capShort, basis: cc.basis, fg: v.prodOn ? voFgAt(v, today) : null,
+  let produced = 0; Object.keys(v.prod || {}).forEach((d) => { if (d <= today) produced += v.prod[d]; });   // 생산 누계: 오늘까지 실적만
+  return { shipped, produced, open, remain: v.po - shipped, need: v.po ? Math.max(0, v.po - shipped - open) : 0, excess, overAt, lateN, lateMax, sup, cons: cc.out, auto: cc.auto, capd: cc.capd, capShort: cc.capShort, basis: cc.basis, fg: v.prodOn ? voFgAt(v, today) : null,
     pct: v.po ? Math.min(100, (shipped / v.po) * 100) : 0 };
 }
 function vorLog(v, text) { v.log = [...(v.log || []), { at: Date.now(), text }].slice(-80); }
@@ -3811,6 +3816,7 @@ function vorDetailHtml(v) {
   const kv = (n, dp = 0) => `data-n="${n}" data-dp="${dp}"`;
   h += `<div class="vo-kpis${A ? " vo-anim" : ""}">
     <div class="vo-k"><span>총 발주</span><b ${A ? kv(v.po) : ""}>${v.po ? voF(v.po) : "—"}</b></div>
+    ${v.prodOn ? `<div class="vo-k" title="오늘까지 생산 실적 합계 (내일 이후 생산 계획은 빼고 셈)${v.fgOpen ? ` · 시작 완제품 재고 ${voF(v.fgOpen)} 별도` : ""}"><span>생산 누계</span><b class="vo-prod" ${A ? kv(c.produced) : ""}>${voF(c.produced)}</b></div>` : ""}
     <div class="vo-k"><span>출고 누계</span><b class="vo-ok" ${A ? kv(c.shipped) : ""}>${voF(c.shipped)}</b><small>${v.po ? c.pct.toFixed(1) + "%" : ""}</small></div>
     <div class="vo-k"><span>발주 잔량</span><b ${A && v.po ? kv(c.remain) : ""}>${v.po ? voF(c.remain) : "—"}</b></div>
     <div class="vo-k wide" title="요청은 받았고 아직 안 나간 수량 · 요청 필요 = 총 발주 − 출고 누계 − 출고요청(미출고)"><span>출고요청 반영</span><b ${A ? kv(c.open) : ""}>${voF(c.open)}</b>${v.po ? `<small class="${c.need > 0 ? "" : "vo-ok"}">요청 필요 ${voF(c.need)}</small>` : ""}</div>
