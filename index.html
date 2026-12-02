@@ -486,6 +486,7 @@
   .vo-editbtn{border:1px dashed var(--border-strong);background:transparent;color:var(--work);font:inherit;font-size:12px;font-weight:800;border-radius:8px;padding:3px 10px;cursor:pointer;}
   .vo-editbtn.on{border-style:solid;background:var(--work-soft);}
   .vo-fields{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}
+  .vo-fields .vo-span2{grid-column:span 2;} .vo-prodset .vo-sw button{white-space:nowrap;}
   .vo-prodset .vo-sw{display:inline-flex;gap:2px;background:var(--surface-2);border-radius:8px;padding:2px;margin-top:3px;align-self:flex-start;}
   .vo-sw button,.vo-via button{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:700;color:var(--text-soft);border-radius:6px;padding:3px 10px;cursor:pointer;}
   .vo-sw button.on,.vo-via button.on{background:var(--surface);color:var(--work);box-shadow:var(--shadow);}
@@ -2450,7 +2451,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-11-30 · 변동형 생산 누계 KPI · 표 격자선";
+const APP_VERSION = "2026-12-02 · 변동형 생산 누계에 시작 재고 포함 · 예상 생산 기본 끔 · KPI 순서";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -2918,7 +2919,7 @@ const Store = (() => {
     const prod = {}; if (v.prod && typeof v.prod === "object") Object.keys(v.prod).forEach((d) => { const q = Math.round(n(v.prod[d])); if (q && okD(d)) prod[d] = q; });
     return { id, item: str(v.item).trim() || "새 품목", client: str(v.client).trim(), po: Math.round(n(v.po)), before: Math.round(n(v.before)), plt: Math.round(n(v.plt)),
       maker: str(v.maker).trim(), fillG: n(v.fillG), sat: !!v.sat, done: !!v.done, note: str(v.note), days, sup,
-      prodOn: !!v.prodOn, fgOpen: Math.round(n(v.fgOpen)), prod, capa: Math.round(n(v.capa)),
+      prodOn: !!v.prodOn, fgOpen: Math.round(n(v.fgOpen)), prod, capa: Math.round(n(v.capa)), est: ["req", "capa"].includes(v.est) ? v.est : "none",
       rounds: (Array.isArray(v.rounds) ? v.rounds : []).filter(Boolean).map((r) => ({ id: str(r.id) || uid(), no: str(r.no), at: r.at || null, src: str(r.src), from: r.from || null, to: r.to || null,
         add: +r.add || 0, chg: +r.chg || 0, del: +r.del || 0, delta: +r.delta || 0, sum: +r.sum || 0 })),
       log: (Array.isArray(v.log) ? v.log : []).filter((x) => x && x.text).map((x) => ({ at: +x.at || Date.now(), text: str(x.text) })).slice(-80),
@@ -3633,17 +3634,23 @@ const voArr = (v, s, d) => voAddWork(v, d, VO_LAG[voViaAt(s, d)] || 0);
 function voInList(v, s) { return Object.keys(s.in).map((d) => ({ d, a: voArr(v, s, d), q: s.in[d], via: voViaAt(s, d) })).sort((x, y) => x.a.localeCompare(y.a) || x.d.localeCompare(y.d)); }
 function voInEff(v, s) { const o = {}; voInList(v, s).forEach((r) => { o[r.a] = (o[r.a] || 0) + r.q; }); return o; }
 function voCons(v) {
-  const today = todayStr(), out = {}, auto = {}, capd = {}, ps = v.prodOn ? voProdStart(v) : null, cap = v.prodOn ? v.capa || 0 : 0;
+  const today = todayStr(), out = {}, auto = {}, capd = {}, ps = v.prodOn ? voProdStart(v) : null, est = v.est || "none", cap = v.prodOn && est === "capa" ? v.capa || 0 : 0;
   let capShort = null;
   Object.keys(v.days).forEach((d) => { if (ps && d >= ps) return; const x = v.days[d], q = x.act != null ? x.act : x.req; if (q) out[d] = q; });
   if (!ps) return { out, auto, capd, capShort, basis: "ship" };
   Object.keys(v.prod).forEach((d) => { if (d <= today) out[d] = v.prod[d]; });
   const xt = v.days[today], todayOpen = xt && xt.act == null ? xt.req : 0;
   let fg = (voFgAt(v, today) || 0) - todayOpen;                                            // 오늘 나갈 요청도 완제품에서 먼저 뺌
-  if (fg < 0) { out[today] = (out[today] || 0) - fg; auto[today] = -fg; fg = 0; }
   const ship = (d) => { const x = v.days[d]; return x ? (x.act != null ? x.act : x.req) : 0; };
   const keys = [...new Set([...Object.keys(v.days), ...Object.keys(v.prod)])].filter((d) => d > today && d >= ps).sort();
-  if (!cap) {
+  if (est === "none" || (est === "capa" && !cap)) {
+    // 기본: 입력한 생산 계획만 투입으로 봄 (계획 없는 날은 생산 0) — 완제품이 모자라는 첫날만 알려 줌
+    if (fg < 0) capShort = today;
+    keys.forEach((d) => { const p = v.prod[d] || 0; if (p) { out[d] = p; fg += p; } fg -= ship(d); if (fg < 0 && !capShort) capShort = d; });
+    return { out, auto, capd, capShort, basis: "planOnly" };
+  }
+  if (fg < 0) { out[today] = (out[today] || 0) - fg; auto[today] = -fg; fg = 0; }
+  if (est === "req") {
     keys.forEach((d) => {
       const p = v.prod[d] || 0; if (p) { out[d] = p; fg += p; }
       fg -= ship(d);
@@ -3667,8 +3674,9 @@ function voCons(v) {
 // 투입 계산 기준을 사람 말로
 function voBasis(v, c) {
   if (!v.prodOn) return { short: "출고 요청 기준", long: "앞날 투입 = 출고 요청(실출고 입력분은 실출고) × 개당 투입량" };
-  if (v.capa) return { short: `생산 계획 → 없으면 일 capa ${voF(v.capa)}`, long: `앞날 투입 = 생산 계획 입력분, 계획 없는 작업일은 일 capa ${voF(v.capa)}ea씩 (받은 출고 요청을 다 만들 때까지 · 아직 요청 안 온 발주분은 미확보로 따로 봄)${v.sat ? " · 토요일 포함" : " · 토 · 일 · 공휴일 제외"}` };
-  return { short: "생산 계획 → 없으면 출고 요청만큼", long: "앞날 투입 = 생산 계획 입력분, 계획 없는 날은 그날 출고 요청 − 완제품 재고만큼 (일 capa를 넣으면 capa 기준으로 바뀜)" };
+  if ((v.est || "none") === "none" || (v.est === "capa" && !v.capa)) return { short: "입력한 생산 계획만", long: "앞날 투입 = 입력한 생산 계획만 (계획 없는 날은 생산 0으로 봄 · 미리 예상해서 잡지 않음). 기본 정보의 '계획 없는 날 예상 생산'에서 출고 요청만큼 / 일 capa로 바꿀 수 있음" };
+  if (v.est === "capa") return { short: `생산 계획 → 없으면 일 capa ${voF(v.capa)}`, long: `앞날 투입 = 생산 계획 입력분, 계획 없는 작업일은 일 capa ${voF(v.capa)}ea씩 (받은 출고 요청을 다 만들 때까지 · 아직 요청 안 온 발주분은 미확보로 따로 봄)${v.sat ? " · 토요일 포함" : " · 토 · 일 · 공휴일 제외"}` };
+  return { short: "생산 계획 → 없으면 출고 요청만큼", long: "앞날 투입 = 생산 계획 입력분, 계획 없는 날은 그날 출고 요청 − 완제품 재고만큼" };
 }
 // 완제품 재고 = 시작 재고 + 생산 − 실출고 (첫 생산일부터 그날까지) · 생산 기록 전이면 null
 function voFgAt(v, upTo) {
@@ -3721,7 +3729,7 @@ function vorCalc(v) {
     cum += x.act != null ? x.act : x.req; if (!overAt && v.po && cum > v.po) overAt = d; });
   const excess = v.po ? Math.max(0, shipped + open - v.po) : 0, cc = voCons(v);
   const sup = v.sup.map((s) => voSupState(v, s, cc.out));
-  let produced = 0; Object.keys(v.prod || {}).forEach((d) => { if (d <= today) produced += v.prod[d]; });   // 생산 누계: 오늘까지 실적만
+  let produced = v.prodOn ? v.fgOpen || 0 : 0; Object.keys(v.prod || {}).forEach((d) => { if (d <= today) produced += v.prod[d]; });   // 생산 누계: 시작 완제품 재고 + 오늘까지 생산 실적 (예정 제외)
   return { shipped, produced, open, remain: v.po - shipped, need: v.po ? Math.max(0, v.po - shipped - open) : 0, excess, overAt, lateN, lateMax, sup, cons: cc.out, auto: cc.auto, capd: cc.capd, capShort: cc.capShort, basis: cc.basis, fg: v.prodOn ? voFgAt(v, today) : null,
     pct: v.po ? Math.min(100, (shipped / v.po) * 100) : 0 };
 }
@@ -3792,7 +3800,7 @@ const voIn = (key, val, attrs = "") => `<input class="vo-in" data-vok="${key}" v
 function vorDetailHtml(v) {
   const c = vorCalc(v), id = v.id, today = todayStr(), maker = esc(voMaker(v));
   const k = (f) => `h:${id}:${f}`, ed = !!vo.edit[id];
-  const info = [v.client, v.po ? `총 발주 ${voF(v.po)}` : "총 발주 미입력", v.before ? `시작 전 출고 ${voF(v.before)}` : "", v.plt ? `PLT ${voF(v.plt)}ea` : "PLT 미입력", `배차 ${voMaker(v)}`, v.fillG ? `충전 ${voF(v.fillG, 2)}g` : "충전용량 미입력", v.prodOn ? (v.capa ? `일 capa ${voF(v.capa)}` : "생산 기록 사용") : ""].filter(Boolean);
+  const info = [v.client, v.po ? `총 발주 ${voF(v.po)}` : "총 발주 미입력", v.before ? `시작 전 출고 ${voF(v.before)}` : "", v.plt ? `PLT ${voF(v.plt)}ea` : "PLT 미입력", `배차 ${voMaker(v)}`, v.fillG ? `충전 ${voF(v.fillG, 2)}g` : "충전용량 미입력", v.prodOn ? (v.est === "capa" && v.capa ? `예상 생산 일 capa ${voF(v.capa)}` : v.est === "req" ? "예상 생산 요청만큼" : "생산 기록 사용") : ""].filter(Boolean);
   let h = `<div class="vo-head">
     <div class="vo-titlerow"><button type="button" class="vo-listbtn ${vo.list ? "on" : ""}" data-vo-list aria-expanded="${vo.list}" title="변동형 출고 건 목록 열기 · 닫기">${IC_LIST}<span>목록</span><b>${(Store.state.vorders || []).filter((x) => !x.done).length}</b></button>
       <input class="vo-in vo-title" data-vok="${k("item")}" value="${esc(v.item)}" placeholder="품목" aria-label="품목" autocomplete="off" />${v.done ? `<span class="vo-tag done">완료</span>` : ""}
@@ -3809,18 +3817,19 @@ function vorDetailHtml(v) {
       <label>충전용량 <small>g / ea</small>${voIn(k("fillG"), voF(v.fillG, 2), 'inputmode="decimal" placeholder="예: 3.5"')}</label>
       <label class="vo-prodset">생산 기록 <small>출고 전 생산분을 재고에 반영</small><span class="vo-sw"><button type="button" class="${v.prodOn ? "" : "on"}" data-vo-prod="${id}:0">안 씀</button><button type="button" class="${v.prodOn ? "on" : ""}" data-vo-prod="${id}:1">씀</button></span></label>
       ${v.prodOn ? `<label>시작 시 완제품 재고 <small>ea</small>${voIn(k("fgOpen"), voF(v.fgOpen), 'inputmode="numeric" placeholder="0"')}</label>
-      <label title="생산 계획을 안 넣은 작업일에 이만큼 생산한다고 보고 자재 투입 · 부족 시작 · 전망 최저를 계산">일 생산 capa <small>ea / 일 · 계획 없는 날 기준</small>${voIn(k("capa"), voF(v.capa), 'inputmode="numeric" placeholder="예: 12,000"')}</label>` : ""}
+      <label class="vo-prodset vo-span2" title="생산 계획을 안 넣은 날을 어떻게 볼지 — 자재 투입 · 부족 시작 · 전망 최저 계산에 쓰임">계획 없는 날 예상 생산 <small>기본: 안 함 (입력한 계획만)</small><span class="vo-sw">${[["none", "안 함"], ["req", "요청만큼"], ["capa", "일 capa"]].map(([m, l]) => `<button type="button" class="${(v.est || "none") === m ? "on" : ""}" data-vo-est="${id}:${m}">${l}</button>`).join("")}</span></label>
+      ${v.est === "capa" ? `<label title="생산 계획을 안 넣은 작업일에 이만큼 생산한다고 봄">일 생산 capa <small>ea / 일</small>${voIn(k("capa"), voF(v.capa), 'inputmode="numeric" placeholder="예: 12,000"')}</label>` : ""}` : ""}
     </div>` : ""}`;
   const shortS = c.sup.filter((x) => x.st === "short");
   const A = voA === "detail";
   const kv = (n, dp = 0) => `data-n="${n}" data-dp="${dp}"`;
   h += `<div class="vo-kpis${A ? " vo-anim" : ""}">
     <div class="vo-k"><span>총 발주</span><b ${A ? kv(v.po) : ""}>${v.po ? voF(v.po) : "—"}</b></div>
-    ${v.prodOn ? `<div class="vo-k" title="오늘까지 생산 실적 합계 (내일 이후 생산 계획은 빼고 셈)${v.fgOpen ? ` · 시작 완제품 재고 ${voF(v.fgOpen)} 별도` : ""}"><span>생산 누계</span><b class="vo-prod" ${A ? kv(c.produced) : ""}>${voF(c.produced)}</b></div>` : ""}
+    ${v.prodOn ? `<div class="vo-k" title="시작 완제품 재고${v.fgOpen ? ` ${voF(v.fgOpen)}` : ""} + 오늘까지 생산 실적 ${voF(c.produced - (v.fgOpen || 0))} (내일 이후 생산 계획은 빼고 셈)"><span>생산 누계</span><b class="vo-prod" ${A ? kv(c.produced) : ""}>${voF(c.produced)}</b></div>` : ""}
     <div class="vo-k"><span>출고 누계</span><b class="vo-ok" ${A ? kv(c.shipped) : ""}>${voF(c.shipped)}</b><small>${v.po ? c.pct.toFixed(1) + "%" : ""}</small></div>
+    ${v.prodOn ? `<div class="vo-k" title="시작 재고 + 생산 − 실출고 (첫 생산일부터 오늘까지)"><span>완제품 재고</span><b>${c.fg == null ? "—" : voF(c.fg)}</b><small>${c.fg == null ? "생산 입력 전" : "ea"}</small></div>` : ""}
     <div class="vo-k"><span>발주 잔량</span><b ${A && v.po ? kv(c.remain) : ""}>${v.po ? voF(c.remain) : "—"}</b></div>
     <div class="vo-k wide" title="요청은 받았고 아직 안 나간 수량 · 요청 필요 = 총 발주 − 출고 누계 − 출고요청(미출고)"><span>출고요청 반영</span><b ${A ? kv(c.open) : ""}>${voF(c.open)}</b>${v.po ? `<small class="${c.need > 0 ? "" : "vo-ok"}">요청 필요 ${voF(c.need)}</small>` : ""}</div>
-    ${v.prodOn ? `<div class="vo-k" title="시작 재고 + 생산 − 실출고 (첫 생산일부터 오늘까지)"><span>완제품 재고</span><b>${c.fg == null ? "—" : voF(c.fg)}</b><small>${c.fg == null ? "생산 입력 전" : "ea"}</small></div>` : ""}
     ${c.excess ? `<div class="vo-k bad" title="${c.overAt ? `${voMD(c.overAt)} 요청분부터 총 발주를 넘음 — 추가 PO 확인` : ""}"><span>요청 초과</span><b>${voF(c.excess)}</b><small>${c.overAt ? `${voMD(c.overAt)}~` : ""}</small></div>` : ""}
     ${c.lateN ? `<div class="vo-k bad" title="요청일이 지났는데 실출고 입력 없음"><span>실출고 미입력</span><b>${c.lateN}</b><small>건 · D+${c.lateMax}</small></div>` : ""}
     ${shortS.length ? `<button type="button" class="vo-k bad vo-kbtn" data-vo-jump="sup" title="${esc(shortS.map((x) => `${x.s.name} ${voMD(x.negAt)}`).join(", "))} — 눌러서 공급 · 재고로"><span>자재 부족 예상</span><b>${shortS.length}</b><small>${voMD(shortS.map((x) => x.negAt).sort()[0])}~</small></button>` : ""}
@@ -3926,7 +3935,7 @@ function vorSupplyHtml(v, c) {
   const rows = c.sup.slice().sort((a2, b2) => rank[a2.st] - rank[b2.st] || (a2.negAt || "9").localeCompare(b2.negAt || "9"));
   const hz = c.sup.reduce((m, x) => (x.hz > m ? x.hz : m), today);
   const tb = (lab, val, cls = "") => `<span class="vo-ft ${cls}"><small>${lab}</small><b>${val}</b></span>`, bs = voBasis(v, c);
-  return `<div class="vo-sec" id="vo-sup"><div class="vo-sech"><b>공급 · 재고</b><span class="muted">부족한 자재가 위로 · ${voMD(hz)}까지 계산</span><span class="vo-basis ${c.basis}" title="${esc(bs.long)}">투입 기준: ${esc(bs.short)}</span>${v.prodOn && !v.capa ? `<button type="button" class="vo-link" data-vo-edit="${id}">일 capa 넣기</button>` : ""}${c.capShort ? `<span class="vo-stag bad" title="일 capa로는 이 날 출고 요청을 맞추지 못해 모자란 만큼 더 생산한다고 보고 계산">capa 부족 ${voMD(c.capShort)}~</span>` : ""}${voHelp("sup")}<span class="vo-sp"></span><button type="button" class="btn-sub" data-vo-addmat="${id}">＋ 자재</button></div>
+  return `<div class="vo-sec" id="vo-sup"><div class="vo-sech"><b>공급 · 재고</b><span class="muted">부족한 자재가 위로 · ${voMD(hz)}까지 계산</span><span class="vo-basis ${c.basis}" title="${esc(bs.long)}">투입 기준: ${esc(bs.short)}</span>${v.prodOn ? `<button type="button" class="vo-link" data-vo-edit="${id}">예상 생산 설정</button>` : ""}${c.capShort ? (c.basis === "planOnly" ? `<span class="vo-stag warn" title="입력한 생산 계획(+완제품 재고)으로는 이 날 출고 요청을 못 맞춤 — 생산 계획을 넣으면 자재 투입에도 반영됨">생산 계획 부족 ${voMD(c.capShort)}~</span>` : `<span class="vo-stag bad" title="일 capa로는 이 날 출고 요청을 맞추지 못해 모자란 만큼 더 생산한다고 보고 계산">capa 부족 ${voMD(c.capShort)}~</span>`) : ""}${voHelp("sup")}<span class="vo-sp"></span><button type="button" class="btn-sub" data-vo-addmat="${id}">＋ 자재</button></div>
     ${voHelpBox("sup", `<b>오늘 재고</b> = 기초 + 입고 완료(오늘까지) − ${v.prodOn ? "(시작 완제품 재고 + 생산)" : "출고(첫 입고일부터)"} × 개당 투입량.<br>
       <b>부족 시작</b> = 오늘 재고에 입고 예정을 더하고 앞날 투입을 빼 가며 0 아래로 내려가는 첫날 · <b>전망 최저</b> = 그 기간 가장 낮은 재고. 둘 다 같은 투입 기준을 씁니다.<br>
       <b>투입 기준</b> — ${esc(bs.long)}.${v.prodOn ? "" : " 생산 기록을 켜고 일 capa를 넣으면 생산 기준으로 바뀝니다."}<br>
@@ -4226,6 +4235,8 @@ function vorClick(e) {
     if (p && p.then) p.then(() => toast("요청 문구를 복사했습니다 — 메일 · 메신저에 붙여넣으세요"), () => { sel(); toast("문구를 선택해 두었습니다 — Ctrl+C로 복사하세요"); });
     else { sel(); toast("문구를 선택해 두었습니다 — Ctrl+C로 복사하세요"); }
     return; }
+  const es = t.closest("[data-vo-est]"); if (es) { const [id, m] = es.dataset.voEst.split(":"); const v = vorClone(vorById(id)); if ((v.est || "none") === m) return;
+    vorLog(v, `계획 없는 날 예상 생산: ${{ none: "안 함", req: "요청만큼", capa: "일 capa" }[v.est || "none"]} → ${{ none: "안 함", req: "요청만큼", capa: "일 capa" }[m]}`); v.est = m; Store.saveVorder(v); return; }
   const pr = t.closest("[data-vo-prod]"); if (pr) { const [id, on] = pr.dataset.voProd.split(":"); const v = vorClone(vorById(id)); if (!!v.prodOn === (on === "1")) return;
     v.prodOn = on === "1"; vorLog(v, v.prodOn ? "생산 기록 사용 — 자재 투입을 생산 기준으로" : "생산 기록 끔 — 자재 투입을 출고 기준으로"); Store.saveVorder(v);
     toast(v.prodOn ? "생산 줄을 켰습니다 — 자재 투입을 생산 수량 기준으로 계산합니다" : "생산 줄을 껐습니다 — 자재 투입을 출고 수량 기준으로 계산합니다 (입력한 생산 기록은 남아 있음)"); return; }
