@@ -443,6 +443,38 @@
     .vo-stick .vo-editbtn{flex:none;padding:2px 8px;}
     .vo-stick .vo-kpis{display:flex;overflow-x:auto;scrollbar-width:none;} .vo-stick .vo-k{flex:0 0 auto;} }
   .vo-stick .vo-head{margin-bottom:8px;} .vo-stick .vo-kpis{margin-bottom:0;}
+  /* 생산 역산 계산기 */
+  .vo-calc{border:1px solid var(--work-line, var(--border));background:var(--surface);border-radius:12px;padding:12px 14px;margin:0 0 14px;display:flex;flex-direction:column;gap:10px;}
+  .vo-calch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;} .vo-calch b{font-size:15px;} .vo-calch .muted{font-size:12.5px;}
+  .vo-cin{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:flex-end;}
+  .vo-cf{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:800;color:var(--text-soft);}
+  .vo-cf .lab small{font-weight:600;color:var(--text-faint);}
+  .vo-cf .vo-in{border-color:var(--border);background:var(--surface-2);font-size:14px;font-weight:700;width:130px;}
+  .vo-cf input[type=date].vo-in{width:150px;}
+  .vo-cf .vo-sw{display:inline-flex;gap:2px;background:var(--surface-2);border-radius:8px;padding:2px;}
+  .vo-cf .vo-sw button{border:0;background:transparent;border-radius:6px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:800;color:var(--text-soft);cursor:pointer;white-space:nowrap;}
+  .vo-cf .vo-sw button.on{background:var(--surface);color:var(--work);box-shadow:0 1px 2px rgba(0,0,0,.08);}
+  .vo-cf .vo-sw button small{font-weight:600;color:var(--text-faint);margin-left:2px;}
+  .vo-cerr,.vo-cwarn{font-size:13px;font-weight:700;color:var(--high);background:var(--high-soft);border-radius:8px;padding:6px 10px;}
+  .vo-cres{display:flex;flex-direction:column;gap:9px;}
+  .vo-csum{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--text-soft);border-radius:9px;padding:7px 12px;background:var(--surface-2);}
+  .vo-csum b{font-size:15.5px;color:var(--text);font-variant-numeric:tabular-nums;}
+  .vo-csum.bad{background:var(--urgent-soft);} .vo-csum.bad b{color:var(--urgent);} .vo-csum.warn{background:var(--high-soft);}
+  .vo-cg{display:grid;grid-template-columns:150px minmax(0,1fr) 230px;gap:5px 10px;align-items:center;font-size:12.5px;}
+  .vo-cg > em{font-style:normal;font-weight:800;font-size:12.5px;line-height:1.35;} .vo-cg > em.bad{color:var(--urgent);}
+  .vo-cg .axis{grid-column:2;}
+  .vo-cg .rl{font-weight:800;} .vo-cg .rl small{display:block;font-weight:600;color:var(--text-soft);}
+  .vo-cg .lane{position:relative;height:26px;background:var(--surface-2);border-radius:6px;overflow:hidden;}
+  .vo-cg .lane i.dd{position:absolute;top:4px;bottom:4px;background:var(--work);border-left:1px solid var(--surface);}
+  .vo-cg .lane i.dd.part{opacity:.55;}
+  .vo-cg .lane i.sh{position:absolute;top:0;bottom:0;width:3px;background:var(--kol);}
+  .vo-cg .axis{position:relative;height:15px;font-size:11px;color:var(--text-faint);} .vo-cg .axis span{position:absolute;transform:translateX(-50%);white-space:nowrap;}
+  .vo-cmat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;} .vo-cmat > b{margin-right:4px;}
+  .vo-cmat span{border-radius:999px;padding:2px 10px;font-weight:700;background:var(--done-soft, var(--surface-2));color:var(--done);}
+  .vo-cmat span.warn{background:var(--high-soft);color:var(--high);} .vo-cmat span.bad{background:var(--urgent-soft);color:var(--urgent);}
+  .vo-cact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;} .vo-cact .muted{font-size:12px;}
+  .vo-calcbtn.on{border-color:var(--work);color:var(--work);}
+  @media (max-width:760px){ .vo-cg{grid-template-columns:92px minmax(0,1fr);} .vo-cg > em{grid-column:2;margin-top:-3px;} .vo-cf .vo-sw{flex-wrap:wrap;} }
   /* 발주 진행 막대: 총 발주를 같은 눈금으로 생산 · 출고 */
   .vo-pgw{display:flex;gap:8px;align-items:stretch;margin-bottom:12px;}
   .vo-stick .vo-pgw{margin-bottom:0;}
@@ -2944,6 +2976,8 @@ const Store = (() => {
     return { id, item: str(v.item).trim() || "새 품목", client: str(v.client).trim(), po: Math.round(n(v.po)), before: Math.round(n(v.before)), plt: Math.round(n(v.plt)),
       maker: str(v.maker).trim(), fillG: n(v.fillG), sat: !!v.sat, done: !!v.done, note: str(v.note), days, sup,
       prodOn: !!v.prodOn, fgOpen: Math.round(n(v.fgOpen)), prod, capa: Math.round(n(v.capa)), est: ["req", "capa"].includes(v.est) ? v.est : "none",
+      calc: (() => { const c = v.calc && typeof v.calc === "object" ? v.calc : {}; return { mode: ["po", "req", "qty"].includes(c.mode) ? c.mode : "po", qty: Math.round(n(c.qty)), goal: okD(c.goal || "") ? c.goal : "", capa: Math.round(n(c.capa)), buf: Math.max(0, Math.min(5, Math.round(n(c.buf == null ? 1 : c.buf)))) }; })(),
+      calcApplied: Array.isArray(v.calcApplied) ? v.calcApplied.filter((x) => x && okD(x.d)).map((x) => ({ d: x.d, q: Math.round(n(x.q)) })) : [],
       rounds: (Array.isArray(v.rounds) ? v.rounds : []).filter(Boolean).map((r) => ({ id: str(r.id) || uid(), no: str(r.no), at: r.at || null, src: str(r.src), from: r.from || null, to: r.to || null,
         add: +r.add || 0, chg: +r.chg || 0, del: +r.del || 0, delta: +r.delta || 0, sum: +r.sum || 0 })),
       log: (Array.isArray(v.log) ? v.log : []).filter((x) => x && x.text).map((x) => ({ at: +x.at || Date.now(), text: str(x.text) })).slice(-80),
@@ -3623,7 +3657,7 @@ function ttWorstDelay(o, steps) { let best = null; steps.forEach((st) => { if (s
    공급: 반제품은 kg(충전용량 g/ea로 환산), 직납 자재는 실제 수량(소요량/ea) — 남은 발주 기준 부족량과 주별 재고 */
 const VO_KEY = "scheduler:vor-ui";
 const vo = { kind: "sched", open: null, more: {}, hide: {}, past: {}, hist: {}, list: false, paste: null, draft: {}, focusNext: null, doneOpen: false,
-  edit: {}, help: {}, sdet: {}, supRows: true, anim: null, boardFold: false, showSent: false, msg: {} };
+  edit: {}, help: {}, sdet: {}, supRows: true, anim: null, boardFold: false, showSent: false, msg: {}, calc: null };
 let voA = null;                                                           // 이번 그리기에서 움직임을 줄 대상 (펼친 칸 · 처음 연 상세)
 try { const s = JSON.parse(localStorage.getItem(VO_KEY) || "{}"); ["kind", "open", "more", "hide", "supRows", "boardFold"].forEach((k) => { if (s[k] != null) vo[k] = s[k]; }); } catch (_) {}
 const voSave = () => { try { localStorage.setItem(VO_KEY, JSON.stringify({ kind: vo.kind, open: vo.open, more: vo.more, hide: vo.hide, supRows: vo.supRows, boardFold: vo.boardFold })); } catch (_) {} };
@@ -3880,6 +3914,7 @@ function vorDetailHtml(v) {
   h = `<div class="vo-stick">${h}</div>${below}`;
   h += vorBoardHtml(v, c);
   h += `<div class="vo-tools"><button type="button" class="btn-primary" data-vo-paste="${id}">${vo.paste === id ? "요청 등록 닫기" : "＋ 출고 요청 등록"}</button>
+    <button type="button" class="btn-sub vo-calcbtn ${vo.calc === id ? "on" : ""}" data-vo-calc="${id}" aria-expanded="${vo.calc === id}">${vo.calc === id ? "역산 계산기 닫기" : "⏱ 생산 역산 계산기"}</button>
     <span class="vo-tsep"></span>
     <span class="vo-chips" role="group" aria-label="표에 보기"><span class="lab">표에 보기</span>
       <button type="button" class="vo-chip ${v.prodOn ? "on" : ""}" data-vo-prod="${id}:${v.prodOn ? 0 : 1}" title="생산 실적 · 계획 줄 (출고 전 생산분을 재고에 반영)">생산</button>
@@ -3890,6 +3925,7 @@ function vorDetailHtml(v) {
       <b>생산</b>을 켜면 날마다 생산 수량을 넣을 수 있고, 자재 투입을 출고가 아니라 <b>생산 기준</b>으로 계산합니다. 생산 계획이 없는 앞날은 '출고 요청 − 완제품 재고'만큼 그날 생산한다고 보고 흐린 숫자로 미리 보여 줍니다.<br>
       <b>입고</b> 줄은 도착일(사내이동 D+2 · 긴급이동 D+1)이 내일 이후면 <b>예정</b>(빗금)으로 보이고, 공급 · 재고의 '예정 포함 전망'에 들어갑니다. Tab · Enter로 다음 칸, 각 주의 '주 삭제'로 주를 뺍니다.`)}`;
   if (vo.paste === id) h += `<div class="${voAn("paste")}">${vorPasteHtml(v)}</div>`;
+  if (vo.calc === id) h += `<div class="${voAn("calc")}">${vorCalcHtml(v, c)}</div>`;
   // 주 단위 표 — 기간: 데이터가 있는 첫 주(또는 이번 주) ~ 마지막 주(또는 2주 뒤) + 더 보기
   const dates = [...Object.keys(v.days), ...Object.keys(v.prod), ...v.sup.flatMap((s) => Object.keys(s.in))].sort();
   const thisW = startOfWeek(new Date()), firstW = startOfWeek(dates.length && dates[0] < ymd(thisW) ? parseYMD(dates[0]) : thisW);
@@ -3937,6 +3973,97 @@ function vorWeekHtml(v, w0, c) {
   return `<div class="vo-wk ${w0 === thisW ? "cur" : ""}" data-w="${w0}"><table><colgroup><col class="c-lab" />${cols.map((d) => `<col class="${d === today ? "c-today" : ""}" />`).join("")}<col class="c-sum" /><col class="c-xp" /><col class="c-xs" /></colgroup>
     <thead><tr><th class="wl">${voMD(w0)} 주${tag ? ` <small>${tag}</small>` : ""} <button type="button" class="vo-wdel ${armed ? "armed" : ""}" data-vo-del="wk:${id}:${w0}" title="${wd ? "이 주의 요청 · 실출고 · 입고를 지우고 주를 뺌" : "이 주 빼기"}">${armed ? (wd ? "내용까지 삭제" : "빼기 확인") : "주 삭제"}</button></th>${head}
       <th class="sum" title="실제 수량 (예정 제외)">주 합계</th><th class="xp" title="내일 이후 예정 수량">예정</th><th class="xs" title="당일 기준 재고 (지난 주는 주말) — 생산: 완제품(시작 재고 + 생산 − 실출고) · 반제품/자재: 입고(예정 제외) − (시작 완제품 재고 + 생산) × 개당 투입량">재고</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+// ---- 생산 역산 계산기: 기준 수량을 목표일 · 출고일에 맞춰 capa로 거꾸로 채움 → 스케쥴표(생산 계획)에 넣기 ----
+const VO_CALC_MODE = { po: "남은 발주 전부", req: "받은 출고 요청분", qty: "직접 입력" };
+function voCalcCfg(v) { const k = v.calc || {}; return { mode: k.mode || "po", qty: k.qty || 0, goal: k.goal || "", capa: k.capa || v.capa || 0, buf: k.buf == null ? 1 : k.buf }; }
+function voBackPlan(v, c) {
+  const cfg = voCalcCfg(v), today = todayStr(), cap = cfg.capa;
+  const open = Object.keys(v.days).filter((d) => d >= today && v.days[d].req && v.days[d].act == null).sort().map((d) => ({ d, q: v.days[d].req, kind: "req" }));
+  let dem = [];
+  if (cfg.mode === "qty") { if (cfg.qty && cfg.goal) dem = [{ d: cfg.goal, q: cfg.qty, kind: "goal" }]; }
+  else { dem = open.slice(); if (cfg.mode === "po" && c.need > 0 && cfg.goal) dem.push({ d: cfg.goal, q: c.need, kind: "goal" }); }
+  dem.sort((a, b) => a.d.localeCompare(b.d));
+  const out = { cfg, dem, alloc: {}, rows: [], total: 0, late: 0, first: null, last: null, err: "" };
+  if (!cap) { out.err = "일 capa를 넣어 주세요"; return out; }
+  if (cfg.mode === "qty" && (!cfg.qty || !cfg.goal)) { out.err = "수량과 목표일을 넣어 주세요"; return out; }
+  if (cfg.mode === "po" && c.need > 0 && !cfg.goal) out.warn = `아직 요청 안 온 발주 ${voF(c.need)}는 목표일을 넣어야 계산에 들어갑니다`;
+  if (!dem.length) { out.err = cfg.mode === "req" ? "남은 출고 요청이 없습니다" : "계산할 수량이 없습니다 (목표일 확인)"; return out; }
+  // 마감 = 출고일 buf 작업일 전 (0이면 그날까지)
+  const cut = (d) => { if (cfg.buf) return voSubWork(v, d, cfg.buf); let x = d; while (!voWorkDay(v, x)) x = ymd(addDays(parseYMD(x), -1)); return x; };
+  // 이미 있는 것 먼저: 완제품 재고(직접 입력 모드는 빼고) + 내일 이후 입력해 둔 생산 계획
+  const sup = [];
+  if (cfg.mode !== "qty" && v.prodOn && c.fg > 0) sup.push({ d: today, q: c.fg });
+  Object.keys(v.prod || {}).filter((d) => d > today || (d === today && !Object.prototype.hasOwnProperty.call(v.prod, today))).sort().forEach((d) => sup.push({ d, q: v.prod[d] }));
+  const rows = dem.map((x) => ({ ...x, cut: cut(x.d), need: x.q, have: 0, days: [] }));
+  rows.forEach((r) => { sup.forEach((s2) => { if (r.need > 0 && s2.q > 0 && s2.d <= r.cut) { const t = Math.min(s2.q, r.need); s2.q -= t; r.need -= t; r.have += t; } }); });
+  // 남은 몫은 늦은 요청부터 거꾸로 빈 작업일에 capa만큼 (오늘 생산을 이미 넣었으면 내일부터)
+  const busy = (d) => !!(v.prod && v.prod[d]), start = v.prod && v.prod[today] ? ymd(addDays(parseYMD(today), 1)) : today, used = {};
+  const back = () => { [...rows].reverse().forEach((r) => {
+    let left = r.need, d = r.cut;
+    while (left > 0 && d >= start) {
+      if (voWorkDay(v, d) && !busy(d)) { const room = cap - (used[d] || 0); if (room > 0) { const t = Math.min(room, left); used[d] = (used[d] || 0) + t; left -= t; r.days.push([d, t]); } }
+      d = ymd(addDays(parseYMD(d), -1));
+    }
+    r.late = left; r.days.reverse();
+  }); };
+  back();
+  // capa가 모자라 못 맞추는 몫이 생기면: 늦게 시작하는 대신 오늘부터 매일 채우고, 출고일이 빠른 요청부터 (못 맞추는 건 뒤쪽 요청으로)
+  if (rows.some((r) => r.late > 0)) {
+    Object.keys(used).forEach((d) => delete used[d]); rows.forEach((r) => { r.days = []; r.late = r.need; });
+    const lastCut = rows.reduce((m, r) => (r.cut > m ? r.cut : m), start);
+    for (let d = start; d <= lastCut; d = ymd(addDays(parseYMD(d), 1))) {
+      if (!voWorkDay(v, d) || busy(d)) continue; let room = cap;
+      rows.forEach((r) => { if (room > 0 && r.late > 0 && d <= r.cut) { const t = Math.min(room, r.late); room -= t; r.late -= t; used[d] = (used[d] || 0) + t; r.days.push([d, t]); } });
+    }
+    out.mode = "rush";
+  }
+  out.rows = rows; out.alloc = used;
+  const ks = Object.keys(used).sort(); out.first = ks[0] || null; out.last = ks[ks.length - 1] || null;
+  out.total = ks.reduce((n, d) => n + used[d], 0); out.late = rows.reduce((n, r) => n + r.late, 0);
+  // 오늘부터 마지막 마감까지 남는 빈 작업일 = 여유
+  const lastCut = rows.reduce((m, r) => (r.cut > m ? r.cut : m), today); let free = 0;
+  for (let d = start; d <= lastCut; d = ymd(addDays(parseYMD(d), 1))) if (voWorkDay(v, d) && !busy(d) && !used[d]) free++;
+  out.free = free; out.end = lastCut;
+  // 자재: 이 일정을 넣었을 때 처음 모자라는 날 · 요청할 날 (사내이동 D+2 · 직납은 리드타임)
+  const cons = { ...c.cons }; ks.forEach((d) => { cons[d] = (cons[d] || 0) + used[d]; });
+  out.mats = v.sup.map((s2) => { const x = voSupState(v, s2, cons); if (!x.per) return null;
+    const lead = s2.lead || (s2.via === "move" ? VO_LAG.move : 0), by = x.negAt ? (lead ? voSubWork(v, x.negAt, lead) : x.negAt) : null;
+    return { s: s2, x, by, lead, late: by && by < today }; }).filter(Boolean);
+  return out;
+}
+function vorCalcHtml(v, c) {
+  const id = v.id, bp = voBackPlan(v, c), cfg = bp.cfg, today = todayStr(), k = (f) => `cl:${id}:${f}`;
+  const reqSum = Object.keys(v.days).filter((d) => d >= today && v.days[d].req && v.days[d].act == null).reduce((n, d) => n + v.days[d].req, 0);
+  const modeQty = { po: v.po ? Math.max(0, v.po - c.produced) : 0, req: Math.max(0, reqSum - (v.prodOn ? Math.max(0, c.fg || 0) : 0)), qty: cfg.qty };
+  const applied = (v.calcApplied || []).length;
+  let h = `<div class="vo-calc"><div class="vo-calch"><b>생산 역산 계산기</b><span class="muted">기준 수량을 출고일 · 목표일에 맞춰 일 capa로 거꾸로 채워 봅니다. 결과는 [스케쥴표에 넣기]를 눌러야 생산 계획에 들어갑니다.</span></div>
+    <div class="vo-cin">
+      <div class="vo-cf"><span class="lab">기준 수량</span><span class="vo-sw">${Object.keys(VO_CALC_MODE).map((m) => `<button type="button" class="${cfg.mode === m ? "on" : ""}" data-vo-cmode="${id}:${m}">${VO_CALC_MODE[m]}${m !== "qty" ? ` <small>${voF(modeQty[m])}</small>` : ""}</button>`).join("")}</span></div>
+      ${cfg.mode === "qty" ? `<label class="vo-cf"><span class="lab">생산할 수량</span>${voIn(k("qty"), cfg.qty ? voF(cfg.qty) : "", 'inputmode="numeric" placeholder="예: 100,000"')}</label>` : ""}
+      <label class="vo-cf"><span class="lab">${cfg.mode === "req" ? "목표일 <small>(이 모드에선 안 씀)</small>" : "완료 목표일 <small>마지막 출고일</small>"}</span><input type="date" class="vo-in" data-vok="${k("goal")}" value="${cfg.goal}" ${cfg.mode === "req" ? "disabled" : ""} /></label>
+      <label class="vo-cf"><span class="lab">일 capa <small>ea</small></span>${voIn(k("capa"), cfg.capa ? voF(cfg.capa) : "", 'inputmode="numeric" placeholder="20,000"')}</label>
+      <label class="vo-cf"><span class="lab">출고 <small>작업일 전까지 생산</small></span>${voIn(k("buf"), String(cfg.buf), 'inputmode="numeric" placeholder="1"')}</label>
+    </div>`;
+  if (bp.err) return h + `<div class="vo-cerr">${esc(bp.err)}</div></div>`;
+  const span0 = today, span1 = [bp.end, ...bp.rows.map((r) => r.d)].sort().pop();
+  const all = []; for (let d = span0; d <= span1; d = ymd(addDays(parseYMD(d), 1))) all.push(d);
+  const X = (d) => (Math.max(0, all.indexOf(d)) / all.length) * 100, Wd = (d) => (1 / all.length) * 100;
+  const tight = bp.late > 0 ? "bad" : bp.free <= 1 ? "warn" : "ok";
+  h += `<div class="vo-cres">
+    <div class="vo-csum ${tight}"><span>생산 필요 <b>${voF(bp.total + bp.late)}</b></span><span>작업일 <b>${Object.keys(bp.alloc).length}</b>일</span><span>시작 필요 <b>${bp.first ? voDay(bp.first) : "—"}</b></span>
+      <span>${bp.late > 0 ? `<b>${voF(bp.late)}</b> 못 맞춤 — capa를 올리거나 목표일 조정` : `여유 작업일 <b>${bp.free}</b>일`}</span></div>
+    ${bp.warn ? `<div class="vo-cwarn">${esc(bp.warn)}</div>` : ""}${bp.mode === "rush" ? `<div class="vo-cwarn">capa가 모자라 늦게 시작하는 역산 대신 오늘부터 매일 생산으로 채웠습니다 — 출고일이 빠른 요청부터 맞추고, 못 맞추는 몫은 뒤쪽 요청에 남깁니다</div>` : ""}
+    <div class="vo-cg">${bp.rows.map((r) => `<span class="rl">${r.kind === "goal" ? "목표" : "출고"} ${voMD(r.d)} <small>${voF(r.q)}${r.have ? ` · 재고·계획 ${voF(r.have)}` : ""}</small></span>
+      <div class="lane">${r.days.map(([d, q]) => `<i class="dd${q < cfg.capa ? " part" : ""}" style="left:${X(d)}%;width:${Wd(d)}%" title="${voMD(d)} 생산 ${voF(q)}"></i>`).join("")}<i class="sh" style="left:${X(r.d)}%" title="${voMD(r.d)} ${r.kind === "goal" ? "목표일" : "출고"}"></i></div>
+      <em class="${r.late ? "bad" : ""}">${[r.days.length ? `${r.days.length > 1 ? `${voMD(r.days[0][0])}~${voMD(r.days[r.days.length - 1][0])}` : voMD(r.days[0][0])} · ${r.days.length}일` : r.need ? "" : "재고 · 계획으로 충분", r.late ? `${voF(r.late)} 못 맞춤` : ""].filter(Boolean).join(" · ")}</em>`).join("")}
+      <span></span><div class="axis">${all.filter((d, i) => i === 0 || parseYMD(d).getDay() === 1).map((d) => `<span style="left:${X(d)}%">${voMD(d)}</span>`).join("")}</div><span></span></div>
+    ${bp.mats.length ? `<div class="vo-cmat"><b>이 일정이면 자재는</b>${bp.mats.map((m) => `<span class="${m.x.negAt ? (m.late ? "bad" : "warn") : "ok"}">${esc(m.s.name)} ${m.x.negAt ? `${voDay(m.x.negAt)}부터 ${voF(Math.ceil(m.x.negQty), m.s.kind === "bulk" ? 1 : 0)}${voUnit(m.s)} 부족 → <b>${m.late ? "오늘" : voDay(m.by)}</b>${m.late ? " (늦음)" : "까지"} ${m.s.via === "move" ? "사내이동" : "직납"} 요청` : "충분"}</span>`).join("")}</div>` : ""}
+    <div class="vo-cact"><button type="button" class="btn-primary" data-vo-capply="${id}" ${bp.total ? "" : "disabled"}>스케쥴표에 넣기 · 생산 계획 ${Object.keys(bp.alloc).length}일</button>
+      ${applied ? `<button type="button" class="btn-sub ${voArm === "cundo:" + id ? "armed" : ""}" data-vo-del="cundo:${id}">${voArm === "cundo:" + id ? "한 번 더 누르면 되돌림" : `지난번 넣은 ${applied}일 되돌리기`}</button>` : ""}
+      <span class="muted">빈 날만 채우고, 이미 넣은 생산 계획은 그대로 둡니다</span></div>
+  </div></div>`;
+  return h;
 }
 // ---- B-1 오늘 할 일 (상세 맨 위) ----
 const voDay = (d) => (d === todayStr() ? "오늘" : voMD(d));
@@ -4149,6 +4276,9 @@ function vorFieldChange(e) {
   const el = e.target, key = el.dataset && el.dataset.vok; if (!key || ui.view !== "timetable") return;
   const [t, id, a, b] = key.split(":");
   if (t === "pn") { (vo.draft[id] = vo.draft[id] || {})[a] = el.value; return; }
+  if (t === "cl") { const v1 = vorById(id); if (!v1) return; const v = vorClone(v1); v.calc = { ...(v.calc || {}) };
+    if (a === "goal") v.calc.goal = el.value || ""; else { const n = voN(el.value); v.calc[a] = n == null ? (a === "buf" ? 1 : 0) : Math.round(n); }
+    Store.saveVorder(v); return; }
   const v0 = vorById(id); if (!v0) return;
   if (iqPtrDown) { iqQuiet = true; iqPendingRender = true; }
   const v = vorClone(v0), val = el.value;
@@ -4232,6 +4362,9 @@ function vorClick(e) {
     if (voArm !== k) { voArm = k; render(); voArmT = setTimeout(() => { voArm = null; if (ui.view === "timetable") render(); }, 3000); return; }
     voArm = null; const [kk, id, sid] = k.split(":");
     if (kk === "vo") { const v = vorById(id); Store.deleteVorder(id); vo.open = null; voSave(); toast(`'${v ? v.item : "출고 건"}'을(를) 삭제했습니다`); }
+    else if (kk === "cundo") { const v = vorClone(vorById(id)); let n = 0;
+      (v.calcApplied || []).forEach((x) => { if (v.prod[x.d] === x.q) { delete v.prod[x.d]; n++; } });
+      v.calcApplied = []; vorLog(v, `역산 계산기로 넣은 생산 계획 ${n}일 되돌림`); Store.saveVorder(v); toast(n ? `생산 계획 ${n}일을 되돌렸습니다` : "되돌릴 날이 없습니다 (이미 고친 날은 그대로 둠)"); }
     else if (kk === "fillall") { const v = vorClone(vorById(id)), today = todayStr(); let n = 0;
       Object.keys(v.days).forEach((d) => { const x = v.days[d]; if (d < today && x.req && x.act == null) { x.act = x.req; n++; } });
       if (n) { vorLog(v, `밀린 실출고 ${n}건을 요청대로 입력`); Store.saveVorder(v); toast(`밀린 실출고 ${n}건을 요청대로 입력했습니다 — 다르면 표에서 고치세요`); } }
@@ -4252,6 +4385,14 @@ function vorClick(e) {
     if (v.sat && Object.keys(v.days).some((d) => parseYMD(d).getDay() === 6)) { toast("토요일에 요청 · 실출고가 있어 뺄 수 없습니다 — 그 칸을 먼저 비워 주세요"); return; }
     v.sat = !v.sat; Store.saveVorder(v); return; }
   const am = t.closest("[data-vo-addmat]"); if (am) { const v = vorClone(vorById(am.dataset.voAddmat)); const sid = uid(); v.sup.push({ id: sid, kind: "mat", name: "", via: "direct", per: 0, open: 0, in: {} }); vo.sdet[sid] = true; vo.focusNext = `sm:${v.id}:${sid}:name`; Store.saveVorder(v); return; }
+  const cb = t.closest("[data-vo-calc]"); if (cb) { vo.calc = vo.calc === cb.dataset.voCalc ? null : cb.dataset.voCalc; if (vo.calc) vo.anim = "calc"; render(); return; }
+  const cm = t.closest("[data-vo-cmode]"); if (cm) { const [id, m] = cm.dataset.voCmode.split(":"); const v = vorClone(vorById(id)); v.calc = { ...(v.calc || {}), mode: m }; Store.saveVorder(v); return; }
+  const ca = t.closest("[data-vo-capply]"); if (ca) { const id = ca.dataset.voCapply, v0 = vorById(id), bp = voBackPlan(v0, vorCalc(v0)); const v = vorClone(v0); const put = [];
+    Object.keys(bp.alloc).sort().forEach((d) => { if (!v.prod[d]) { v.prod[d] = bp.alloc[d]; put.push({ d, q: bp.alloc[d] }); } });
+    if (!put.length) { toast("넣을 빈 날이 없습니다"); return; }
+    if (!v.prodOn) v.prodOn = true;
+    v.calcApplied = put; vorLog(v, `역산 계산기 → 생산 계획 ${put.length}일 입력 (${voMD(put[0].d)}~${voMD(put[put.length - 1].d)}, 합계 ${voF(put.reduce((n, x) => n + x.q, 0))})`);
+    Store.saveVorder(v); toast(`생산 계획 ${put.length}일을 스케쥴표에 넣었습니다 — 자재 부족 계산에도 반영됩니다`); return; }
   const ps = t.closest("[data-vo-paste]"); if (ps) { vo.paste = vo.paste === ps.dataset.voPaste ? null : ps.dataset.voPaste; if (vo.paste) { vo.focusNext = `pn:${vo.paste}:text`; vo.anim = "paste"; } render(); return; }
   const pg = t.closest("[data-vo-pastego]"); if (pg) { vorApplyPaste(pg.dataset.voPastego); return; }
   const pa = t.closest("[data-vo-past]"); if (pa) { vo.past[pa.dataset.voPast] = !vo.past[pa.dataset.voPast]; render(); return; }
