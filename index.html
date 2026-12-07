@@ -2478,7 +2478,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-03 · 변동형 발주 진행 막대 + 발주 정보 한 행 · 역산 계산기 삭제";
+const APP_VERSION = "2026-12-07 · 알림 확인 = 일정 완료 체크";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -6992,6 +6992,13 @@ function osNotify(title, body, key) {
     return true;
   } catch (_) { return false; }
 }
+// 알림 '확인' = 그 일정을 완료로 체크 (반복 일정은 시리즈 전체가 끝나 버리므로 체크하지 않고 닫기만)
+function alertDone(key) {
+  const id = String(key || "").split("@")[0], e = Store.state.events.find((x) => x.id === id);
+  if (!e || e.done) return;
+  if (e.repeat && e.repeat !== "none") { toast(`'${e.title}'은(는) 반복 일정이라 체크하지 않고 닫았습니다`); return; }
+  Store.toggleEvent(id); toast(`'${e.title}' 완료로 체크했습니다`);
+}
 // 우측 지속형 팝업 — 확인/30분/1시간 액션 전까지 사라지지 않음
 function showAlertCard(e, key) {
   const stacks = [document.getElementById("alert-stack")];
@@ -7002,10 +7009,11 @@ function showAlertCard(e, key) {
   if (prefs.alertScale && prefs.alertScale !== 100) card.style.zoom = (prefs.alertScale / 100).toFixed(3);
   card.innerHTML = `<div class="ac-head"><span class="ac-badge">${IC.bell}알림</span><span class="ac-time">${esc(evTimeText(e))}</span></div>
     <div class="ac-title">${esc(e.title)}</div>${e.location ? `<div class="ac-loc">${esc(e.location)}</div>` : ""}
-    <div class="ac-actions"><button data-a="ok" class="ac-ok">확인</button><button data-a="30">30분 뒤</button><button data-a="60">1시간 뒤</button></div>`;
+    <div class="ac-actions"><button data-a="ok" class="ac-ok" title="일정을 완료로 체크하고 닫기">확인</button><button data-a="30">30분 뒤</button><button data-a="60">1시간 뒤</button></div>`;
   card.addEventListener("click", (ev) => {
     const b = ev.target.closest("button"); if (!b) return;
     card.remove();
+    if (b.dataset.a === "ok") { alertDone(key); return; }
     if (b.dataset.a === "30" || b.dataset.a === "60") {
       const mins = parseInt(b.dataset.a, 10);
       clearTimeout(snoozeTimers[key]);
@@ -8338,6 +8346,7 @@ function wireGlobal() {
   // 서비스워커 알림의 30분/1시간 스누즈 → 지정 시간 뒤 다시 윈도우 팝업
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.addEventListener("message", (ev) => {
+      if (ev.data && ev.data.type === "done") { alertDone(ev.data.data && ev.data.data.key); return; }
       if (ev.data && ev.data.type === "snooze") {
         const { minutes, data } = ev.data;
         setTimeout(() => { if (evLive(data.key)) osNotify(data.title, data.body, (data.key || "") + ":s"); }, minutes * 60000);
@@ -8346,6 +8355,7 @@ function wireGlobal() {
     });
   }
 
+  try { const q = new URLSearchParams(location.search), dk = q.get("done"); if (dk) { alertDone(dk); history.replaceState(null, "", location.pathname + location.hash); } } catch (_) {}
   // PWA: 서비스 워커 등록 + 새 버전 자동 갱신
   if ("serviceWorker" in navigator) {
     const hadController = !!navigator.serviceWorker.controller;
