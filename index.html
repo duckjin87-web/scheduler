@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#F6F6F3; --surface:#FFFFFF; --surface-2:#EFEFEA; --surface-3:#E7E7E1;
@@ -443,6 +443,106 @@
     .vo-stick .vo-editbtn{flex:none;padding:2px 8px;}
     .vo-stick .vo-kpis{display:flex;overflow-x:auto;scrollbar-width:none;} .vo-stick .vo-k{flex:0 0 auto;} }
   .vo-stick .vo-head{margin-bottom:8px;} .vo-stick .vo-kpis{margin-bottom:0;}
+  /* ---------- 브리핑: 신문처럼 ---------- */
+  .br-nav[hidden]{display:none !important;}
+  @media (max-width:460px){ .bottom-nav button{white-space:nowrap;font-size:9.5px;letter-spacing:-.03em;} }
+  .br-wrap{max-width:1020px;margin:0 auto;--brs:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",Batang,Georgia,serif;}
+  .br-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .br-tabs{display:inline-flex;gap:2px;background:var(--surface-2);border-radius:10px;padding:3px;}
+  .br-tabs button{border:0;background:transparent;border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:800;color:var(--text-soft);display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;}
+  .br-tabs button small{font-size:11px;font-weight:600;color:var(--text-faint);}
+  .br-tabs button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08);}
+  .br-sp{flex:1;} .br-at{font-size:12px;color:var(--text-faint);}
+  .br-paper{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,3vw,34px) clamp(16px,4vw,44px) 26px;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+  .br-paper a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--border-strong);}
+  .br-paper a:hover{text-decoration-color:currentColor;}
+  .br-mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 14px;}
+  .br-mast h2{font-family:var(--brs);font-weight:800;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1.1;margin:0;}
+  .br-mast span{font-size:13px;color:var(--text-soft);}
+  .br-dl{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:3px double var(--text);border-bottom:1px solid var(--text);margin-top:12px;padding:5px 0;}
+  .br-dl b{font-size:14.5px;}
+  .br-nav2{display:flex;gap:4px;} .br-nav2 button{min-width:40px;min-height:34px;border:1px solid var(--border);background:var(--surface);border-radius:6px;font-size:15px;} .br-nav2 button:disabled{opacity:.35;cursor:default;}
+  .br-lead{font-family:var(--brs);font-weight:600;font-size:clamp(18px,2.3vw,22px);line-height:1.55;margin:16px 0 0;max-width:46ch;}
+  .br-cnt{font-size:13px;color:var(--text-soft);margin:6px 0 0;}
+  .br-paper section{margin-top:28px;}
+  .br-sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:2px solid var(--text);padding-top:7px;margin-bottom:10px;}
+  .br-sh h3{font-size:16px;font-weight:800;margin:0;} .br-sh span{font-size:12.5px;color:var(--text-soft);}
+  .br-cards{display:grid;grid-auto-flow:column;grid-auto-columns:min(280px,80%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;}
+  .br-card{scroll-snap-align:start;position:relative;aspect-ratio:4/5;border:1px solid var(--border);overflow:hidden;border-radius:6px;}
+  .br-card .cv{height:100%;background:#0f2747;color:#fff;display:flex;flex-direction:column;padding:16px;}
+  .br-card .tp{display:flex;justify-content:space-between;font-size:11.5px;opacity:.8;}
+  .br-card h4{font-family:var(--brs);font-weight:800;font-size:19px;line-height:1.4;margin:auto 0 0;}
+  .br-card .sr{font-size:12px;opacity:.75;margin-top:10px;padding-bottom:30px;}
+  .br-card .flip{height:100%;padding:16px;display:flex;flex-direction:column;background:var(--surface);}
+  .br-card .flip .k{font-size:11.5px;font-weight:800;color:var(--urgent);}
+  .br-card .flip ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:p;}
+  .br-card .flip li{counter-increment:p;display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:9px 0;border-bottom:1px solid var(--border);font-weight:600;font-size:14px;line-height:1.45;}
+  .br-card .flip li::before{content:counter(p);font-family:var(--brs);font-weight:800;color:var(--urgent);}
+  .br-card .flip .go{margin-top:auto;font-size:13.5px;font-weight:700;padding-bottom:30px;}
+  .br-card .tg{position:absolute;right:10px;bottom:10px;min-height:30px;padding:0 10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:12px;border-radius:6px;}
+  .br-card.on .tg{color:var(--text);border-color:var(--border);}
+  .br-gh{list-style:none;margin:0;padding:0;}
+  .br-gh li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--border);align-items:baseline;}
+  .br-gh .rk{font-family:var(--brs);font-weight:800;font-size:20px;line-height:1;}
+  .br-gh .rp{font-family:ui-monospace,Consolas,monospace;font-size:14px;font-weight:600;}
+  .br-gh .st{font-size:12.5px;color:var(--urgent);white-space:nowrap;}
+  .br-gh p{grid-column:2/-1;margin:0;font-size:14.5px;} .br-gh .tg2{grid-column:2/-1;font-size:12px;color:var(--text-soft);}
+  .br-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+  .br-chips button{min-height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--border);background:var(--surface);font-size:13px;}
+  .br-chips button.on{background:var(--text);color:var(--surface);border-color:var(--text);}
+  .br-grp h4{font-size:13.5px;font-weight:800;color:var(--text-soft);margin:16px 0 0;padding-bottom:4px;border-bottom:1px solid var(--border);}
+  .br-it{padding:12px 0;border-bottom:1px solid var(--border);}
+  .br-it .m{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;color:var(--text-soft);} .br-it .s{color:var(--urgent);letter-spacing:1px;}
+  .br-it .t{display:block;font-weight:700;font-size:16px;line-height:1.45;margin-top:2px;}
+  .br-it p{margin:3px 0 0;font-size:14.5px;line-height:1.65;}
+  .br-q{width:100%;max-width:420px;min-height:40px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:15px;color:var(--text);}
+  .br-note,.br-foot{font-size:12.5px;color:var(--text-faint);margin-top:28px;border-top:1px solid var(--border);padding-top:8px;}
+  .br-foot{border:0;margin-top:10px;}
+  .br-kick{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:13px;color:var(--text-soft);border-bottom:3px double var(--text);padding-bottom:7px;}
+  .br-kick b{color:var(--text);}
+  .br-hl{font-family:var(--brs);font-weight:800;font-size:clamp(24px,3.6vw,38px);line-height:1.25;letter-spacing:-.02em;margin:18px 0 10px;}
+  .br-sum{font-size:16.5px;line-height:1.7;max-width:64ch;margin:0;}
+  .br-stats{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;padding:9px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:13px;color:var(--text-soft);}
+  .br-stats b{color:var(--text);font-size:17px;margin-right:3px;}
+  .br-toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:20px;border-top:2px solid var(--text);}
+  .br-toc a{display:block;padding:12px 12px 14px 0;text-decoration:none;border-bottom:1px solid var(--border);}
+  .br-toc .n{font-family:var(--brs);font-weight:800;font-size:24px;line-height:1;} .br-toc .t{display:block;font-weight:700;font-size:15px;line-height:1.45;margin-top:5px;} .br-toc small{display:block;color:var(--text-soft);font-size:12.5px;margin-top:3px;}
+  .br-paper .pm{color:var(--work);} .br-paper .om{color:var(--high);}
+  .br-prop{margin-top:44px;padding-top:12px;border-top:3px solid var(--text);scroll-margin-top:70px;}
+  .br-prop .am{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--text-soft);align-items:baseline;}
+  .br-prop .am .no{font-family:var(--brs);font-weight:800;font-size:28px;color:var(--text);line-height:1;} .br-prop .am .ar{font-weight:800;}
+  .br-prop h3{font-family:var(--brs);font-weight:800;font-size:clamp(21px,2.8vw,28px);line-height:1.35;margin:8px 0;}
+  .br-prop .eff{font-size:16px;margin:0 0 4px;} .br-prop .where{font-size:13px;color:var(--text-soft);margin:0;}
+  .br-prop h4{display:flex;align-items:baseline;gap:8px;font-size:14.5px;font-weight:800;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--text);}
+  .br-prop h4 span{font-family:var(--brs);color:var(--text-soft);}
+  .br-prop .two,.br-prop .ps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;}
+  .br-prop .lab{font-size:12.5px;font-weight:800;color:var(--text-soft);margin:0 0 5px;}
+  .br-prop .evl{list-style:none;margin:0;padding:0;} .br-prop .evl li{padding:8px 0;border-bottom:1px solid var(--border);}
+  .br-prop .evl .m{display:block;font-size:12.5px;color:var(--text-soft);} .br-prop .evl .tt{display:block;font-weight:700;line-height:1.45;margin:2px 0;} .br-prop .evl .pt{font-size:14px;}
+  .br-prop .oss{margin-top:14px;padding:10px 12px;background:var(--surface-2);border-radius:8px;} .br-prop .oss .rp{font-family:ui-monospace,Consolas,monospace;font-size:14px;}
+  .br-prop .ps{gap:0;border:1px solid var(--border);border-radius:8px;} .br-prop .ps > div{padding:12px 14px;} .br-prop .ps > div + div{border-left:1px solid var(--border);}
+  .br-prop .ps p{margin:0;} .br-prop .ps .now .lab{color:var(--urgent);} .br-prop .ps .goal .lab{color:var(--done);}
+  .br-prop .pr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;} .br-prop .pr span{font-size:12.5px;padding:2px 9px;border:1px solid var(--border);border-radius:4px;}
+  .br-scroll{overflow-x:auto;}
+  .br-prop table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .br-prop th{font-size:12.5px;font-weight:700;color:var(--text-soft);text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--text);white-space:nowrap;}
+  .br-prop td{padding:8px 8px 8px 0;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;}
+  .br-prop td.sn{font-family:var(--brs);font-weight:800;font-size:17px;width:2em;} .br-prop td.stp{font-weight:700;white-space:nowrap;}
+  .br-prop .ck{display:block;font-size:12.5px;color:var(--text-soft);margin-top:2px;}
+  .br-prop .flow{margin-top:14px;} .br-prop .flow ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;counter-reset:f;}
+  .br-prop .flow li{counter-increment:f;font-size:13px;font-weight:700;padding:5px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);}
+  .br-prop .flow li::before{content:counter(f) " ";color:var(--text-faint);} .br-prop .flow li small{display:block;font-size:11px;font-weight:600;color:var(--text-soft);}
+  .br-prop .flow li.k-new{background:color-mix(in srgb, var(--done) 12%, var(--surface));border-color:transparent;} .br-prop .flow li.k-ai{background:color-mix(in srgb, #5a3eb6 12%, var(--surface));border-color:transparent;}
+  .br-prop .flow li.k-bad{background:var(--urgent-soft);border-color:transparent;} .br-prop .flow li.k-human{border:1.5px dashed var(--text);}
+  .br-prop .mock{margin-top:14px;padding:10px 12px;background:var(--surface-2);border-radius:8px;} .br-prop .mock td,.br-prop .mock th{white-space:nowrap;}
+  .br-prop .risk{margin:0;padding-left:1.1em;} .br-prop .risk li{margin:4px 0;}
+  .br-prop .go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-top:20px;padding:12px 14px;border-left:3px solid var(--text);background:var(--surface-2);}
+  .br-prop .go b{display:block;font-size:12.5px;} .br-prop .go select{min-height:36px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);}
+  .br-acc{margin-top:44px !important;}
+  .br-acc .sig{display:grid;grid-template-columns:minmax(0,1fr) 110px 26px;gap:3px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);}
+  .br-acc .sig small{grid-column:1/-1;color:var(--text-soft);font-size:12.5px;} .br-acc .sig .b{height:6px;background:var(--border);} .br-acc .sig .b i{display:block;height:100%;background:var(--text);} .br-acc .sig .c{text-align:right;font-weight:800;}
+  .br-acc details{border-bottom:1px solid var(--border);} .br-acc summary{cursor:pointer;padding:10px 0;font-weight:700;} .br-acc summary small{color:var(--text-soft);font-weight:400;margin-left:8px;} .br-acc details ol{margin:0 0 10px;padding-left:1.3em;}
+  @media (max-width:760px){ .br-prop .two,.br-prop .ps{grid-template-columns:minmax(0,1fr);} .br-prop .ps > div + div{border-left:0;border-top:1px solid var(--border);} .br-prop .go{grid-template-columns:minmax(0,1fr);} .br-at{display:none;} }
   /* 발주 진행 막대: 총 발주를 같은 눈금으로 생산 · 출고 */
   .vo-pgw{display:flex;gap:8px;align-items:stretch;margin-bottom:12px;}
   .vo-stick .vo-pgw{margin-bottom:0;}
@@ -2405,6 +2505,7 @@
       <button class="tab" data-view="timetable"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 4v16h18"/><rect x="6" y="6" width="7" height="3" rx="1"/><rect x="10" y="11" width="9" height="3" rx="1"/><rect x="8" y="16" width="5" height="2.5" rx="1"/></svg>타임테이블</button>
       <button class="tab" data-view="vendors"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 011-1h8a1 1 0 011 1v4"/><path d="M8 8h2M8 12h2M8 16h2"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="M19 18l2.5 2.5"/></svg>업체 탐색 <span class="count iq-tabn" data-iq-tabn></span></button>
       <button class="tab" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 20h18"/><path d="M6 20v-6M11 20V8M16 20v-9M21 20V4" transform="translate(-1 0)"/></svg>통계</button>
+      <button class="tab br-nav" data-view="briefing" hidden title="로그인했을 때만 보입니다"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14a1 1 0 001 1H6a2 2 0 01-2-2z"/><path d="M17 9h3v9a2 2 0 01-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>브리핑</button>
     </div>
     <div class="tab-sep tb-desktop"></div>
     <div class="chip-row" data-chips></div>
@@ -2432,6 +2533,7 @@
     <button data-view="timetable"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 4v16h18"/><rect x="6" y="6" width="7" height="3" rx="1"/><rect x="10" y="11" width="9" height="3" rx="1"/><rect x="8" y="16" width="5" height="2.5" rx="1"/></svg>타임테이블</button>
     <button data-view="vendors"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 011-1h8a1 1 0 011 1v4"/><path d="M8 8h2M8 12h2M8 16h2"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="M19 18l2.5 2.5"/></svg>업체<span class="iq-bn" data-iq-tabn></span></button>
     <button data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 20h18"/><path d="M6 20v-6M11 20V8M16 20v-9M21 20V4" transform="translate(-1 0)"/></svg>통계</button>
+    <button class="br-nav" data-view="briefing" hidden><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14a1 1 0 001 1H6a2 2 0 01-2-2z"/><path d="M17 9h3v9a2 2 0 01-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>브리핑</button>
     <button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34H9a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87V9a1.7 1.7 0 001.55 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.55 1z"/></svg>설정</button>
   </nav>
 
@@ -2478,7 +2580,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-07 · 알림 확인 = 일정 완료 체크";
+const APP_VERSION = "2026-12-07 · 브리핑 탭 (로그인 시 · 데일리 뉴스 · 업무 개선 리포트)";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -5146,6 +5248,145 @@ function statSuggestions(G, ord) {
 const stSrcHtml = (keys) => { const ks = stSrc(keys);
   return `<div class="st-src">근거: ${ks.length ? ks.map((k) => `<a href="${ST_SOURCES[k].url}" target="_blank" rel="noopener" title="${esc(ST_SOURCES[k].title)}">${esc(ST_SOURCES[k].cite)}</a>`).join(" · ") + " + 내 기록" : "내 기록 패턴 (직접 연결되는 연구 없음)"}</div>`; };
 
+
+/* ---------- 브리핑 (로그인했을 때만): 데일리 뉴스 · 업무 개선 리포트를 신문처럼 ----------
+   원본은 claude.ai 아티팩트라 사내망에서 막힘 → 예약 작업이 두 아티팩트의 data.json을 Supabase 'briefings' 표로 옮겨 두고,
+   이 화면은 그 표만 읽음 (표는 로그인한 사용자만 읽을 수 있음) */
+const BR_SRC = { daily: "https://claude.ai/artifact/Fh26GrwEBi4jVMYj8ro7Gr", improve: "https://claude.ai/artifact/52vwUMJJG6rR1KTGFER38M" };
+const BR_CATS = ["적용사례", "리포트", "포럼·세미나", "논문", "뉴스", "블로그"];
+const br = { tab: "daily", data: null, at: 0, loading: false, err: "", idx: 0, rg: "전체", cg: "전체", q: "", flip: {} };
+try { if (localStorage.getItem("scheduler:brief-tab") === "improve") br.tab = "improve"; } catch (_) {}
+let brStatus = {}; try { brStatus = JSON.parse(localStorage.getItem("scheduler:report-status") || "{}"); } catch (_) {}
+const brUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? esc(u) : "");
+const brA = (u, t, cls = "") => (brUrl(u) ? `<a class="${cls}" href="${brUrl(u)}" target="_blank" rel="noopener">${t}</a>` : t);
+const brStars = (n) => "★".repeat(n || 1) + "☆".repeat(3 - Math.min(3, n || 1));
+const brW = "일월화수목금토";
+const brDate = (s) => { const d = new Date(String(s) + "T00:00:00"); return isNaN(d) ? esc(s) : `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${brW[d.getDay()]}요일`; };
+const brMD = (s) => { const m = String(s || "").match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[2]}/${+m[3]}` : esc(s); };
+const brAt = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }); };
+async function brLoad(force) {
+  if (!sync.session || br.loading) return;
+  if (!force && br.data && Date.now() - br.at < 10 * 60000) return;
+  br.loading = true; br.err = ""; if (ui.view === "briefing") render();
+  try {
+    const rows = await supaFetch("/rest/v1/briefings?select=kind,data,updated_at");
+    const o = {}; (rows || []).forEach((r) => { if (r && r.data) o[r.kind] = { ...r.data, _at: r.updated_at }; });
+    br.data = o; br.at = Date.now();
+  } catch (e) { br.err = e.code === "PGRST205" || e.code === "42P01" || /briefings/.test(e.message || "") ? "setup" : (e.message || "불러오지 못했습니다"); }
+  br.loading = false; if (ui.view === "briefing") render();
+}
+function renderBriefing() {
+  if (!sync.session) return `<div class="br-wrap"><div class="tt-empty"><b>브리핑은 로그인했을 때만 보입니다</b><p>설정 → 클라우드 동기화에서 로그인하면 탭이 나타납니다.</p></div></div>`;
+  if (!br.data && !br.err && !br.loading) setTimeout(() => brLoad(), 0);
+  const D = (br.data || {})[br.tab];
+  let h = `<div class="br-wrap"><div class="br-top"><div class="br-tabs" role="tablist" aria-label="브리핑 종류">${[["daily", "데일리 뉴스", "평일 06:20"], ["improve", "업무 개선 리포트", "월·수 06:50"]].map(([k, l, t]) => `<button type="button" role="tab" aria-selected="${br.tab === k}" class="${br.tab === k ? "on" : ""}" data-br-tab="${k}">${l}<small>${t}</small></button>`).join("")}</div>
+    <span class="br-sp"></span><span class="br-at">${D && D._at ? `옮겨 온 시각 ${brAt(D._at)}` : ""}</span><button type="button" class="btn-sub" data-br-reload ${br.loading ? "disabled" : ""}>${br.loading ? "불러오는 중…" : "새로 고침"}</button></div>`;
+  if (br.err === "setup") return h + `<div class="tt-empty"><b>브리핑 보관 표가 아직 없습니다</b><p>Supabase 대시보드 → SQL Editor에 브리핑용 SQL을 한 번 붙여넣으면, 매일 아침 예약 작업이 내용을 옮겨 둡니다.</p></div></div>`;
+  if (br.err) return h + `<div class="tt-empty"><b>불러오지 못했습니다</b><p>${esc(br.err)}</p></div></div>`;
+  if (!br.data) return h + `<div class="tt-empty"><b>불러오는 중…</b></div></div>`;
+  if (!D) return h + `<div class="tt-empty"><b>아직 옮겨 온 내용이 없습니다</b><p>${br.tab === "daily" ? "평일 07:15" : "월·수 07:15"}에 자동으로 옮겨집니다.</p></div></div>`;
+  h += br.tab === "daily" ? brDailyHtml(D) : brImproveHtml(D);
+  h += `<p class="br-foot">원본: ${brA(BR_SRC[br.tab], "claude.ai 아티팩트")} (사외망에서만 열림) · 이 화면은 매일 아침 옮겨 둔 사본입니다.</p></div>`;
+  return h;
+}
+function brItem(x) {
+  return `<div class="br-it"><div class="m"><span class="s">${brStars(x.imp)}</span><span>${esc(x.region || "")} · ${esc(x.cat || "")}</span><span>${esc(x.src || "")}</span>${x._d ? `<span>${esc(x._d)}</span>` : ""}</div>
+    <span class="t">${brA(x.url, esc(x.title))}</span><p>${esc(x.sum || "")}</p></div>`;
+}
+function brDailyHtml(D) {
+  const L = (D.daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+  if (!L.length) return `<div class="tt-empty"><b>소식이 없습니다</b></div>`;
+  br.idx = Math.max(0, Math.min(br.idx, L.length - 1));
+  const t = L[br.idx], I = t.items || [], dom = I.filter((x) => x.region === "국내").length, H = I.filter((x) => (x.imp || 1) >= 3), G = t.gh || [];
+  const pts = (x) => (x.pts && x.pts.length ? x.pts : String(x.sum || "").split(/(?<=[.다])\s+/)).slice(0, 3);
+  const C = ["전체", ...BR_CATS.filter((c) => I.some((x) => x.cat === c))]; if (!C.includes(br.cg)) br.cg = "전체";
+  const F = I.filter((x) => (br.rg === "전체" || x.region === br.rg) && (br.cg === "전체" || x.cat === br.cg)).sort((a, b) => (b.imp || 1) - (a.imp || 1));
+  const groups = br.cg === "전체" ? [...BR_CATS.filter((c) => F.some((x) => x.cat === c)), ...(F.some((x) => !BR_CATS.includes(x.cat)) ? ["기타"] : [])] : [br.cg];
+  const total = L.reduce((n, d) => n + (d.items || []).length, 0);
+  return `<article class="br-paper">
+    <header class="br-mast"><h2>AI·제조 데일리 뉴스</h2><span>평일 06:20 · 소식만 빠르게</span></header>
+    <div class="br-dl"><b>${brDate(t.date)}</b><span class="br-nav2"><button type="button" data-br-day="1" ${br.idx >= L.length - 1 ? "disabled" : ""} aria-label="이전 날">‹</button><button type="button" data-br-day="-1" ${br.idx <= 0 ? "disabled" : ""} aria-label="다음 날">›</button></span></div>
+    ${t.oneline ? `<p class="br-lead">${esc(t.oneline)}</p>` : ""}
+    <p class="br-cnt">${I.length}건 · 국내 ${dom} · 해외 ${I.length - dom} · ★★★ ${H.length}</p>
+    ${H.length ? `<section><div class="br-sh"><h3>주요 소식 ★★★</h3><span>카드를 누르면 핵심 3줄</span></div><div class="br-cards">${H.map((x, k) => { const on = br.flip[t.date + k];
+      return `<div class="br-card ${on ? "on" : ""}">${on ? `<div class="flip"><span class="k">핵심</span><ol>${pts(x).map((q) => `<li>${esc(q)}</li>`).join("")}</ol>${brA(x.url, "원문 보기 →", "go")}</div>`
+        : `<div class="cv"><div class="tp"><span>${esc(x.region || "")} · ${esc(x.cat || "")}</span><span>${k + 1}/${H.length}</span></div><h4>${esc(x.title)}</h4><div class="sr">${esc(x.src || "")}</div></div>`}<button type="button" class="tg" data-br-flip="${esc(t.date)}${k}">${on ? "표지" : "핵심 3줄"}</button></div>`; }).join("")}</div></section>` : ""}
+    ${G.length ? `<section><div class="br-sh"><h3>깃허브 급상승</h3><span>${esc(G[0].src || "GitHub Trending")} · ${esc(G[0].period || "일간")}</span></div><ol class="br-gh">${G.map((g, k) => `<li><span class="rk">${esc(g.rank || k + 1)}</span>${brA(g.url, esc(g.repo), "rp")}<span class="st">${g.stars ? "★ " + esc(g.stars) : ""}</span><p>${esc(g.desc || "")}</p>${g.lang || g.tag ? `<span class="tg2">${[g.lang, g.tag].filter(Boolean).map(esc).join(" · ")}</span>` : ""}</li>`).join("")}</ol></section>` : ""}
+    <section><div class="br-sh"><h3>전체 소식</h3><span>${F.length}건</span></div>
+      <div class="br-chips">${["전체", "국내", "해외"].map((r) => `<button type="button" data-br-rg="${r}" class="${br.rg === r ? "on" : ""}">${r}</button>`).join("")}</div>
+      <div class="br-chips">${C.map((c) => `<button type="button" data-br-cg="${esc(c)}" class="${br.cg === c ? "on" : ""}">${esc(c)}</button>`).join("")}</div>
+      ${groups.map((g) => `<div class="br-grp"><h4>${esc(g)}</h4>${F.filter((x) => (g === "기타" ? !BR_CATS.includes(x.cat) : x.cat === g)).map(brItem).join("")}</div>`).join("") || `<p class="muted">해당 소식이 없습니다.</p>`}</section>
+    <section><div class="br-sh"><h3>지난 소식 찾기</h3><span>최근 ${L.length}일 · ${total}건</span></div>
+      <input type="search" id="br-q" class="br-q" placeholder="키워드 (예: 공급망, 포장, 에이전트)" aria-label="지난 소식 검색" value="${esc(br.q)}" />
+      <div id="br-res">${brSearchHtml(L)}</div></section>
+    <p class="br-note">업무 연결과 개선안은 주 2회(월·수) 업무 개선 리포트에서 다룹니다.</p></article>`;
+}
+function brSearchHtml(L) {
+  const q = br.q.trim().toLowerCase(); if (!q) return "";
+  const out = [];
+  L.forEach((d) => { (d.items || []).forEach((x) => { if ((x.title + " " + (x.sum || "") + " " + (x.src || "")).toLowerCase().includes(q)) out.push({ ...x, _d: brMD(d.date) }); });
+    (d.gh || []).forEach((g) => { if ((g.repo + " " + (g.desc || "")).toLowerCase().includes(q)) out.push({ _d: brMD(d.date), imp: 1, region: "해외", cat: "깃허브", src: g.src || "GitHub", title: g.repo, sum: g.desc, url: g.url }); }); });
+  return out.slice(0, 40).map(brItem).join("") || `<p class="muted">찾는 소식이 없습니다.</p>`;
+}
+function brImproveHtml(D) {
+  const I = D.issue || {}, P = D.proposals || [], ord = I.order || P.map((p) => p.id);
+  const PS = ord.map((id) => P.find((p) => p.id === id)).filter(Boolean).concat(P.filter((p) => !ord.includes(p.id)));
+  const r = I.range || {}, st = I.stats || {}, AR = { 생산관리: "pm", 외주관리: "om" };
+  const prop = (p, n) => {
+    const e = p.evidence || {}, dr = p.direction || {}, key = (I.date || "") + ":" + p.id, num = String(n).padStart(2, "0"), v = brStatus[key] || "";
+    const steps = (p.arch && p.arch.steps) || [];
+    return `<article class="br-prop" id="br-p-${esc(p.id)}">
+      <div class="am"><span class="no">${num}</span><span class="ar ${AR[p.area] || ""}">${esc(p.area || "")}</span><span>${brStars(p.imp)}</span><span>${esc(p.effort || "")}</span></div>
+      <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${p.where ? `<p class="where">업무 단계 · ${esc(p.where)}</p>` : ""}
+      <h4><span>1</span>근거</h4>
+      <div class="two"><div><p class="lab">이번 기간 소식</p><ul class="evl">${(e.recent || []).map((x) => `<li><span class="m">${esc(x.date || "")} · ${esc(x.src || "")}</span><span class="tt">${brA(x.url, esc(x.title))}</span><span class="pt">${esc(x.point || "")}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div>
+        <div><p class="lab">누적 근거</p><ul class="evl">${(e.cumulative || []).map((x) => `<li><span class="tt">${esc(x.t)}</span><span class="m">${esc(x.from || "")}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div></div>
+      ${(p.tools || []).length ? `<div class="oss"><p class="lab">써볼 오픈소스 · 깃허브 급상승에서</p><ul class="evl">${p.tools.map((t) => `<li><span class="m">${esc(t.rank || "")}</span><span class="tt">${brA(t.url, esc(t.repo), "rp")}</span><span class="pt">${esc(t.why || "")}</span>${t.caution ? `<span class="m">주의 · ${esc(t.caution)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+      <h4><span>2</span>방향</h4>
+      <div class="ps"><div class="now"><p class="lab">지금 문제</p><p>${esc(dr.problem || "")}</p></div><div class="goal"><p class="lab">바뀐 뒤 모습</p><p>${esc(dr.goal || "")}</p></div></div>
+      ${(dr.principles || []).length ? `<div class="pr">${dr.principles.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      <h4><span>3</span>변경 절차</h4>
+      <div class="br-scroll"><table class="proc"><thead><tr><th></th><th>단계</th><th>할 일</th><th>시스템</th><th>담당</th><th>시점</th></tr></thead><tbody>${(p.procedure || []).map((s2, k) => `<tr><td class="sn">${k + 1}</td><td class="stp">${esc(s2.step)}</td><td>${esc(s2.what)}<span class="ck">완료 기준 · ${esc(s2.check || "")}${s2.out ? ` · 산출물 ${esc(s2.out)}` : ""}</span></td><td>${esc(s2.sys || "")}</td><td>${esc(s2.who || "")}</td><td>${esc(s2.when || "")}</td></tr>`).join("")}</tbody></table></div>
+      ${steps.length ? `<div class="flow"><p class="lab">바뀐 뒤 일이 지나가는 길</p><ol>${steps.map((x) => `<li class="k-${esc(x.k || "sys")}"><small>${esc(x.sys || "")}</small>${esc(x.t || "")}</li>`).join("")}</ol></div>` : ""}
+      ${p.mock && p.mock.rows ? `<div class="mock"><p class="lab">화면 예시 · ${esc(p.mock.path || p.mock.title || "")}</p><div class="br-scroll"><table><thead><tr>${(p.mock.cols || []).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${p.mock.rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : ""}
+      <h4><span>4</span>효과 측정</h4>
+      <div class="br-scroll"><table class="kpi"><thead><tr><th>지표</th><th>측정 방법</th><th>지금</th><th>목표</th></tr></thead><tbody>${(p.kpi || []).map((k2) => `<tr><td>${esc(k2.name)}</td><td>${esc(k2.how || "")}</td><td>${esc(k2.now || "")}</td><td>${esc(k2.target || "")}</td></tr>`).join("")}</tbody></table></div>
+      ${(p.risks || []).length ? `<h4><span>5</span>주의할 점</h4><ul class="risk">${p.risks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <div class="go"><div><b>이번 주 첫 단계</b>${esc(p.first || "")}</div><select data-br-st="${esc(key)}" aria-label="진행 상태">${[["", "시작 전"], ["doing", "진행 중"], ["done", "완료"], ["skip", "보류"]].map(([k2, l]) => `<option value="${k2}" ${v === k2 ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    </article>`;
+  };
+  const Ln = (D.learn || []).slice(0, 10), mx = Math.max(1, ...Ln.map((x) => x.n || 1)), A = D.archive || [];
+  return `<article class="br-paper">
+    <div class="br-kick"><span><b>업무 개선 리포트</b> · 주 2회 (월·수)</span><span><b>${esc(I.no || "")}</b> · 근거 기간 ${brMD(r.from)}~${brMD(r.to)}</span></div>
+    <h2 class="br-hl">${esc(I.headline || "업무 개선 리포트")}</h2>${I.summary ? `<p class="br-sum">${esc(I.summary)}</p>` : ""}
+    <div class="br-stats"><span><b>${esc(st.days ?? "-")}</b>일치 축약</span><span><b>${esc(st.items ?? "-")}</b>건 검토</span><span><b>${esc(st.used ?? "-")}</b>건 근거로 사용</span><span><b>${PS.length}</b>개 개선안</span>${(D.library || []).length ? `<span><b>${D.library.length}</b>건 누적 자료</span>` : ""}</div>
+    <nav class="br-toc">${PS.map((p, k) => `<a href="#br-p-${esc(p.id)}" data-br-jump="${esc(p.id)}"><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${esc(p.title)}</span><small><span class="${AR[p.area] || ""}">${esc(p.area || "")}</span> · ${brStars(p.imp)}</small></a>`).join("")}</nav>
+    ${PS.map((p, k) => prop(p, k + 1)).join("") || `<p class="muted">이번 호 개선안이 없습니다.</p>`}
+    ${Ln.length ? `<section class="br-acc"><div class="br-sh"><h3>누적 신호</h3><span>축약이 쌓일수록 횟수가 늘어난 주제</span></div>${Ln.map((x) => `<div class="sig"><span>${esc(x.t)}</span><span class="b"><i style="width:${((x.n || 1) / mx) * 100}%"></i></span><span class="c">${esc(x.n || 1)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}</section>` : ""}
+    ${A.length ? `<section class="br-acc"><div class="br-sh"><h3>지난 호 개선안</h3><span>${A.length}개 호</span></div>${A.map((a) => `<details><summary>${brMD(a.date)} ${esc(a.no || "")}<small>${esc(a.takeaway || "")}</small></summary><ol>${(a.titles || a.top || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>`).join("")}</section>` : ""}
+    <p class="br-note">근거 소식은 평일 데일리 뉴스에서 가져옵니다. 화면 예시의 업체·제품·값은 가상입니다.</p></article>`;
+}
+function brClick(e) {
+  if (ui.view !== "briefing") return;
+  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump]"); if (!t) return;
+  if (t.dataset.brTab) { br.tab = t.dataset.brTab; try { localStorage.setItem("scheduler:brief-tab", br.tab); } catch (_) {} render(); return; }
+  if (t.hasAttribute("data-br-reload")) { brLoad(true); return; }
+  if (t.dataset.brDay) { br.idx += +t.dataset.brDay; br.flip = {}; render(); return; }
+  if (t.dataset.brFlip) { br.flip[t.dataset.brFlip] = !br.flip[t.dataset.brFlip]; render(); return; }
+  if (t.dataset.brRg) { br.rg = t.dataset.brRg; render(); return; }
+  if (t.dataset.brCg) { br.cg = t.dataset.brCg; render(); return; }
+  if (t.dataset.brJump) { e.preventDefault(); const el = document.getElementById("br-p-" + t.dataset.brJump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+}
+function brInput(e) {
+  if (ui.view !== "briefing" || e.target.id !== "br-q") return;
+  br.q = e.target.value; const D = (br.data || {}).daily, res = document.getElementById("br-res");
+  if (D && res) res.innerHTML = brSearchHtml((D.daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)));
+}
+function brChange(e) {
+  const k = e.target.dataset && e.target.dataset.brSt; if (k == null || ui.view !== "briefing") return;
+  brStatus[k] = e.target.value; try { localStorage.setItem("scheduler:report-status", JSON.stringify(brStatus)); } catch (_) {}
+}
+
 function renderStats() {
   const days = ui.statDays;
   const recs = statCollect(days), late = recs.filter((r) => r.d > 0);
@@ -6316,6 +6557,7 @@ function refreshNowMarker() {
 function render() {
   notifyProjectCompletion();
   document.getElementById("c-today").textContent = eventsOn(todayStr()).length || "";
+  document.querySelectorAll(".br-nav").forEach((b) => { b.hidden = !sync.session; });   // 브리핑 탭은 로그인했을 때만
   document.querySelectorAll(".tab[data-view], .bottom-nav button[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === ui.view));
   document.querySelectorAll("[data-chips]").forEach((el) => (el.innerHTML = chipHtml()));
 
@@ -6335,6 +6577,7 @@ function render() {
   else if (ui.view === "vendors") { if (!iqQuiet) { const fs = iqCaptureFocus(); content.innerHTML = renderVendors(); iqFitAll(); iqRestoreFocus(fs); } }
   else if (ui.view === "projects") content.innerHTML = renderProjects();
   else if (ui.view === "stats") content.innerHTML = renderStats();
+  else if (ui.view === "briefing") { const qf = document.activeElement && document.activeElement.id === "br-q"; content.innerHTML = renderBriefing(); if (qf) { const q = document.getElementById("br-q"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } } }
   else if (ui.view === "timetable") {
     const old = lastRenderedView === "timetable" && content.querySelector(".tt-scroll");
     const keep = old ? { top: old.scrollTop, left: old.scrollLeft } : null;
@@ -7153,6 +7396,7 @@ async function syncChoose(kind) {
 async function syncLogout() {
   try { if (sync.session) await supaFetch("/auth/v1/logout", { method: "POST" }); } catch (_) {}
   sync.session = null; sync.lastServerAt = null; sync.dirty = false; sync.choice = null; syncSave(); syncSetStatus("off");
+  br.data = null; br.err = ""; if (ui.view === "briefing") setView("today"); else render();
 }
 const rowUrl = () => `/rest/v1/schedules?user_id=eq.${sync.session.user.id}`;
 // 마지막으로 서버와 맞춘 내용(기준본) — 두 기기가 동시에 바꿨을 때 항목 단위로 합치는 데 씀
@@ -8151,6 +8395,9 @@ function wireGlobal() {
   document.querySelectorAll(".tab[data-view], .bottom-nav button[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
   document.addEventListener("click", ttClick);   // 타임테이블 화면
   document.addEventListener("click", statClick); // 통계 화면
+  document.addEventListener("click", brClick);   // 브리핑 화면
+  document.addEventListener("input", brInput);
+  document.addEventListener("change", brChange);
   document.addEventListener("click", syncSettingsClick);   // 설정: 클라우드 동기화·복원
   document.addEventListener("click", fbSettingsClick);     // 설정: 자동 백업 파일
   // 모바일 브라우저가 예전 입력값을 제목 추천으로 띄우지 않게 — 창(모달)에 그려지는 글자 칸은 모두 자동완성 끔
