@@ -1740,6 +1740,36 @@
   .pj-sw.active{border-color:var(--surface);box-shadow:0 0 0 2px var(--text);}
   /* 프로젝트 상세 창 */
   .modal.proj-modal{max-width:520px;}
+  .modal.proj-modal.has-tl{max-width:min(980px, calc(100vw - 32px));}
+  .pt-wrap{border:1px solid var(--border);border-radius:10px;padding:10px 10px 8px;margin-bottom:12px;background:var(--surface);}
+  .pt-sum{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--text-soft);align-items:baseline;}
+  .pt-sum b{font-size:15px;color:var(--text);font-variant-numeric:tabular-nums;} .pt-sum small{font-size:11px;color:var(--text-faint);}
+  .pt-sum .bad,.pt-sum .bad b{color:var(--urgent);} .pt-sum .ok b{color:var(--done);} .pt-sum .rng{font-variant-numeric:tabular-nums;}
+  .pt-bars{position:relative;height:10px;background:var(--surface-3);border-radius:99px;overflow:hidden;margin:6px 0 10px;}
+  .pt-bars i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;}
+  .pt-bars .pl{background:repeating-linear-gradient(135deg,color-mix(in srgb, var(--pc) 45%, transparent) 0 4px,transparent 4px 8px);}
+  .pt-bars .ac{background:var(--pc);top:3px;bottom:3px;}
+  .pt-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:8px;}
+  .pt-grid{display:grid;position:relative;min-width:max-content;}
+  .pt-corner,.pt-l{position:sticky;left:0;z-index:3;background:var(--surface);border-right:1px solid var(--border);grid-column:1;}
+  .pt-corner{grid-row:1;z-index:4;font-size:11px;font-weight:800;color:var(--text-soft);display:flex;align-items:center;padding:0 8px;background:var(--surface-2);border-bottom:1px solid var(--border);}
+  .pt-h{grid-row:1;text-align:center;font-size:11px;line-height:1.15;padding-top:3px;border-bottom:1px solid var(--border);border-left:1px solid color-mix(in srgb, var(--border) 60%, transparent);background:var(--surface-2);font-variant-numeric:tabular-nums;}
+  .pt-h b{display:block;font-weight:700;} .pt-h i{font-style:normal;font-size:9.5px;color:var(--text-faint);}
+  .pt-h.we b,.pt-h.hol b{color:var(--hol);} .pt-h.today{background:var(--urgent);} .pt-h.today b,.pt-h.today i{color:#fff;}
+  .pt-bg{pointer-events:none;} .pt-bg.w{background:color-mix(in srgb, var(--text) 5%, transparent);} .pt-bg.h{background:color-mix(in srgb, var(--hol) 8%, transparent);} .pt-bg.t{background:color-mix(in srgb, var(--urgent) 9%, transparent);}
+  .pt-l{display:flex;align-items:center;gap:6px;padding:0 8px;font-size:12px;font-weight:700;border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent);cursor:pointer;min-width:0;}
+  .pt-l .n{flex:none;width:18px;height:18px;border-radius:50%;background:var(--surface-2);color:var(--text-soft);font-size:10px;display:flex;align-items:center;justify-content:center;}
+  .pt-l .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .pt-l.done .t{color:var(--text-faint);text-decoration:line-through;}
+  .pt-link{align-self:center;height:2px;margin:0 15px;background:color-mix(in srgb, var(--pc) 45%, var(--border));z-index:1;pointer-events:none;}
+  .pt-chip{align-self:center;justify-self:center;z-index:2;min-width:26px;height:20px;padding:0 3px;border-radius:5px;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-style:normal;
+    background:color-mix(in srgb, var(--pc) 18%, var(--surface));color:var(--text);border:1px solid color-mix(in srgb, var(--pc) 45%, transparent);font-variant-numeric:tabular-nums;}
+  .pt-chip.next{background:var(--pc);color:#fff;border-color:var(--pc);}
+  .pt-chip.done{background:var(--done);color:#fff;border-color:var(--done);}
+  .pt-chip.late{background:var(--urgent-soft);color:var(--urgent);border-color:var(--urgent);}
+  .pt-ghost{align-self:center;justify-self:center;width:22px;height:18px;border:1.5px dashed var(--text-faint);border-radius:5px;z-index:1;display:inline-block;}
+  .pt-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--text-soft);margin-top:7px;align-items:center;}
+  .pt-leg span{display:inline-flex;align-items:center;gap:5px;} .pt-leg .pt-chip{min-width:18px;height:15px;font-size:9px;cursor:default;} .pt-leg .pt-ghost{width:16px;height:13px;}
+  @media (max-width:560px){ .pt-wrap{--ptl:104px;} .pt-l{font-size:11.5px;padding:0 6px;gap:4px;} .pt-l .n{display:none;} }
   .pj-sum{margin:2px 0 12px;}
   .pj-prog{height:8px;background:var(--surface-3);border-radius:99px;overflow:hidden;}
   .pj-prog i{display:block;height:100%;background:var(--pc);border-radius:99px;transition:width .25s;}
@@ -2580,7 +2610,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-07 · 브리핑 탭 (로그인 시 · 데일리 뉴스 · 업무 개선 리포트)";
+const APP_VERSION = "2026-12-08 · 프로젝트 날짜별 표 · 계획 대비 진도율";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -6925,11 +6955,46 @@ function openProject(pid) {
   renderProjectModal(pid);
   document.getElementById("modal-backdrop").classList.add("open");
 }
+// 프로젝트 날짜별 표 (타임테이블 일정형처럼): 단계마다 한 줄, 날짜 칸에 칩 · 처음 계획일은 점선 · 오늘 · 주말/공휴일 음영
+// 진도율: 실제 = 완료 단계 ÷ 전체, 계획 = 처음 계획일(없으면 날짜)이 오늘까지인 단계 ÷ 전체
+function projPlanPct(st) { const t = todayStr(); return st.total ? Math.round((st.items.filter((x) => (x.planned || x.date) && (x.planned || x.date) <= t).length / st.total) * 100) : 0; }
+function projTimelineHtml(st, color) {
+  const today = todayStr(), items = st.items.filter((x) => x.date);
+  if (!items.length) return "";
+  const ds = items.flatMap((x) => [x.date, x.planned].filter(Boolean)).concat([today]).sort();
+  const a = ymd(addDays(parseYMD(ds[0]), -1)), b = ymd(addDays(parseYMD(ds[ds.length - 1]), 1));
+  const days = []; for (let d = a; d <= b; d = ymd(addDays(parseYMD(d), 1))) days.push(d);
+  const N = days.length, col = (d) => days.indexOf(d) + 2;
+  const bg = days.map((d, i) => { const w = parseYMD(d).getDay(); const c = d === today ? "t" : isHoliday(d) ? "h" : w === 0 || w === 6 ? "w" : ""; return c ? `<span class="pt-bg ${c}" style="grid-column:${i + 2};grid-row:2 / ${items.length + 3}"></span>` : ""; }).join("");
+  const head = days.map((d, i) => { const x = parseYMD(d), w = x.getDay(); const num = x.getDate() === 1 || i === 0 ? `${x.getMonth() + 1}/${x.getDate()}` : x.getDate();
+    return `<div class="pt-h ${d === today ? "today" : ""} ${w === 0 || w === 6 ? "we" : ""} ${isHoliday(d) ? "hol" : ""}" style="grid-column:${i + 2}"><b>${num}</b><i>${DOW[w]}</i></div>`; }).join("");
+  let prev = null, rows = "";
+  items.forEach((x, k) => {
+    const r = k + 2, late = !x.done && x.date < today, moved = x.planned && x.planned !== x.date;
+    const cls = x.done ? "done" : late ? "late" : x === st.next ? "next" : "";
+    const cum = Math.round(((k + 1) / st.total) * 100);
+    rows += `<div class="pt-l ${x.done ? "done" : ""}" style="grid-row:${r}" data-pj-edit="${x.kind}:${x.id}" title="눌러서 수정"><span class="n">${st.items.indexOf(x) + 1}</span><span class="t">${esc(x.title)}</span></div>`;
+    if (prev && prev < x.date) rows += `<span class="pt-link" style="grid-row:${r};grid-column:${col(prev)} / ${col(x.date)}"></span>`;
+    if (moved && days.includes(x.planned)) rows += `<span class="pt-ghost" style="grid-row:${r};grid-column:${col(x.planned)}" title="처음 계획 ${fmtMD(x.planned)}"></span>`;
+    rows += `<span class="pt-chip ${cls}" style="grid-row:${r};grid-column:${col(x.date)}" data-pj-edit="${x.kind}:${x.id}" title="${esc(x.title)} · ${fmtMD(x.date)}${x.time ? " " + x.time : ""}${moved ? ` (처음 계획 ${fmtMD(x.planned)})` : ""} · ${x.done ? "완료" : late ? "지남 · 미완료" : "예정"} · 여기까지 하면 진도 ${cum}%">${x.done ? "✓" : cum + "%"}</span>`;
+    prev = x.date;
+  });
+  const plan = projPlanPct(st), gap = st.pct - plan;
+  return `<div class="pt-wrap" style="--pc:${color}">
+    <div class="pt-sum"><span>실제 진도 <b>${st.pct}%</b> <small>${st.done}/${st.total} 완료</small></span><span>계획 진도 <b>${plan}%</b> <small>오늘까지 예정 단계</small></span>
+      <span class="${gap < 0 ? "bad" : "ok"}">${gap < 0 ? `계획보다 <b>${-gap}%p</b> 늦음` : gap > 0 ? `계획보다 <b>${gap}%p</b> 앞섬` : "계획대로"}</span>
+      ${st.start ? `<span class="rng">${fmtMD(st.start)} → ${fmtMD(st.end)}</span>` : ""}${st.delay ? `<span class="pj-d">지연 D+${st.delay}</span>` : ""}</div>
+    <div class="pt-bars"><i class="pl" style="width:${plan}%"></i><i class="ac" style="width:${st.pct}%"></i></div>
+    <div class="pt-scroll"><div class="pt-grid" style="grid-template-columns:var(--ptl,150px) repeat(${N}, 30px);grid-template-rows:34px repeat(${items.length}, 30px)">
+      <div class="pt-corner">단계 · 날짜별</div>${head}${bg}${rows}</div></div>
+    <div class="pt-leg"><span><i class="pt-chip done">✓</i>완료</span><span><i class="pt-chip next">%</i>다음 단계</span><span><i class="pt-chip late">%</i>지남·미완료</span><span><i class="pt-ghost"></i>처음 계획일</span><span>칩의 % = 그 단계까지 하면 진도율</span></div>
+  </div>`;
+}
 function renderProjectModal(pid) {
   const p = projectById(pid), isNew = !p;
   const color = p ? p.color : PROJECT_COLORS[Store.state.projects.length % PROJECT_COLORS.length];
   const m = document.getElementById("modal");
-  m.className = "modal proj-modal";
+  m.className = "modal proj-modal" + (p && projectItems(pid).some((x) => x.date) ? " has-tl" : "");
 
   const clock = `<svg class="tp-ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>`;
   let body = "";
@@ -6950,11 +7015,13 @@ function renderProjectModal(pid) {
       </div>`;
     }).join("") || `<div class="pj-empty">아직 단계가 없습니다. 아래에서 첫 단계를 추가하세요.</div>`;
     const defDate = st.end && st.end >= today ? ymd(addDays(parseYMD(st.end), 1)) : today;
-    body = `
+    const tlH = projTimelineHtml(st, color);
+    body = `${tlH ? "" : `
       <div class="pj-sum" style="--pc:${color}">
         <div class="pj-prog"><i style="width:${st.pct}%"></i></div>
         <div class="pj-meta"><b>${st.done}/${st.total} 완료 · ${st.pct}%</b>${st.start ? `<span>${fmtMD(st.start)} → ${fmtMD(st.end)}</span>` : ""}${st.delay ? `<span class="pj-d">지연 D+${st.delay}</span>` : ""}</div>
-      </div>
+      </div>`}
+      ${tlH}
       <div class="pj-steps" id="pj-steps">${rows}</div>
       <div class="pj-add">
         <div class="pj-add-h">＋ 단계 추가</div>
@@ -6979,12 +7046,13 @@ function renderProjectModal(pid) {
       <button type="button" class="btn-primary" id="pj-save" style="justify-content:center">${isNew ? "만들기" : "저장"}</button>
     </div>`;
 
+  requestAnimationFrame(() => { const sc = m.querySelector(".pt-scroll"), td = sc && sc.querySelector(".pt-h.today"), lab = sc && sc.querySelector(".pt-corner"); if (sc && td) sc.scrollLeft = Math.max(0, td.offsetLeft - (lab ? lab.offsetWidth : 150) - (sc.clientWidth - (lab ? lab.offsetWidth : 150)) / 3); });
   let curColor = color;
   const nameEl = document.getElementById("pj-name");
   const saveMeta = () => { if (p) Store.updateProject(p.id, { name: nameEl.value.trim() || p.name, color: curColor }); };
   wireColorPicker("pj-colors", (c, final) => {
     curColor = c;
-    const sum = m.querySelector(".pj-sum"); if (sum) sum.style.setProperty("--pc", curColor);
+    m.querySelectorAll(".pj-sum,.pt-wrap").forEach((el) => el.style.setProperty("--pc", curColor));
     if (p && final) saveMeta();
   });
   nameEl.addEventListener("change", saveMeta);
@@ -7017,6 +7085,10 @@ function renderProjectModal(pid) {
       if (obj) openModal(kind, { ...obj, _returnProject: p.id });
     }
   });
+  // 날짜별 표의 단계 이름 · 칩도 눌러서 편집
+  const tl = m.querySelector(".pt-grid");
+  if (tl) tl.addEventListener("click", (e) => { const ed = e.target.closest("[data-pj-edit]"); if (!ed) return; const [kind, id] = ed.dataset.pjEdit.split(":");
+    const obj = (kind === "event" ? Store.state.events : Store.state.todos).find((x) => x.id === id); if (obj) openModal(kind, { ...obj, _returnProject: p.id }); });
   // 단계 추가 (시간 있으면 일정, 없으면 할 일)
   const timeEl = document.getElementById("pj-s-time");
   timeEl.addEventListener("click", () => openTimePicker(timeEl, (v) => { timeEl.value = v; }));
