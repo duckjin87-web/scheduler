@@ -444,6 +444,17 @@
     .vo-stick .vo-kpis{display:flex;overflow-x:auto;scrollbar-width:none;} .vo-stick .vo-k{flex:0 0 auto;} }
   .vo-stick .vo-head{margin-bottom:8px;} .vo-stick .vo-kpis{margin-bottom:0;}
   /* ---------- 브리핑: 신문처럼 ---------- */
+  .br-top{position:sticky;top:-18px;z-index:8;background:var(--bg);margin:-6px -4px 14px;padding:6px 4px 8px;border-bottom:1px solid var(--border);}
+  @media (max-width:760px){ .br-top{top:-16px;} }
+  .br-ctx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;}
+  .br-ctx .br-nav2{align-items:center;gap:6px;} .br-ctx .br-nav2 b{font-size:13.5px;white-space:nowrap;}
+  .br-jumps{display:flex;gap:4px;flex-wrap:wrap;} .br-jumps a{font-family:var(--brs);font-weight:800;font-size:14px;text-decoration:none;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 9px;background:var(--surface);}
+  .br-jumps a.sv{font-family:inherit;font-size:12px;color:var(--high);}
+  .br-dl2{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--text-soft);white-space:nowrap;}
+  .br-dl2 button,.br-ab{border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--text);}
+  .br-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;} .br-ab.on{color:var(--high);border-color:var(--high);} .br-ab:disabled{cursor:default;opacity:1;} .br-ab.armed{background:var(--urgent);color:#fff;border-color:var(--urgent);}
+  .br-sv{border-bottom:1px solid var(--border);} .br-sv > summary{cursor:pointer;padding:10px 0;font-weight:700;} .br-sv > summary small{color:var(--text-soft);font-weight:400;margin-left:8px;}
+  .br-sv .br-prop{margin-top:6px;border-top-width:1px;}
   .br-nav[hidden]{display:none !important;}
   @media (max-width:460px){ .bottom-nav button{white-space:nowrap;font-size:9.5px;letter-spacing:-.03em;} }
   .br-wrap{max-width:1020px;margin:0 auto;--brs:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",Batang,Georgia,serif;}
@@ -2610,7 +2621,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-08 · 프로젝트 날짜별 표 · 계획 대비 진도율";
+const APP_VERSION = "2026-12-09 · 브리핑 개선안 저장 · 엑셀 · PPT · 틀 고정";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -2966,7 +2977,7 @@ const ST_ARCHIVE_MAX = 2000;                // 통계용 완료 기록 보관 �
 const INQ_ITEMS_DEFAULT = [{ id: "ok", label: "가능여부" }, { id: "moq", label: "MOQ" }, { id: "price", label: "예상단가" }, { id: "limit", label: "제한사항" }];
 const Store = (() => {
   const KEY = "scheduler:v1";
-  let state = { version: 2, events: [], todos: [], projects: [], orders: [], archive: [], vendors: [], inquiries: [], inqItems: INQ_ITEMS_DEFAULT.map((x) => ({ ...x })), vorders: [] };
+  let state = { version: 2, events: [], todos: [], projects: [], orders: [], archive: [], vendors: [], inquiries: [], inqItems: INQ_ITEMS_DEFAULT.map((x) => ({ ...x })), vorders: [], briefSaved: [] };
   // ---- 업체 탐색 ----
   const str = (v) => (v == null ? "" : String(v));
   function normalizeVendor(v) {
@@ -3023,7 +3034,8 @@ const Store = (() => {
   }
   const inqPart = (p) => { const alias = {}; const inqItems = normalizeInqItems(p.inqItems, alias);
     return { vendors: Array.isArray(p.vendors) ? p.vendors.map(normalizeVendor).filter((v) => v.name) : [],
-      inquiries: Array.isArray(p.inquiries) ? p.inquiries.map((q) => normalizeInquiry(inqApplyAlias(q, alias))) : [], inqItems, vorders: Array.isArray(p.vorders) ? p.vorders.map(normalizeVorder) : [] }; };
+      inquiries: Array.isArray(p.inquiries) ? p.inquiries.map((q) => normalizeInquiry(inqApplyAlias(q, alias))) : [], inqItems, vorders: Array.isArray(p.vorders) ? p.vorders.map(normalizeVorder) : [],
+      briefSaved: Array.isArray(p.briefSaved) ? p.briefSaved.filter((x) => x && x.id && x.p && typeof x.p === "object").map((x) => ({ id: String(x.id), savedAt: +x.savedAt || Date.now(), no: String(x.no || ""), date: String(x.date || ""), p: x.p })) : [] }; };
   let loadBroken = false;
   const subs = [];
 
@@ -3259,7 +3271,10 @@ const Store = (() => {
     rollover() { const today = todayStr(); let n = 0; state.todos.forEach((t) => { if (!t.done && !t.projectId && t.due && t.due < today) { t.rolledFrom = t.due; t.due = today; n++; } }); if (n) emit(); return n; },
     replaceAll(next) { if (next && Array.isArray(next.events) && Array.isArray(next.todos)) { state = { version: 2, events: next.events.map(normalizeEvent), todos: next.todos.map(normalizeTodo), projects: Array.isArray(next.projects) ? next.projects.map(normalizeProject) : [], orders: Array.isArray(next.orders) ? next.orders.map(normalizeOrder) : [], archive: Array.isArray(next.archive) ? next.archive.slice(-ST_ARCHIVE_MAX) : [], ...inqPart(next) }; emit(); return true; } return false; },
     exportJSON() { return JSON.stringify({ version: 2, events: state.events, todos: state.todos, projects: state.projects, orders: state.orders, archive: state.archive || [],
-      vendors: state.vendors, inquiries: state.inquiries, inqItems: state.inqItems, vorders: state.vorders || [] }, null, 2); },
+      vendors: state.vendors, inquiries: state.inquiries, inqItems: state.inqItems, vorders: state.vorders || [], briefSaved: state.briefSaved || [] }, null, 2); },
+    // ---- 브리핑: 저장한 개선안 (리포트가 바뀌어도 남음) ----
+    saveBrief(x) { state.briefSaved = state.briefSaved || []; if (!state.briefSaved.some((y) => y.id === x.id)) state.briefSaved.unshift({ ...x, savedAt: Date.now() }); emit(); },
+    deleteBrief(id) { state.briefSaved = (state.briefSaved || []).filter((y) => y.id !== id); emit(); },
     // ---- 변동형 출고 (PO 분납) ----
     normalizeVorder,
     saveVorder(v) { const n = normalizeVorder(v); const i = state.vorders.findIndex((x) => x.id === n.id); if (i >= 0) state.vorders[i] = n; else state.vorders.push(n); emit(); return n.id; },
@@ -5284,7 +5299,8 @@ const stSrcHtml = (keys) => { const ks = stSrc(keys);
    이 화면은 그 표만 읽음 (표는 로그인한 사용자만 읽을 수 있음) */
 const BR_SRC = { daily: "https://claude.ai/artifact/Fh26GrwEBi4jVMYj8ro7Gr", improve: "https://claude.ai/artifact/52vwUMJJG6rR1KTGFER38M" };
 const BR_CATS = ["적용사례", "리포트", "포럼·세미나", "논문", "뉴스", "블로그"];
-const br = { tab: "daily", data: null, at: 0, loading: false, err: "", idx: 0, rg: "전체", cg: "전체", q: "", flip: {} };
+const br = { tab: "daily", data: null, at: 0, loading: false, err: "", idx: 0, rg: "전체", cg: "전체", q: "", flip: {}, svOpen: {} };
+document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.dataset && d.dataset.brSv) br.svOpen[d.dataset.brSv] = d.open; }, true);   // 저장한 개선안 펼침 상태 유지
 try { if (localStorage.getItem("scheduler:brief-tab") === "improve") br.tab = "improve"; } catch (_) {}
 let brStatus = {}; try { brStatus = JSON.parse(localStorage.getItem("scheduler:report-status") || "{}"); } catch (_) {}
 const brUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? esc(u) : "");
@@ -5310,7 +5326,7 @@ function renderBriefing() {
   if (!br.data && !br.err && !br.loading) setTimeout(() => brLoad(), 0);
   const D = (br.data || {})[br.tab];
   let h = `<div class="br-wrap"><div class="br-top"><div class="br-tabs" role="tablist" aria-label="브리핑 종류">${[["daily", "데일리 뉴스", "평일 06:20"], ["improve", "업무 개선 리포트", "월·수 06:50"]].map(([k, l, t]) => `<button type="button" role="tab" aria-selected="${br.tab === k}" class="${br.tab === k ? "on" : ""}" data-br-tab="${k}">${l}<small>${t}</small></button>`).join("")}</div>
-    <span class="br-sp"></span><span class="br-at">${D && D._at ? `옮겨 온 시각 ${brAt(D._at)}` : ""}</span><button type="button" class="btn-sub" data-br-reload ${br.loading ? "disabled" : ""}>${br.loading ? "불러오는 중…" : "새로 고침"}</button></div>`;
+    <span class="br-ctx">${brCtxHtml(D)}</span><span class="br-sp"></span><span class="br-at">${D && D._at ? `옮겨 온 시각 ${brAt(D._at)}` : ""}</span><button type="button" class="btn-sub" data-br-reload ${br.loading ? "disabled" : ""}>${br.loading ? "불러오는 중…" : "새로 고침"}</button></div>`;
   if (br.err === "setup") return h + `<div class="tt-empty"><b>브리핑 보관 표가 아직 없습니다</b><p>Supabase 대시보드 → SQL Editor에 브리핑용 SQL을 한 번 붙여넣으면, 매일 아침 예약 작업이 내용을 옮겨 둡니다.</p></div></div>`;
   if (br.err) return h + `<div class="tt-empty"><b>불러오지 못했습니다</b><p>${esc(br.err)}</p></div></div>`;
   if (!br.data) return h + `<div class="tt-empty"><b>불러오는 중…</b></div></div>`;
@@ -5318,6 +5334,15 @@ function renderBriefing() {
   h += br.tab === "daily" ? brDailyHtml(D) : brImproveHtml(D);
   h += `<p class="br-foot">원본: ${brA(BR_SRC[br.tab], "claude.ai 아티팩트")} (사외망에서만 열림) · 이 화면은 매일 아침 옮겨 둔 사본입니다.</p></div>`;
   return h;
+}
+// 고정 머리줄 가운데: 데일리 = 날짜 넘기기, 개선 리포트 = 개선안 바로가기 · 저장 · 이번 호 전체 내려받기
+function brCtxHtml(D) {
+  if (!D) return "";
+  if (br.tab === "daily") { const L = (D.daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)); if (!L.length) return ""; const i = Math.max(0, Math.min(br.idx, L.length - 1));
+    return `<span class="br-nav2"><button type="button" data-br-day="1" ${i >= L.length - 1 ? "disabled" : ""} aria-label="이전 날">‹</button><b>${brMD(L[i].date)} ${brW[parseYMD(L[i].date).getDay()]}</b><button type="button" data-br-day="-1" ${i <= 0 ? "disabled" : ""} aria-label="다음 날">›</button></span>`; }
+  const I = D.issue || {}, P = D.proposals || [], ord = I.order || P.map((p) => p.id), PS = ord.map((id) => P.find((p) => p.id === id)).filter(Boolean).concat(P.filter((p) => !ord.includes(p.id))), sv = (Store.state.briefSaved || []).length;
+  return `<span class="br-jumps">${PS.map((p, k) => `<a href="#" data-br-jump="${esc(p.id)}" title="${esc(p.title)}">${String(k + 1).padStart(2, "0")}</a>`).join("")}${sv ? `<a href="#" data-br-jump="saved" class="sv">★ 저장 ${sv}</a>` : ""}</span>
+    <span class="br-dl2">이번 호 전체 <button type="button" data-br-all="xlsx">엑셀</button><button type="button" data-br-all="ppt">PPT</button></span>`;
 }
 function brItem(x) {
   return `<div class="br-it"><div class="m"><span class="s">${brStars(x.imp)}</span><span>${esc(x.region || "")} · ${esc(x.cat || "")}</span><span>${esc(x.src || "")}</span>${x._d ? `<span>${esc(x._d)}</span>` : ""}</div>
@@ -5361,12 +5386,26 @@ function brSearchHtml(L) {
 function brImproveHtml(D) {
   const I = D.issue || {}, P = D.proposals || [], ord = I.order || P.map((p) => p.id);
   const PS = ord.map((id) => P.find((p) => p.id === id)).filter(Boolean).concat(P.filter((p) => !ord.includes(p.id)));
-  const r = I.range || {}, st = I.stats || {}, AR = { 생산관리: "pm", 외주관리: "om" };
-  const prop = (p, n) => {
-    const e = p.evidence || {}, dr = p.direction || {}, key = (I.date || "") + ":" + p.id, num = String(n).padStart(2, "0"), v = brStatus[key] || "";
+  const r = I.range || {}, st = I.stats || {}, AR = { 생산관리: "pm", 외주관리: "om" }; br.issue = I; br.props = PS;
+  const Ln = (D.learn || []).slice(0, 10), mx = Math.max(1, ...Ln.map((x) => x.n || 1)), A = D.archive || [];
+  return `<article class="br-paper">
+    <div class="br-kick"><span><b>업무 개선 리포트</b> · 주 2회 (월·수)</span><span><b>${esc(I.no || "")}</b> · 근거 기간 ${brMD(r.from)}~${brMD(r.to)}</span></div>
+    <h2 class="br-hl">${esc(I.headline || "업무 개선 리포트")}</h2>${I.summary ? `<p class="br-sum">${esc(I.summary)}</p>` : ""}
+    <div class="br-stats"><span><b>${esc(st.days ?? "-")}</b>일치 축약</span><span><b>${esc(st.items ?? "-")}</b>건 검토</span><span><b>${esc(st.used ?? "-")}</b>건 근거로 사용</span><span><b>${PS.length}</b>개 개선안</span>${(D.library || []).length ? `<span><b>${D.library.length}</b>건 누적 자료</span>` : ""}</div>
+    <nav class="br-toc">${PS.map((p, k) => `<a href="#br-p-${esc(p.id)}" data-br-jump="${esc(p.id)}"><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${esc(p.title)}</span><small><span class="${AR[p.area] || ""}">${esc(p.area || "")}</span> · ${brStars(p.imp)}</small></a>`).join("")}</nav>
+    ${PS.map((p, k) => brPropHtml(p, k + 1, I)).join("") || `<p class="muted">이번 호 개선안이 없습니다.</p>`}
+    ${brSavedHtml()}
+    ${Ln.length ? `<section class="br-acc"><div class="br-sh"><h3>누적 신호</h3><span>축약이 쌓일수록 횟수가 늘어난 주제</span></div>${Ln.map((x) => `<div class="sig"><span>${esc(x.t)}</span><span class="b"><i style="width:${((x.n || 1) / mx) * 100}%"></i></span><span class="c">${esc(x.n || 1)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}</section>` : ""}
+    ${A.length ? `<section class="br-acc"><div class="br-sh"><h3>지난 호 개선안</h3><span>${A.length}개 호</span></div>${A.map((a) => `<details><summary>${brMD(a.date)} ${esc(a.no || "")}<small>${esc(a.takeaway || "")}</small></summary><ol>${(a.titles || a.top || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>`).join("")}</section>` : ""}
+    <p class="br-note">근거 소식은 평일 데일리 뉴스에서 가져옵니다. 화면 예시의 업체·제품·값은 가상입니다.</p></article>`;
+}
+function brPropHtml(p, n, I, opt = {}) {
+  const AR = { 생산관리: "pm", 외주관리: "om" }, sid = (I.date || "") + ":" + p.id, saved = (Store.state.briefSaved || []).some((x) => x.id === sid);
+    const e = p.evidence || {}, dr = p.direction || {}, key = (I.date || "") + ":" + p.id, num = opt.saved ? "★" : String(n).padStart(2, "0"), v = brStatus[key] || "";
     const steps = (p.arch && p.arch.steps) || [];
-    return `<article class="br-prop" id="br-p-${esc(p.id)}">
+    return `<article class="br-prop" id="${opt.saved ? "br-s-" : "br-p-"}${esc(p.id)}">
       <div class="am"><span class="no">${num}</span><span class="ar ${AR[p.area] || ""}">${esc(p.area || "")}</span><span>${brStars(p.imp)}</span><span>${esc(p.effort || "")}</span></div>
+      <div class="br-act">${opt.saved ? `<button type="button" class="br-ab ${voArm === "bdel:" + sid ? "armed" : ""}" data-br-del="${esc(sid)}">${voArm === "bdel:" + sid ? "한 번 더 누르면 삭제" : "저장 삭제"}</button>` : `<button type="button" class="br-ab ${saved ? "on" : ""}" data-br-save="${esc(p.id)}" ${saved ? "disabled" : ""}>${saved ? "★ 저장됨" : "☆ 저장"}</button>`}<button type="button" class="br-ab" data-br-xlsx="${esc(opt.saved ? "s:" + sid : p.id)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc(opt.saved ? "s:" + sid : p.id)}">PPT</button></div>
       <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${p.where ? `<p class="where">업무 단계 · ${esc(p.where)}</p>` : ""}
       <h4><span>1</span>근거</h4>
       <div class="two"><div><p class="lab">이번 기간 소식</p><ul class="evl">${(e.recent || []).map((x) => `<li><span class="m">${esc(x.date || "")} · ${esc(x.src || "")}</span><span class="tt">${brA(x.url, esc(x.title))}</span><span class="pt">${esc(x.point || "")}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div>
@@ -5377,35 +5416,180 @@ function brImproveHtml(D) {
       ${(dr.principles || []).length ? `<div class="pr">${dr.principles.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
       <h4><span>3</span>변경 절차</h4>
       <div class="br-scroll"><table class="proc"><thead><tr><th></th><th>단계</th><th>할 일</th><th>시스템</th><th>담당</th><th>시점</th></tr></thead><tbody>${(p.procedure || []).map((s2, k) => `<tr><td class="sn">${k + 1}</td><td class="stp">${esc(s2.step)}</td><td>${esc(s2.what)}<span class="ck">완료 기준 · ${esc(s2.check || "")}${s2.out ? ` · 산출물 ${esc(s2.out)}` : ""}</span></td><td>${esc(s2.sys || "")}</td><td>${esc(s2.who || "")}</td><td>${esc(s2.when || "")}</td></tr>`).join("")}</tbody></table></div>
-      ${steps.length ? `<div class="flow"><p class="lab">바뀐 뒤 일이 지나가는 길</p><ol>${steps.map((x) => `<li class="k-${esc(x.k || "sys")}"><small>${esc(x.sys || "")}</small>${esc(x.t || "")}</li>`).join("")}</ol></div>` : ""}
+      ${steps.length ? `<div class="flow"><p class="lab">업무예상 프로세스</p><ol>${steps.map((x) => `<li class="k-${esc(x.k || "sys")}"><small>${esc(x.sys || "")}</small>${esc(x.t || "")}</li>`).join("")}</ol></div>` : ""}
       ${p.mock && p.mock.rows ? `<div class="mock"><p class="lab">화면 예시 · ${esc(p.mock.path || p.mock.title || "")}</p><div class="br-scroll"><table><thead><tr>${(p.mock.cols || []).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${p.mock.rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : ""}
       <h4><span>4</span>효과 측정</h4>
       <div class="br-scroll"><table class="kpi"><thead><tr><th>지표</th><th>측정 방법</th><th>지금</th><th>목표</th></tr></thead><tbody>${(p.kpi || []).map((k2) => `<tr><td>${esc(k2.name)}</td><td>${esc(k2.how || "")}</td><td>${esc(k2.now || "")}</td><td>${esc(k2.target || "")}</td></tr>`).join("")}</tbody></table></div>
       ${(p.risks || []).length ? `<h4><span>5</span>주의할 점</h4><ul class="risk">${p.risks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <div class="go"><div><b>이번 주 첫 단계</b>${esc(p.first || "")}</div><select data-br-st="${esc(key)}" aria-label="진행 상태">${[["", "시작 전"], ["doing", "진행 중"], ["done", "완료"], ["skip", "보류"]].map(([k2, l]) => `<option value="${k2}" ${v === k2 ? "selected" : ""}>${l}</option>`).join("")}</select></div>
     </article>`;
-  };
-  const Ln = (D.learn || []).slice(0, 10), mx = Math.max(1, ...Ln.map((x) => x.n || 1)), A = D.archive || [];
-  return `<article class="br-paper">
-    <div class="br-kick"><span><b>업무 개선 리포트</b> · 주 2회 (월·수)</span><span><b>${esc(I.no || "")}</b> · 근거 기간 ${brMD(r.from)}~${brMD(r.to)}</span></div>
-    <h2 class="br-hl">${esc(I.headline || "업무 개선 리포트")}</h2>${I.summary ? `<p class="br-sum">${esc(I.summary)}</p>` : ""}
-    <div class="br-stats"><span><b>${esc(st.days ?? "-")}</b>일치 축약</span><span><b>${esc(st.items ?? "-")}</b>건 검토</span><span><b>${esc(st.used ?? "-")}</b>건 근거로 사용</span><span><b>${PS.length}</b>개 개선안</span>${(D.library || []).length ? `<span><b>${D.library.length}</b>건 누적 자료</span>` : ""}</div>
-    <nav class="br-toc">${PS.map((p, k) => `<a href="#br-p-${esc(p.id)}" data-br-jump="${esc(p.id)}"><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${esc(p.title)}</span><small><span class="${AR[p.area] || ""}">${esc(p.area || "")}</span> · ${brStars(p.imp)}</small></a>`).join("")}</nav>
-    ${PS.map((p, k) => prop(p, k + 1)).join("") || `<p class="muted">이번 호 개선안이 없습니다.</p>`}
-    ${Ln.length ? `<section class="br-acc"><div class="br-sh"><h3>누적 신호</h3><span>축약이 쌓일수록 횟수가 늘어난 주제</span></div>${Ln.map((x) => `<div class="sig"><span>${esc(x.t)}</span><span class="b"><i style="width:${((x.n || 1) / mx) * 100}%"></i></span><span class="c">${esc(x.n || 1)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}</section>` : ""}
-    ${A.length ? `<section class="br-acc"><div class="br-sh"><h3>지난 호 개선안</h3><span>${A.length}개 호</span></div>${A.map((a) => `<details><summary>${brMD(a.date)} ${esc(a.no || "")}<small>${esc(a.takeaway || "")}</small></summary><ol>${(a.titles || a.top || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>`).join("")}</section>` : ""}
-    <p class="br-note">근거 소식은 평일 데일리 뉴스에서 가져옵니다. 화면 예시의 업체·제품·값은 가상입니다.</p></article>`;
+  }
+
+// ---- 브리핑: 저장한 개선안 · 엑셀 · PPT ----
+function brSavedHtml() {
+  const L = Store.state.briefSaved || []; if (!L.length) return "";
+  return `<section class="br-acc" id="br-saved"><div class="br-sh"><h3>저장한 개선안</h3><span>${L.length}개 · 리포트가 바뀌어도 남고, PC · 휴대폰에 같이 보임</span></div>
+    ${L.map((x) => `<details class="br-sv" data-br-sv="${esc(x.id)}" ${br.svOpen[x.id] ? "open" : ""}><summary><b>${esc(x.p.title || "")}</b><small>${esc(x.no || brMD(x.date))} · ${esc(x.p.area || "")} · 저장 ${new Date(x.savedAt).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })}</small></summary>${brPropHtml(x.p, 0, { date: x.date, no: x.no }, { saved: true })}</details>`).join("")}</section>`;
+}
+function brTarget(v) {
+  if (String(v).startsWith("s:")) { const x = (Store.state.briefSaved || []).find((y) => y.id === v.slice(2)); return x ? { p: x.p, meta: { no: x.no, date: x.date }, n: 0 } : null; }
+  const I = br.issue || {}, PS = br.props || [], k = PS.findIndex((p) => p.id === v);
+  return k >= 0 ? { p: PS[k], meta: { no: I.no, date: I.date, headline: I.headline }, n: k + 1 } : null;
+}
+function brDownload(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name.replace(/[\\/:*?"<>|]/g, "_");
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+const brFile = (list, ext) => { const x = list[0], m = x.meta || {}; return `업무개선_${(m.no || m.date || "").replace(/\s+/g, "")}_${list.length > 1 ? "전체" : (x.n ? String(x.n).padStart(2, "0") + "_" : "") + String(x.p.title || "").slice(0, 30)}.${ext}`; };
+const BR_KIND = { new: "신규", ai: "AI", human: "사람 판단", bad: "문제", sys: "기존" };
+// 엑셀: 화면과 같은 순서 · 같은 내용 (근거 → 방향 → 변경 절차 → 업무예상 프로세스 → 화면 예시 → 효과 측정 → 주의할 점 → 첫 단계)
+function brXlsx(list) {
+  const W = [14, 16, 22, 32, 42, 18, 14, 10], T = (v, st = 3) => ({ v, s: st });
+  const rows = [], merges = [], heights = {};
+  const lines = (t, w) => Math.max(1, ...String(t || "").split("\n").map((ln) => Math.ceil(ln.length / Math.max(4, w / 1.9))));
+  const fit = (cells) => { const r = rows.length; let n = 1; cells.forEach((c, i) => { if (c && c.v && !/^https?:\/\//.test(String(c.v))) n = Math.max(n, lines(c.v, c.span || W[i] || 12)); }); if (n > 1) heights[r] = Math.min(240, 15 * n + 4); };   // 링크 칸은 높이 계산에서 뺌
+  const full = (text, st, h) => { rows.push([T(text, st)]); const r = rows.length; merges.push(`A${r}:H${r}`); heights[r] = h || Math.min(240, 15 * lines(text, 150) + 5); };
+  const head = (arr) => rows.push(arr.map((h) => T(h, 2)));
+  const row = (arr, mergeFrom) => { const cells = arr.map((v) => T(v == null ? "" : String(v))); if (mergeFrom != null) { const r = rows.length + 1; merges.push(`${iqColL(mergeFrom)}${r}:H${r}`); cells[mergeFrom].span = W.slice(mergeFrom).reduce((a, b) => a + b, 0); } rows.push(cells); fit(cells); };
+  const sec = (t) => { rows.push([]); full(t, 9, 20); };   // 9: 굵은 글씨 · 왼쪽 정렬 · 옅은 파랑
+  list.forEach(({ p, meta, n }, k) => {
+    const e = p.evidence || {}, dr = p.direction || {};
+    if (k) { rows.push([]); rows.push([]); }
+    full(`${n ? String(n).padStart(2, "0") + ". " : ""}${p.title || ""}`, 1, 26);
+    full(`업무 개선 리포트 · ${meta.no || meta.date || ""} · ${p.area || ""} · ${"★".repeat(p.imp || 1)}${"☆".repeat(3 - Math.min(3, p.imp || 1))} · ${p.effort || ""}`, 5);
+    if (p.effect) full(`효과: ${p.effect}`, 5);
+    if (p.where) full(`업무 단계: ${p.where}`, 5);
+    sec("1. 근거");
+    head(["구분", "날짜", "출처", "제목", "근거가 되는 이유", "링크", "", ""]);
+    (e.recent || []).forEach((x) => row(["이번 기간 소식", x.date, x.src, x.title, x.point, x.url]));
+    (e.cumulative || []).forEach((x) => row(["누적 근거", "", x.from, x.t], 3));
+    if ((p.tools || []).length) { head(["써볼 오픈소스", "순위", "저장소", "쓰임", "주의", "링크", "", ""]); p.tools.forEach((t) => row(["", t.rank, t.repo, t.why, t.caution, t.url])); }
+    sec("2. 방향");
+    row(["지금 문제", dr.problem || ""], 1); row(["바뀐 뒤 모습", dr.goal || ""], 1);
+    if ((dr.principles || []).length) row(["원칙", dr.principles.join(" · ")], 1);
+    sec("3. 변경 절차");
+    head(["No", "단계", "할 일", "완료 기준", "산출물", "시스템", "담당", "시점"]);
+    (p.procedure || []).forEach((x, i) => row([i + 1, x.step, x.what, x.check, x.out, x.sys, x.who, x.when]));
+    const steps = (p.arch && p.arch.steps) || [];
+    if (steps.length) { sec("업무예상 프로세스"); head(["No", "시스템", "할 일", "구분", "", "", "", ""]); steps.forEach((x, i) => row([i + 1, x.sys, x.t, BR_KIND[x.k] || "기존"])); }
+    if (p.mock && p.mock.rows) { sec(`화면 예시 (가상) · ${p.mock.path || p.mock.title || ""}`); head((p.mock.cols || []).slice(0, 8)); p.mock.rows.forEach((r) => row(r.slice(0, 8))); }
+    sec("4. 효과 측정");
+    head(["지표", "측정 방법", "지금", "목표", "", "", "", ""]);
+    (p.kpi || []).forEach((x) => row([x.name, x.how, x.now, x.target]));
+    if ((p.risks || []).length) { sec("5. 주의할 점"); p.risks.forEach((x, i) => row([`${i + 1}`, x], 1)); }
+    if (p.first) { sec("이번 주 첫 단계"); row(["", p.first], 1); }
+  });
+  return iqXlsx(list.length > 1 ? "업무 개선 리포트" : (list[0].p.title || "개선안"), rows, W, { headRow: 1, tableEnd: 1, merges, heights });
+}
+// PPT(.pptx)를 앱 안에서 직접 만듦 (외부 라이브러리 없이 — 사내망에서도 동작)
+function brPptx(list) {
+  const EM = (inch) => Math.round(inch * 914400), X = (t) => iqX(t);
+  const C = { ink: "1B1D1F", sub: "5F636A", faint: "8E9298", line: "D9DBDF", tint: "F4F5F2", work: "2F5D62", pm: "2F5D62", om: "8A5A16", bad: "9E2F23", badS: "FBE9E7", ok: "2F6B40", okS: "E9F3EB", ai: "5A3EB6", aiS: "EFEAFC", star: "C2410C" };
+  const FONT = "맑은 고딕";
+  const run = (t, o = {}) => `<a:r><a:rPr lang="ko-KR" sz="${Math.round((o.sz || 14) * 100)}"${o.b ? ' b="1"' : ""} dirty="0"><a:solidFill><a:srgbClr val="${o.c || C.ink}"/></a:solidFill><a:latin typeface="${FONT}"/><a:ea typeface="${FONT}"/></a:rPr><a:t>${X(t)}</a:t></a:r>`;
+  const para = (x) => { const o = typeof x === "string" ? { t: x } : x; const runs = (o.runs || [o]).filter((r) => r.t != null && r.t !== "").map((r) => run(r.t, { ...o, ...r })).join("");
+    return `<a:p><a:pPr${o.bullet ? ' marL="228600" indent="-228600"' : ""}${o.al ? ` algn="${o.al}"` : ""}>${o.sp ? `<a:spcBef><a:spcPts val="${o.sp * 100}"/></a:spcBef>` : ""}${o.bullet ? `<a:buFont typeface="Arial"/><a:buChar char="•"/>` : "<a:buNone/>"}</a:pPr>${runs || `<a:endParaRPr lang="ko-KR" sz="${Math.round((o.sz || 14) * 100)}" dirty="0"/>`}</a:p>`; };
+  const solid = (c) => `<a:solidFill><a:srgbClr val="${c}"/></a:solidFill>`;
+  let nid = 2;
+  const box = (x, y, w, h, paras, o = {}) => { const id = nid++;
+    return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Text ${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${EM(x)}" y="${EM(y)}"/><a:ext cx="${EM(w)}" cy="${EM(h)}"/></a:xfrm><a:prstGeom prst="${o.round ? "roundRect" : "rect"}"><a:avLst/></a:prstGeom>${o.fill ? solid(o.fill) : "<a:noFill/>"}${o.line ? `<a:ln w="${o.lw || 9525}">${solid(o.line)}${o.dash ? '<a:prstDash val="dash"/>' : ""}</a:ln>` : "<a:ln><a:noFill/></a:ln>"}</p:spPr>`
+      + `<p:txBody><a:bodyPr wrap="square" lIns="${EM(o.pad ?? 0.08)}" tIns="${EM(o.pad ?? 0.05)}" rIns="${EM(o.pad ?? 0.08)}" bIns="${EM(o.pad ?? 0.05)}" anchor="${o.anchor || "t"}" rtlCol="0"><a:normAutofit/></a:bodyPr><a:lstStyle/>${(Array.isArray(paras) ? paras : [paras]).map(para).join("")}</p:txBody></p:sp>`; };
+  const rule = (x, y, w, c = C.ink, wt = 19050) => { const id = nid++; return `<p:cxnSp><p:nvCxnSpPr><p:cNvPr id="${id}" name="Line ${id}"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr><a:xfrm><a:off x="${EM(x)}" y="${EM(y)}"/><a:ext cx="${EM(w)}" cy="0"/></a:xfrm><a:prstGeom prst="line"><a:avLst/></a:prstGeom><a:ln w="${wt}">${solid(c)}</a:ln></p:spPr></p:cxnSp>`; };
+  const table = (x, y, cols, rowsA, o = {}) => { const id = nid++, sz = o.sz || 11;
+    const ln = (tag) => `<a:${tag} w="6350">${solid(C.line)}</a:${tag}>`;
+    const est = (t, w) => String(t == null ? "" : t).split("\n").reduce((n, ln) => n + Math.max(1, Math.ceil(ln.length / Math.max(3, (w * 72) / (sz * 1.05)))), 0);
+    const hs = rowsA.map((r) => Math.max(0.32, ...r.map((c, i) => est(c, cols[i] - 0.15) * sz * 1.35 / 72 + 0.12)));
+    const tr = rowsA.map((r, ri) => `<a:tr h="${EM(hs[ri])}">${r.map((c) => `<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>${String(c == null ? "" : c).split("\n").map((ln, li) => para({ t: ln, sz: li ? sz - 1 : sz, b: ri === 0, c: ri === 0 || li ? C.sub : C.ink })).join("")}</a:txBody><a:tcPr marL="${EM(0.06)}" marR="${EM(0.06)}" marT="${EM(0.04)}" marB="${EM(0.04)}">${ln("lnL")}${ln("lnR")}${ln("lnT")}${ln("lnB")}${ri === 0 ? solid(C.tint) : ""}</a:tcPr></a:tc>`).join("")}</a:tr>`).join("");
+    const H = hs.reduce((a, b) => a + b, 0);
+    return { h: H, xml: `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${id}" name="Table ${id}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="${EM(x)}" y="${EM(y)}"/><a:ext cx="${EM(cols.reduce((a, b) => a + b, 0))}" cy="${EM(H)}"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1"/><a:tblGrid>${cols.map((w) => `<a:gridCol w="${EM(w)}"/>`).join("")}</a:tblGrid>${tr}</a:tbl></a:graphicData></a:graphic></p:graphicFrame>` }; };
+  const slides = [];
+  const slide = (shapes) => slides.push(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${shapes.join("")}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`);
+  const L = 0.6, Wd = 12.13;
+  const top = (meta, label, title) => [box(L, 0.3, Wd, 0.3, { runs: [{ t: "업무 개선 리포트", b: true }, { t: `  ·  ${meta.no || meta.date || ""}` }], sz: 11, c: C.sub }), rule(L, 0.66, Wd, C.ink, 25400),
+    box(L, 0.75, Wd, 0.55, { runs: [{ t: label + "  ", c: C.work, b: true }, { t: title || "", b: true }], sz: 20 })];
+  // 전체 내려받기면 표지 한 장
+  if (list.length > 1) { const m = list[0].meta || {};
+    slide([box(L, 0.5, Wd, 0.35, { t: `업무 개선 리포트  ·  ${m.no || m.date || ""}`, sz: 13, c: C.sub }), rule(L, 0.95, Wd, C.ink, 38100),
+      box(L, 1.15, Wd, 1.5, { t: m.headline || "업무 개선 리포트", sz: 30, b: true }),
+      box(L, 2.9, Wd, 3.8, list.map(({ p, n }) => ({ runs: [{ t: `${String(n).padStart(2, "0")}  `, b: true, c: C.work }, { t: p.title || "", b: true }, { t: `   ${p.area || ""} · ${"★".repeat(p.imp || 1)}`, c: C.sub, sz: 12 }], sz: 17, sp: 10 })))]); }
+  list.forEach(({ p, meta, n }) => {
+    const e = p.evidence || {}, dr = p.direction || {}, num = n ? String(n).padStart(2, "0") : "★", ac = p.area === "외주관리" ? C.om : C.pm;
+    // 1) 요약
+    slide([box(L, 0.3, Wd, 0.3, { runs: [{ t: "업무 개선 리포트", b: true }, { t: `  ·  ${meta.no || meta.date || ""}` }], sz: 11, c: C.sub }), rule(L, 0.66, Wd, C.ink, 25400),
+      box(L, 0.85, 1.4, 0.9, { t: num, sz: 44, b: true }), box(L + 1.5, 1.05, Wd - 1.5, 0.5, { runs: [{ t: p.area || "", b: true, c: ac }, { t: `   ${"★".repeat(p.imp || 1)}${"☆".repeat(3 - Math.min(3, p.imp || 1))}`, c: C.star }, { t: `   ${p.effort || ""}`, c: C.sub }], sz: 15 }),
+      box(L, 1.85, Wd, 1.35, { t: p.title || "", sz: 28, b: true }),
+      box(L, 3.25, Wd, 1.0, { t: p.effect || "", sz: 17 }),
+      ...(p.where ? [box(L, 4.25, Wd, 0.6, { runs: [{ t: "업무 단계  ", b: true, c: C.sub }, { t: p.where, c: C.sub }], sz: 13 })] : []),
+      ...(p.first ? [box(L, 5.15, Wd, 1.55, [{ t: "이번 주 첫 단계", sz: 12, b: true, c: C.sub }, { t: p.first, sz: 15, sp: 4 }], { fill: C.tint, pad: 0.18 })] : [])]);
+    // 2) 근거
+    const rec = (e.recent || []).flatMap((x) => [{ runs: [{ t: `${x.date || ""} · ${x.src || ""}  `, c: C.sub, sz: 11 }, { t: x.title || "", b: true }], sz: 13, sp: 8 }, { t: x.point || "", sz: 12, c: C.ink }]);
+    const cum = (e.cumulative || []).flatMap((x) => [{ t: x.t || "", sz: 13, b: true, sp: 8 }, { t: x.from || "", sz: 11, c: C.sub }]);
+    const tl = (p.tools || []).flatMap((t) => [{ runs: [{ t: t.repo || "", b: true }, { t: `  ${t.rank || ""}`, c: C.sub, sz: 10 }], sz: 12, sp: 6 }, { t: t.why || "", sz: 11 }, ...(t.caution ? [{ t: "주의 · " + t.caution, sz: 10, c: C.bad }] : [])]);
+    slide([...top(meta, "1  근거", p.title), box(L, 1.45, 6.0, 0.35, { t: "이번 기간 소식", sz: 12, b: true, c: C.sub }), box(L, 1.8, 6.0, tl.length ? 3.2 : 5.1, rec.length ? rec : ["없음"]),
+      box(L + 6.3, 1.45, 5.8, 0.35, { t: "누적 근거", sz: 12, b: true, c: C.sub }), box(L + 6.3, 1.8, 5.8, tl.length ? 3.2 : 5.1, cum.length ? cum : ["없음"]),
+      ...(tl.length ? [box(L, 5.15, Wd, 1.75, [{ t: "써볼 오픈소스 · 깃허브 급상승에서", sz: 11, b: true, c: C.sub }, ...tl], { fill: C.tint, pad: 0.14 })] : [])]);
+    // 3) 방향 + 업무예상 프로세스
+    const steps = ((p.arch && p.arch.steps) || []).slice(0, 6), sw = steps.length ? (Wd - 0.3 * (steps.length - 1)) / steps.length : 0;
+    const KF = { new: [C.okS, C.ok], ai: [C.aiS, C.ai], bad: [C.badS, C.bad], human: ["FFFFFF", C.ink], sys: [C.tint, C.ink] };
+    slide([...top(meta, "2  방향", p.title),
+      box(L, 1.45, 5.95, 2.35, [{ t: "지금 문제", sz: 12, b: true, c: C.bad }, { t: dr.problem || "", sz: 13, sp: 4 }], { line: C.line, pad: 0.15 }),
+      box(L + 6.18, 1.45, 5.95, 2.35, [{ t: "바뀐 뒤 모습", sz: 12, b: true, c: C.ok }, { t: dr.goal || "", sz: 13, sp: 4 }], { line: C.line, pad: 0.15 }),
+      ...((dr.principles || []).length ? [box(L, 3.9, Wd, 0.45, { t: "원칙  ·  " + dr.principles.join("   ·   "), sz: 12, c: C.sub })] : []),
+      ...(steps.length ? [box(L, 4.5, Wd, 0.35, { t: "업무예상 프로세스", sz: 12, b: true, c: C.sub }),
+        ...steps.flatMap((x, i) => { const [f, c] = KF[x.k] || KF.sys, xx = L + i * (sw + 0.3);
+          return [box(xx, 4.9, sw, 1.3, [{ runs: [{ t: `${i + 1}  `, b: true }, { t: x.sys || "", c: C.sub }], sz: 10 }, { t: x.t || "", sz: 13, b: true, c, sp: 4 }, ...(BR_KIND[x.k] && x.k !== "sys" ? [{ t: BR_KIND[x.k], sz: 10, c, sp: 2 }] : [])], { fill: f, line: x.k === "human" ? C.ink : null, dash: x.k === "human", round: true, pad: 0.1 }),
+            ...(i < steps.length - 1 ? [box(xx + sw, 5.3, 0.3, 0.45, { t: "→", sz: 16, c: C.faint, al: "ctr" }, { pad: 0 })] : [])]; })] : [])]);
+    // 4) 변경 절차
+    const pr = table(L, 1.45, [0.5, 1.7, 6.2, 1.6, 1.1, 1.03], [["No", "단계", "할 일 · 완료 기준", "시스템", "담당", "시점"], ...(p.procedure || []).map((x, i) => [i + 1, x.step, `${x.what || ""}${x.check ? `\n완료 기준 · ${x.check}` : ""}${x.out ? ` · 산출물 ${x.out}` : ""}`, x.sys, x.who, x.when])], { sz: 11 });
+    slide([...top(meta, "3  변경 절차", p.title), pr.xml]);
+    // 5) 효과 측정 · 주의할 점
+    const kp = table(L, 1.45, [2.6, 4.5, 2.5, 2.53], [["지표", "측정 방법", "지금", "목표"], ...(p.kpi || []).map((x) => [x.name, x.how, x.now, x.target])], { sz: 12 });
+    slide([...top(meta, "4  효과 측정", p.title), kp.xml, ...((p.risks || []).length ? [box(L, 1.45 + kp.h + 0.35, Wd, 0.35, { t: "주의할 점", sz: 12, b: true, c: C.sub }), box(L, 1.8 + kp.h + 0.35, Wd, Math.max(0.8, 5.4 - kp.h - 0.4), p.risks.map((x) => ({ t: x, sz: 13, bullet: true, sp: 4 })))] : [])]);
+    // 6) 화면 예시 (가상)
+    if (p.mock && p.mock.rows && (p.mock.cols || []).length) { const cs = p.mock.cols.slice(0, 8), cw = Wd / cs.length;
+      slide([...top(meta, "화면 예시", p.mock.path || p.mock.title || ""), table(L, 1.45, cs.map(() => cw), [cs, ...p.mock.rows.map((r) => r.slice(0, cs.length))], { sz: 11 }).xml, box(L, 6.8, Wd, 0.35, { t: "화면 예시 · 업체 · 제품 · 값은 가상", sz: 10, c: C.faint })]); }
+  });
+  const NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', RT = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", PT = "application/vnd.openxmlformats-officedocument.presentationml";
+  const grp = '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>';
+  const fnt = `<a:latin typeface="${FONT}"/><a:ea typeface="${FONT}"/><a:cs typeface=""/>`, ph3 = (t) => t.repeat(3);
+  const theme = `${H}<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office"><a:themeElements><a:clrScheme name="Office"><a:dk1><a:srgbClr val="1B1D1F"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="2F5D62"/></a:dk2><a:lt2><a:srgbClr val="F4F5F2"/></a:lt2><a:accent1><a:srgbClr val="2F5D62"/></a:accent1><a:accent2><a:srgbClr val="8A5A16"/></a:accent2><a:accent3><a:srgbClr val="2F6B40"/></a:accent3><a:accent4><a:srgbClr val="9E2F23"/></a:accent4><a:accent5><a:srgbClr val="5A3EB6"/></a:accent5><a:accent6><a:srgbClr val="5F636A"/></a:accent6><a:hlink><a:srgbClr val="2F5D62"/></a:hlink><a:folHlink><a:srgbClr val="5A3EB6"/></a:folHlink></a:clrScheme><a:fontScheme name="Office"><a:majorFont>${fnt}</a:majorFont><a:minorFont>${fnt}</a:minorFont></a:fontScheme><a:fmtScheme name="Office"><a:fillStyleLst>${ph3('<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>')}</a:fillStyleLst><a:lnStyleLst>${ph3('<a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>')}</a:lnStyleLst><a:effectStyleLst>${ph3("<a:effectStyle><a:effectLst/></a:effectStyle>")}</a:effectStyleLst><a:bgFillStyleLst>${ph3('<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>')}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`;
+  const master = `${H}<p:sldMaster ${NS}><p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg><p:spTree>${grp}</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle><a:lvl1pPr><a:defRPr sz="3200"/></a:lvl1pPr></p:titleStyle><p:bodyStyle><a:lvl1pPr><a:defRPr sz="1800"/></a:lvl1pPr></p:bodyStyle><p:otherStyle><a:lvl1pPr><a:defRPr sz="1800"/></a:lvl1pPr></p:otherStyle></p:txStyles></p:sldMaster>`;
+  const layout = `${H}<p:sldLayout ${NS} type="blank" preserve="1"><p:cSld name="Blank"><p:spTree>${grp}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`;
+  const rels = (arr) => `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${arr.map(([id, t, tg]) => `<Relationship Id="${id}" Type="${RT}/${t}" Target="${tg}"/>`).join("")}</Relationships>`;
+  const files = [
+    { name: "[Content_Types].xml", data: `${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="${PT}.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="${PT}.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="${PT}.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${slides.map((_, i) => `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="${PT}.slide+xml"/>`).join("")}</Types>` },
+    { name: "_rels/.rels", data: rels([["rId1", "officeDocument", "ppt/presentation.xml"]]) },
+    { name: "ppt/presentation.xml", data: `${H}<p:presentation ${NS} saveSubsetFonts="1"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${slides.map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${i + 3}"/>`).join("")}</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>` },
+    { name: "ppt/_rels/presentation.xml.rels", data: rels([["rId1", "slideMaster", "slideMasters/slideMaster1.xml"], ["rId2", "theme", "theme/theme1.xml"], ...slides.map((_, i) => [`rId${i + 3}`, "slide", `slides/slide${i + 1}.xml`])]) },
+    { name: "ppt/slideMasters/slideMaster1.xml", data: master },
+    { name: "ppt/slideMasters/_rels/slideMaster1.xml.rels", data: rels([["rId1", "slideLayout", "../slideLayouts/slideLayout1.xml"], ["rId2", "theme", "../theme/theme1.xml"]]) },
+    { name: "ppt/slideLayouts/slideLayout1.xml", data: layout },
+    { name: "ppt/slideLayouts/_rels/slideLayout1.xml.rels", data: rels([["rId1", "slideMaster", "../slideMasters/slideMaster1.xml"]]) },
+    { name: "ppt/theme/theme1.xml", data: theme },
+    ...slides.flatMap((x, i) => [{ name: `ppt/slides/slide${i + 1}.xml`, data: x }, { name: `ppt/slides/_rels/slide${i + 1}.xml.rels`, data: rels([["rId1", "slideLayout", "../slideLayouts/slideLayout1.xml"]]) }]),
+  ];
+  return new Blob([iqZip(files)], { type: `${PT}.presentation` });
 }
 function brClick(e) {
   if (ui.view !== "briefing") return;
-  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump]"); if (!t) return;
+  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all]"); if (!t) return;
+  if (t.dataset.brSave) { const I = br.issue || {}, p = (br.props || []).find((x) => x.id === t.dataset.brSave); if (!p) return;
+    Store.saveBrief({ id: (I.date || "") + ":" + p.id, no: I.no || "", date: I.date || "", p: JSON.parse(JSON.stringify(p)) }); toast("저장했습니다 — 아래 '저장한 개선안'에 남습니다"); return; }
+  if (t.dataset.brDel) { const k = "bdel:" + t.dataset.brDel; clearTimeout(voArmT);
+    if (voArm !== k) { voArm = k; render(); voArmT = setTimeout(() => { voArm = null; if (ui.view === "briefing") render(); }, 3000); return; }
+    voArm = null; Store.deleteBrief(t.dataset.brDel); toast("저장한 개선안을 지웠습니다"); return; }
+  if (t.dataset.brXlsx || t.dataset.brPpt) { const tg = brTarget(t.dataset.brXlsx || t.dataset.brPpt); if (!tg) return;
+    try { if (t.dataset.brXlsx) brDownload(brXlsx([tg]), brFile([tg], "xlsx")); else brDownload(brPptx([tg]), brFile([tg], "pptx")); toast("내려받았습니다"); } catch (err) { toast("만들지 못했습니다: " + err.message); } return; }
+  if (t.dataset.brAll) { const I = br.issue || {}, list = (br.props || []).map((p, i) => ({ p, meta: { no: I.no, date: I.date, headline: I.headline }, n: i + 1 })); if (!list.length) return;
+    try { if (t.dataset.brAll === "xlsx") brDownload(brXlsx(list), brFile(list, "xlsx")); else brDownload(brPptx(list), brFile(list, "pptx")); toast("이번 호 전체를 내려받았습니다"); } catch (err) { toast("만들지 못했습니다: " + err.message); } return; }
   if (t.dataset.brTab) { br.tab = t.dataset.brTab; try { localStorage.setItem("scheduler:brief-tab", br.tab); } catch (_) {} render(); return; }
   if (t.hasAttribute("data-br-reload")) { brLoad(true); return; }
   if (t.dataset.brDay) { br.idx += +t.dataset.brDay; br.flip = {}; render(); return; }
   if (t.dataset.brFlip) { br.flip[t.dataset.brFlip] = !br.flip[t.dataset.brFlip]; render(); return; }
   if (t.dataset.brRg) { br.rg = t.dataset.brRg; render(); return; }
   if (t.dataset.brCg) { br.cg = t.dataset.brCg; render(); return; }
-  if (t.dataset.brJump) { e.preventDefault(); const el = document.getElementById("br-p-" + t.dataset.brJump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  if (t.dataset.brJump) { e.preventDefault(); const el = document.getElementById(t.dataset.brJump === "saved" ? "br-saved" : "br-p-" + t.dataset.brJump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 function brInput(e) {
   if (ui.view !== "briefing" || e.target.id !== "br-q") return;
@@ -6231,7 +6415,7 @@ function iqZip(files) {
 }
 const iqX = (v) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const iqColL = (i) => { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
-// rows: [[{v, s}]] — s: 1 제목 · 2 머리 · 3 글자 · 4 숫자 · 5 안내
+// rows: [[{v, s}]] — s: 1 제목 · 2 머리 · 3 글자 · 4 숫자 · 5 안내 · 6~8 변동형 강조 · 9 굵은 왼쪽 정렬 소제목
 function iqXlsx(sheetName, rows, widths, opt) {
   const fEnd = opt.tableEnd || rows.length, hts = opt.heights || {};
   const sheetRows = rows.map((row, ri) => `<row r="${ri + 1}"${hts[ri + 1] ? ` ht="${hts[ri + 1]}" customHeight="1"` : ""}>${row.map((c, ci) => { if (c == null || c.v == null || c.v === "") return c && c.s ? `<c r="${iqColL(ci)}${ri + 1}" s="${c.s}"/>` : "";
@@ -6247,7 +6431,7 @@ function iqXlsx(sheetName, rows, widths, opt) {
     + `<fonts count="3"><font><sz val="10"/><name val="맑은 고딕"/></font><font><b/><sz val="10"/><name val="맑은 고딕"/></font><font><b/><sz val="14"/><name val="맑은 고딕"/></font></fonts>`
     + `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8EEF8"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFBF0B8"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE9F3EB"/><bgColor indexed="64"/></patternFill></fill></fills>`
     + `<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFC9D3E2"/></left><right style="thin"><color rgb="FFC9D3E2"/></right><top style="thin"><color rgb="FFC9D3E2"/></top><bottom style="thin"><color rgb="FFC9D3E2"/></bottom><diagonal/></border></borders>`
-    + `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">`
+    + `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10">`
     + `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>`
     + `<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>`
     + `<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`
@@ -6257,6 +6441,7 @@ function iqXlsx(sheetName, rows, widths, opt) {
     + `<xf numFmtId="3" fontId="0" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>`
     + `<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`
     + `<xf numFmtId="3" fontId="1" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>`
+    + `<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>`
     + `</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
   const safe = (sheetName || "탐색").replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31) || "탐색";
   return iqZip([
@@ -7453,7 +7638,7 @@ function syncSeedOnly(d) {
   if (!ids.size || (d.vendors || []).length || (d.inquiries || []).length) return false;
   return [...(d.events || []), ...(d.todos || []), ...(d.projects || []), ...(d.orders || [])].every((x) => ids.has(x.id));
 }
-const syncCanon = (d) => { const o = {}; ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders"].forEach((k) => (o[k] = d[k] || [])); return o; };
+const syncCanon = (d) => { const o = {}; ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved"].forEach((k) => (o[k] = d[k] || [])); return o; };
 // 기준 고르기: local = 이 기기 내용을 서버에 · server = 서버 내용을 이 기기에 · merge = 양쪽 항목을 모두 남김(같은 항목은 이 기기 쪽)
 async function syncChoose(kind) {
   const full = (await supaFetch(`${rowUrl()}&select=data,updated_at`))[0];
@@ -7478,7 +7663,7 @@ function syncBaseGet() { try { return JSON.parse(localStorage.getItem(SYNC_BASE_
 // 3방향 합치기: 한쪽만 바꾼 항목은 바꾼 쪽(삭제 포함), 둘 다 바꾼 항목은 이 기기 쪽
 function syncMerge3(base, local, server) {
   const out = { ...server };
-  ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders"].forEach((k) => {
+  ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved"].forEach((k) => {
     const B = new Map((base[k] || []).map((x) => [x.id, JSON.stringify(x)]));
     const L = new Map((local[k] || []).map((x) => [x.id, x])), S = new Map((server[k] || []).map((x) => [x.id, x]));
     const res = [];
