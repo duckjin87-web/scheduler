@@ -2816,7 +2816,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-12 · 업무 일지 (한 줄 입력 · 그날 한 일 · 이번 주 분석 · 시간대별 상세)";
+const APP_VERSION = "2026-12-12 · 업무 일지 전체 목록 엑셀 (분석용)";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -5910,7 +5910,7 @@ function brWorkHtml() {
     <header class="br-mast2"><div><h2>업무 일지</h2><p class="br-meta">30분 칸 · 시스템 · 정기/우발 · 내용 → 어디에 시간이 쓰이는지 쌓아서 봄</p></div><span class="wl-trial">12/18까지 전부 기록 → 고정 프리셋 확정</span></header>
     <div class="wl-wk"><span class="br-nav2"><button type="button" data-wl-wk="-1" aria-label="지난 주">‹</button><b>${wlMD(D[0])} – ${wlMD(D[5])}</b><button type="button" data-wl-wk="1" aria-label="다음 주">›</button></span>
       <span class="wl-days">${D.map((d) => { const n = E.filter((e) => e.date === d).length; return `<button type="button" data-wl-day="${d}" class="${d === wl.day ? "on" : ""} ${d === today ? "td" : ""}">${wlMD(d)}${n ? `<small>${n}</small>` : ""}</button>`; }).join("")}</span>
-      <span class="br-sp"></span><button type="button" class="br-ab" data-wl-xlsx>엑셀 (OneNote 모양)</button></div>
+      <span class="br-sp"></span><button type="button" class="br-ab" data-wl-xlsx title="이번 주 · 30분 줄 × 날짜 표">이번 주 (OneNote 모양)</button><button type="button" class="br-ab dark" data-wl-all title="모든 기록을 한 줄씩 · 분석용">전체 목록 엑셀 (${(E || []).length}건)</button></div>
     <section class="wl-sec"><div class="br-sh2"><h3>${wlMD(wl.day)} 한 일</h3><span>${L.length}건 · 누르면 위 입력줄에서 수정</span></div>${dayT}</section>
     <section class="wl-sec"><div class="br-sh2"><h3>이번 주 분석</h3><span>기록된 ${nd}일 · 점심 제외</span></div>${an}</section>
     <section class="wl-sec"><button type="button" class="wl-gt" data-wl-grid aria-expanded="${wl.gridOpen}">${wl.gridOpen ? "▾" : "▸"} 시간대별 상세 (주간 표)<small>${wl.gridOpen ? "접기" : "필요할 때 열어서 확인"}</small></button>${grid}</section>
@@ -5933,6 +5933,17 @@ function wlXlsx() {
   E.filter((e) => D.includes(e.date)).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)).forEach((e) => rows.push([T(wlMD(e.date)), T(e.start), T(wlT(wlM(e.start) + (e.slots || 1) * 30)), T(wlSysL(e)), T(e.freq), T(wlKindOf(e)), T(e.text)]));
   return iqXlsx("업무 일지", rows, [12, 28, 28, 28, 28, 28, 28], { headRow: 2, tableEnd: 2, merges, heights });
 }
+// 전체 목록 (분석용): 한 줄 = 기록 하나, 첫 줄 머리글 + 필터 → 엑셀 피벗 · AI 분석에 바로 씀
+function wlXlsxAll() {
+  const E = (Store.state.worklog || []).slice().sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start) || String(a.at).localeCompare(String(b.at)));
+  const real = (e) => { let m = 0; for (let k = 0; k < (e.slots || 1); k++) { const s = wlT(wlM(e.start) + k * 30); m += 30 / Math.max(1, E.filter((x) => x.date === e.date && wlCovers(x, s)).length); } return Math.round(m * 10) / 10; };
+  const H = ["날짜", "요일", "주(월요일)", "시작", "끝", "길이(분)", "실제 분(같은 칸 나눔)", "시스템", "Teams", "메일", "SRM", "SAP", "엑셀", "회의", "기타", "빈도", "업무 종류", "종류 직접 지정", "한 일", "기록 시각", "id"];
+  const T = (v, st = 3) => ({ v, s: st }), rows = [H.map((h) => T(h, 2))];
+  E.forEach((e) => { const sy = e.sys && e.sys.length ? e.sys : ["기타"], d = parseYMD(e.date);
+    rows.push([T(e.date), T(brW[d.getDay()]), T(wlWeekOf(e.date)), T(e.start), T(wlT(wlM(e.start) + (e.slots || 1) * 30)), T((e.slots || 1) * 30), T(real(e)), T(sy.join("+")),
+      ...["Teams", "메일", "SRM", "SAP", "엑셀", "회의", "기타"].map((k) => T(sy.includes(k) ? 1 : 0)), T(e.freq), T(wlKindOf(e)), T(e.kind ? "Y" : ""), T(e.text), T(e.at ? new Date(e.at).toLocaleString("ko-KR") : ""), T(e.id)]); });
+  return iqXlsx("업무 일지 전체", rows, [11, 5, 11, 7, 7, 8, 10, 12, 6, 6, 6, 6, 6, 6, 6, 6, 10, 8, 50, 20, 22], { headRow: 1, tableEnd: rows.length });
+}
 function wlClick(t) {
   const ds = t.dataset;
   if (ds.wlTm) { const m = wlM(wl.start) + +ds.wlTm; if (m >= 8 * 60 && m + wl.slots * 30 <= 20 * 60) { wl.start = wlT(m); wl.auto = false; } render(); return true; }
@@ -5949,6 +5960,8 @@ function wlClick(t) {
     if (voArm !== k) { voArm = k; render(); voArmT = setTimeout(() => { voArm = null; if (ui.view === "briefing") render(); }, 3000); return true; }
     voArm = null; Store.wlDelete(wl.edit); Object.assign(wl, { edit: null, text: "", kind: "", slots: 1, auto: true }); toast("기록을 지웠습니다"); return true; }
   if (t.hasAttribute("data-wl-save")) { wlSave(); return true; }
+  if (t.hasAttribute("data-wl-all")) { const n = (Store.state.worklog || []).length; if (!n) { toast("기록이 없습니다"); return true; }
+    try { brDownload(wlXlsxAll(), `업무일지_전체_${todayStr()}.xlsx`); toast(`전체 ${n}건을 내려받았습니다`); } catch (err) { toast("만들지 못했습니다: " + err.message); } return true; }
   if (t.hasAttribute("data-wl-xlsx")) { try { brDownload(wlXlsx(), `업무일지_${wl.wk}.xlsx`); toast("내려받았습니다"); } catch (err) { toast("만들지 못했습니다: " + err.message); } return true; }
   return false;
 }
@@ -6112,7 +6125,7 @@ function brPptx(list) {
 }
 function brClick(e) {
   if (ui.view !== "briefing") return;
-  const w = e.target.closest("[data-wl-tm],[data-wl-now],[data-wl-wk],[data-wl-day],[data-wl-grid],[data-wl-c],[data-wl-e],[data-wl-cancel],[data-wl-del],[data-wl-save],[data-wl-xlsx]");
+  const w = e.target.closest("[data-wl-tm],[data-wl-now],[data-wl-wk],[data-wl-day],[data-wl-grid],[data-wl-c],[data-wl-e],[data-wl-cancel],[data-wl-del],[data-wl-save],[data-wl-xlsx],[data-wl-all]");
   if (w && wlClick(w)) return;
   const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s],[data-br-open],[data-br-more],[data-br-gh],[data-br-card],[data-br-deep],[data-br-go],[data-br-pop],[data-br-cyc],[data-br-ptab],[data-br-blall],[data-br-sumx],[data-br-bs],[data-br-bm],[data-br-bsave]"); if (!t) return;
   if (t.dataset.brOpen) { br.open[t.dataset.brOpen] = !br.open[t.dataset.brOpen]; render(); return; }
