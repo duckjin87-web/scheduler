@@ -1776,6 +1776,20 @@
   .pin-qa input{flex:1;min-width:0;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:6px;font-size:12px;padding:6px 8px;outline:none;}
   .pin-qa input:focus{border-color:var(--work);background:var(--surface);}
   .pin-qa button{border:none;background:var(--work);color:#fff;border-radius:6px;font-size:11.5px;font-weight:700;padding:6px 10px;flex:none;}
+  /* 고정 팝업 업무 일지 (두 줄) */
+  .pin-wl{padding:7px 10px;border-bottom:1px solid var(--border);background:var(--surface-2);display:flex;flex-direction:column;gap:5px;}
+  .pin-wl .r1,.pin-wl .r2{display:flex;align-items:center;gap:3px;}
+  .pin-wl .lb{flex:none;font-size:10.5px;font-weight:800;color:var(--work);white-space:nowrap;}
+  .pin-wl .lb b{font-size:10px;background:var(--work);color:#fff;border-radius:999px;padding:0 5px;margin-left:2px;} .pin-wl .lb b:empty{display:none;}
+  .pin-wl button[data-pwl-tm]{flex:none;width:17px;height:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;font-size:13px;line-height:1;padding:0;cursor:pointer;}
+  .pin-wl .tm{flex:none;font-family:ui-monospace,Consolas,monospace;font-size:12px;min-width:36px;text-align:center;cursor:pointer;} .pin-wl .tm.man{color:var(--high);}
+  .pin-wl select{flex:1 1 0;min-width:0;height:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;font-size:11.5px;padding:0 2px;}
+  .pin-wl select[id$="-wl-sys"]{flex:2 1 0;} .pin-wl select[id$="-wl-fq"]{flex:0 0 40px;}
+  .pin-wl select.ug{border-color:var(--urgent);color:var(--urgent);font-weight:700;}
+  .pin-wl input{flex:1;min-width:0;height:28px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:6px;font-size:12px;padding:0 8px;outline:none;}
+  .pin-wl input:focus{border-color:var(--work);}
+  .pin-wl .r2 button{flex:none;height:28px;border:none;background:var(--work);color:#fff;border-radius:6px;font-size:11.5px;font-weight:700;padding:0 10px;cursor:pointer;}
+  .pin-widget.collapsed .pin-wl, body.pip-collapsed #pip-wl{display:none;}
   .pin-head button.on{background:rgba(255,255,255,.4);}
   .pin-body{padding:8px 10px;overflow:auto;}
   .pin-todo{display:flex;align-items:flex-start;gap:8px;padding:6px;border-radius:7px;margin-bottom:4px;}
@@ -2797,6 +2811,7 @@
       <button type="button" class="sb" id="pin-fs-up" title="글자 크게">＋</button>
       <span class="sv" id="pin-fs-val">100%</span>
     </div>
+    <div class="pin-wl" id="pin-wl"></div>
     <div class="pin-qa" id="pin-qa" hidden>
       <select id="pin-qa-kind"><option value="todo">할 일</option><option value="event">일정</option></select>
       <input id="pin-qa-input" type="text" placeholder="제목 입력 후 Enter" autocomplete="off" />
@@ -2816,7 +2831,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-12 · 업무 일지 전체 목록 엑셀 (분석용)";
+const APP_VERSION = "2026-12-12 · 고정 팝업에 업무 일지 두 줄 입력";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -8798,6 +8813,7 @@ async function openPip() {
         <button type="button" class="sb" id="pip-fs-up" title="글자 크게">＋</button>
         <span class="sv" id="pip-fs-val">${pinState.fontScale}%</span>
       </div>
+      <div class="pin-wl" id="pip-wl"></div>
       <div id="pip-qa" class="pin-qa" style="display:none;">
         <select id="pip-qa-kind"><option value="todo">할 일</option><option value="event">일정</option></select>
         <input id="pip-qa-input" type="text" placeholder="제목 입력 후 Enter" autocomplete="off" />
@@ -8838,6 +8854,7 @@ async function openPip() {
     doc.getElementById("pip-fs-up").addEventListener("click", () => fsApply(pinState.fontScale + 5, true));
     doc.getElementById("pip-add").addEventListener("click", () => { const r = doc.getElementById("pip-qa"); const show = (r.style.display === "none" || !r.style.display); r.style.display = show ? "flex" : "none"; if (show) setTimeout(() => doc.getElementById("pip-qa-input").focus(), 20); });
     wireQuickAdd(doc, "pip-qa-kind", "pip-qa-input", "pip-qa-go");
+    pinWlMount(doc, "pip");
     const pop = doc.getElementById("pip-opacity");
     pop.addEventListener("input", () => {
       pinState.opacity = parseInt(pop.value, 10);
@@ -8916,7 +8933,7 @@ function renderPin() {
     if (pb) { pb.innerHTML = pinItemsHtml(); pb.style.opacity = ""; }
     const cnt = pipWin.document.getElementById("pip-cnt");   // 접어 둬도 남은 개수는 보이게
     if (cnt) { const n = Store.state.todos.filter((t) => !t.done && t.due && t.due <= todayStr()).length; cnt.textContent = n ? String(n) : ""; }
-    pipSyncTheme();
+    pipSyncTheme(); pinWlRefresh(pipWin.document, "pip");
     applyPinFont(); renderPinTicker();
     w.hidden = true; return;
   }
@@ -8932,7 +8949,40 @@ function renderPin() {
   document.getElementById("pin-fs").value = pinState.fontScale;
   document.getElementById("pin-fs-val").textContent = pinState.fontScale + "%";
   document.getElementById("pin-body").innerHTML = pinItemsHtml();
+  pinWlRefresh(document, "pin");
   applyPinFont(); renderPinTicker();
+}
+// 고정 팝업 업무 일지 두 줄: ① 시간 ‹ › · 시스템 · 빈도 ② 한 일 + 입력(엔터) — 오늘 날짜로 바로 기록
+const pwl = { auto: true, start: "", sys: "Teams", freq: "정기", flash: 0 };
+function pinWlMount(doc, px) {
+  const box = doc.getElementById(px + "-wl"); if (!box) return;
+  box.innerHTML = `<div class="r1"><span class="lb" title="업무 일지 · 오늘 기록 수">일지 <b id="${px}-wl-n"></b></span><button type="button" data-pwl-tm="-30" aria-label="30분 앞으로">‹</button><b class="tm" id="${px}-wl-t" title="지금 시각 기준"></b><button type="button" data-pwl-tm="30" aria-label="30분 뒤로">›</button>
+    <select id="${px}-wl-sys" aria-label="시스템">${WL_SYS.map((x) => `<option>${x}</option>`).join("")}</select><select id="${px}-wl-fq" aria-label="빈도"><option>정기</option><option>우발</option></select></div>
+    <div class="r2"><input type="text" id="${px}-wl-tx" maxlength="200" placeholder="한 일 입력 후 Enter" autocomplete="off" aria-label="한 일" /><button type="button" id="${px}-wl-go">입력</button></div>`;
+  const $ = (id) => doc.getElementById(px + id), tx = $("-wl-tx");
+  $("-wl-sys").addEventListener("change", (e) => { pwl.sys = e.target.value; });
+  $("-wl-fq").addEventListener("change", (e) => { pwl.freq = e.target.value; pinWlRefresh(doc, px); });
+  box.addEventListener("click", (e) => { const b = e.target.closest("[data-pwl-tm]"); if (!b) return;
+    const m = wlM(pwl.auto ? wlNow() : pwl.start) + +b.dataset.pwlTm; if (m >= 8 * 60 && m < 20 * 60) { pwl.start = wlT(m); pwl.auto = m === wlM(wlNow()); } pinWlRefresh(doc, px); });
+  $("-wl-t").addEventListener("click", () => { pwl.auto = true; pinWlRefresh(doc, px); });   // 시간 누르면 지금 시각으로
+  const go = () => { const text = tx.value.trim(); if (!text) { tx.focus(); return; }
+    const start = pwl.auto ? wlNow() : pwl.start;
+    Store.wlAdd({ date: todayStr(), start, slots: 1, sys: String(pwl.sys).split("+"), freq: pwl.freq, text, kind: "" });
+    if (!pwl.auto) { const nx = wlM(start) + 30; if (nx < 20 * 60) pwl.start = wlT(nx); }      // 손으로 옮긴 시간이면 다음 칸으로
+    pwl.freq = "정기"; tx.value = ""; tx.placeholder = `✓ ${start} 기록됨 · 다음 일 입력 후 Enter`; clearTimeout(pwl.flash);
+    pwl.flash = setTimeout(() => { ["pip", "pin"].forEach((p2) => { const d = p2 === "pip" ? pipWin && pipWin.document : document; const x = d && d.getElementById(p2 + "-wl-tx"); if (x) x.placeholder = "한 일 입력 후 Enter"; }); }, 2500);
+    pinWlRefresh(doc, px); tx.focus(); };
+  $("-wl-go").addEventListener("click", go);
+  tx.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
+  pinWlRefresh(doc, px);
+}
+function pinWlRefresh(doc, px) {
+  if (!doc) return; const t = doc.getElementById(px + "-wl-t"); if (!t) return;
+  if (!pwl.auto && wlM(pwl.start) === wlM(wlNow())) pwl.auto = true;
+  t.textContent = pwl.auto ? wlNow() : pwl.start; t.classList.toggle("man", !pwl.auto); t.title = pwl.auto ? "지금 시각 기준" : "손으로 옮긴 시간 · 누르면 지금 시각으로";
+  const n = (Store.state.worklog || []).filter((e) => e.date === todayStr()).length; doc.getElementById(px + "-wl-n").textContent = n ? String(n) : "";
+  const sy = doc.getElementById(px + "-wl-sys"), fq = doc.getElementById(px + "-wl-fq");
+  if (sy && sy.value !== pwl.sys) sy.value = pwl.sys; if (fq) { if (fq.value !== pwl.freq) fq.value = pwl.freq; fq.classList.toggle("ug", pwl.freq === "우발"); }
 }
 function wirePin() {
   document.getElementById("pin-btn").addEventListener("click", togglePin);
@@ -8958,6 +9008,7 @@ function wirePin() {
     if (w.classList.contains("show-qa")) setTimeout(() => document.getElementById("pin-qa-input").focus(), 20);
   });
   wireQuickAdd(document, "pin-qa-kind", "pin-qa-input", "pin-qa-go");
+  pinWlMount(document, "pin");
   const op = document.getElementById("pin-opacity");
   op.addEventListener("input", () => { pinState.opacity = parseInt(op.value, 10); document.getElementById("pin-opacity-val").textContent = pinState.opacity + "%"; document.getElementById("pin-widget").style.opacity = (pinState.opacity / 100).toFixed(2); });
   op.addEventListener("change", savePin);
