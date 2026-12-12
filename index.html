@@ -457,14 +457,14 @@
   .br-sv .br-prop{margin-top:6px;border-top-width:1px;}
   .br-nav[hidden]{display:none !important;}
   @media (max-width:460px){ .bottom-nav button{white-space:nowrap;font-size:9.5px;letter-spacing:-.03em;} }
-  .br-wrap{max-width:1020px;margin:0 auto;--brs:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",Batang,Georgia,serif;}
+  .br-wrap{max-width:1200px;margin:0 auto;--brs:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",Batang,Georgia,serif;}
   .br-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
   .br-tabs{display:inline-flex;gap:2px;background:var(--surface-2);border-radius:10px;padding:3px;}
   .br-tabs button{border:0;background:transparent;border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:800;color:var(--text-soft);display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;}
   .br-tabs button small{font-size:11px;font-weight:600;color:var(--text-faint);}
   .br-tabs button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08);}
   .br-sp{flex:1;} .br-at{font-size:12px;color:var(--text-faint);}
-  .br-paper{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,3vw,34px) clamp(16px,4vw,44px) 26px;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+  .br-paper{container-type:inline-size;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,3vw,34px) clamp(16px,4vw,44px) 26px;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
   .br-paper a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--border-strong);}
   .br-paper a:hover{text-decoration-color:currentColor;}
   .br-mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 14px;}
@@ -529,40 +529,161 @@
   .br-toc .n{font-family:var(--brs);font-weight:800;font-size:24px;line-height:1;} .br-toc .t{display:block;font-weight:700;font-size:15px;line-height:1.45;margin-top:5px;} .br-toc small{display:block;color:var(--text-soft);font-size:12.5px;margin-top:3px;}
   .br-paper .pm{color:var(--work);} .br-paper .om{color:var(--high);}
   .br-prop{margin-top:44px;padding-top:12px;border-top:3px solid var(--text);scroll-margin-top:70px;}
-  .br-prop .am{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--text-soft);align-items:baseline;}
-  .br-prop .am .no{font-family:var(--brs);font-weight:800;font-size:28px;color:var(--text);line-height:1;} .br-prop .am .ar{font-weight:800;}
-  .br-prop h3{font-family:var(--brs);font-weight:800;font-size:clamp(21px,2.8vw,28px);line-height:1.35;margin:8px 0;}
-  .br-prop .eff{font-size:16px;margin:0 0 4px;} .br-prop .where{font-size:13px;color:var(--text-soft);margin:0;}
-  .br-prop h4{display:flex;align-items:baseline;gap:8px;font-size:14.5px;font-weight:800;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--text);}
-  .br-prop h4 span{font-family:var(--brs);color:var(--text-soft);}
-  .br-prop .two,.br-prop .ps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;}
-  .br-prop .lab{font-size:12.5px;font-weight:800;color:var(--text-soft);margin:0 0 5px;}
-  .br-prop .evl{list-style:none;margin:0;padding:0;} .br-prop .evl li{padding:8px 0;border-bottom:1px solid var(--border);}
-  .br-prop .evl .m{display:block;font-size:12.5px;color:var(--text-soft);} .br-prop .evl .tt{display:block;font-weight:700;line-height:1.45;margin:2px 0;} .br-prop .evl .pt{font-size:14px;}
-  .br-prop .oss{margin-top:14px;padding:10px 12px;background:var(--surface-2);border-radius:8px;} .br-prop .oss .rp{font-family:ui-monospace,Consolas,monospace;font-size:14px;}
-  .br-prop .ps{gap:0;border:1px solid var(--border);border-radius:8px;} .br-prop .ps > div{padding:12px 14px;} .br-prop .ps > div + div{border-left:1px solid var(--border);}
-  .br-prop .ps p{margin:0;} .br-prop .ps .now .lab{color:var(--urgent);} .br-prop .ps .goal .lab{color:var(--done);}
-  .br-prop .pr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;} .br-prop .pr span{font-size:12.5px;padding:2px 9px;border:1px solid var(--border);border-radius:4px;}
+  :is(.br-prop,.br-pc) .am{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--text-soft);align-items:baseline;}
+  :is(.br-prop,.br-pc) .am .no{font-family:var(--brs);font-weight:800;font-size:28px;color:var(--text);line-height:1;} :is(.br-prop,.br-pc) .am .ar{font-weight:800;}
+  :is(.br-prop,.br-pc) h3{font-family:var(--brs);font-weight:800;font-size:clamp(21px,2.8vw,28px);line-height:1.35;margin:8px 0;}
+  :is(.br-prop,.br-pc) .eff{font-size:16px;margin:0 0 4px;} :is(.br-prop,.br-pc) .where{font-size:13px;color:var(--text-soft);margin:0;}
+  :is(.br-prop,.br-pc) h4{display:flex;align-items:baseline;gap:8px;font-size:14.5px;font-weight:800;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--text);}
+  :is(.br-prop,.br-pc) h4 span{font-family:var(--brs);color:var(--text-soft);}
+  :is(.br-prop,.br-pc) .two,:is(.br-prop,.br-pc) .ps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;}
+  :is(.br-prop,.br-pc) .lab{font-size:12.5px;font-weight:800;color:var(--text-soft);margin:0 0 5px;}
+  :is(.br-prop,.br-pc) .evl{list-style:none;margin:0;padding:0;} :is(.br-prop,.br-pc) .evl li{padding:8px 0;border-bottom:1px solid var(--border);}
+  :is(.br-prop,.br-pc) .evl .m{display:block;font-size:12.5px;color:var(--text-soft);} :is(.br-prop,.br-pc) .evl .tt{display:block;font-weight:700;line-height:1.45;margin:2px 0;} :is(.br-prop,.br-pc) .evl .pt{font-size:14px;}
+  :is(.br-prop,.br-pc) .oss{margin-top:14px;padding:10px 12px;background:var(--surface-2);border-radius:8px;} :is(.br-prop,.br-pc) .oss .rp{font-family:ui-monospace,Consolas,monospace;font-size:14px;}
+  :is(.br-prop,.br-pc) .ps{gap:0;border:1px solid var(--border);border-radius:8px;} :is(.br-prop,.br-pc) .ps > div{padding:12px 14px;} :is(.br-prop,.br-pc) .ps > div + div{border-left:1px solid var(--border);}
+  :is(.br-prop,.br-pc) .ps p{margin:0;} :is(.br-prop,.br-pc) .ps .now .lab{color:var(--urgent);} :is(.br-prop,.br-pc) .ps .goal .lab{color:var(--done);}
+  :is(.br-prop,.br-pc) .pr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;} :is(.br-prop,.br-pc) .pr span{font-size:12.5px;padding:2px 9px;border:1px solid var(--border);border-radius:4px;}
   .br-scroll{overflow-x:auto;}
-  .br-prop table{width:100%;border-collapse:collapse;font-size:13.5px;}
-  .br-prop th{font-size:12.5px;font-weight:700;color:var(--text-soft);text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--text);white-space:nowrap;}
-  .br-prop td{padding:8px 8px 8px 0;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;}
-  .br-prop td.sn{font-family:var(--brs);font-weight:800;font-size:17px;width:2em;} .br-prop td.stp{font-weight:700;white-space:nowrap;}
-  .br-prop .ck{display:block;font-size:12.5px;color:var(--text-soft);margin-top:2px;}
-  .br-prop .flow{margin-top:14px;} .br-prop .flow ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;counter-reset:f;}
-  .br-prop .flow li{counter-increment:f;font-size:13px;font-weight:700;padding:5px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);}
-  .br-prop .flow li::before{content:counter(f) " ";color:var(--text-faint);} .br-prop .flow li small{display:block;font-size:11px;font-weight:600;color:var(--text-soft);}
-  .br-prop .flow li.k-new{background:color-mix(in srgb, var(--done) 12%, var(--surface));border-color:transparent;} .br-prop .flow li.k-ai{background:color-mix(in srgb, #5a3eb6 12%, var(--surface));border-color:transparent;}
-  .br-prop .flow li.k-bad{background:var(--urgent-soft);border-color:transparent;} .br-prop .flow li.k-human{border:1.5px dashed var(--text);}
-  .br-prop .mock{margin-top:14px;padding:10px 12px;background:var(--surface-2);border-radius:8px;} .br-prop .mock td,.br-prop .mock th{white-space:nowrap;}
-  .br-prop .risk{margin:0;padding-left:1.1em;} .br-prop .risk li{margin:4px 0;}
-  .br-prop .go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-top:20px;padding:12px 14px;border-left:3px solid var(--text);background:var(--surface-2);}
-  .br-prop .go b{display:block;font-size:12.5px;} .br-prop .go select{min-height:36px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);}
+  :is(.br-prop,.br-pc) table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  :is(.br-prop,.br-pc) th{font-size:12.5px;font-weight:700;color:var(--text-soft);text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--text);white-space:nowrap;}
+  :is(.br-prop,.br-pc) td{padding:8px 8px 8px 0;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;}
+  :is(.br-prop,.br-pc) td.sn{font-family:var(--brs);font-weight:800;font-size:17px;width:2em;} :is(.br-prop,.br-pc) td.stp{font-weight:700;white-space:nowrap;}
+  :is(.br-prop,.br-pc) .ck{display:block;font-size:12.5px;color:var(--text-soft);margin-top:2px;}
+  :is(.br-prop,.br-pc) .flow{margin-top:14px;} :is(.br-prop,.br-pc) .flow ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;counter-reset:f;}
+  :is(.br-prop,.br-pc) .flow li{counter-increment:f;font-size:13px;font-weight:700;padding:5px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);}
+  :is(.br-prop,.br-pc) .flow li::before{content:counter(f) " ";color:var(--text-faint);} :is(.br-prop,.br-pc) .flow li small{display:block;font-size:11px;font-weight:600;color:var(--text-soft);}
+  :is(.br-prop,.br-pc) .flow li.k-new{background:color-mix(in srgb, var(--done) 12%, var(--surface));border-color:transparent;} :is(.br-prop,.br-pc) .flow li.k-ai{background:color-mix(in srgb, #5a3eb6 12%, var(--surface));border-color:transparent;}
+  :is(.br-prop,.br-pc) .flow li.k-bad{background:var(--urgent-soft);border-color:transparent;} :is(.br-prop,.br-pc) .flow li.k-human{border:1.5px dashed var(--text);}
+  :is(.br-prop,.br-pc) .mock{margin-top:14px;padding:10px 12px;background:var(--surface-2);border-radius:8px;} :is(.br-prop,.br-pc) .mock td,:is(.br-prop,.br-pc) .mock th{white-space:nowrap;}
+  :is(.br-prop,.br-pc) .risk{margin:0;padding-left:1.1em;} :is(.br-prop,.br-pc) .risk li{margin:4px 0;}
+  :is(.br-prop,.br-pc) .go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-top:20px;padding:12px 14px;border-left:3px solid var(--text);background:var(--surface-2);}
+  :is(.br-prop,.br-pc) .go b{display:block;font-size:12.5px;} :is(.br-prop,.br-pc) .go select{min-height:36px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);}
   .br-acc{margin-top:44px !important;}
   .br-acc .sig{display:grid;grid-template-columns:minmax(0,1fr) 110px 26px;gap:3px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);}
   .br-acc .sig small{grid-column:1/-1;color:var(--text-soft);font-size:12.5px;} .br-acc .sig .b{height:6px;background:var(--border);} .br-acc .sig .b i{display:block;height:100%;background:var(--text);} .br-acc .sig .c{text-align:right;font-weight:800;}
   .br-acc details{border-bottom:1px solid var(--border);} .br-acc summary{cursor:pointer;padding:10px 0;font-weight:700;} .br-acc summary small{color:var(--text-soft);font-weight:400;margin-left:8px;} .br-acc details ol{margin:0 0 10px;padding-left:1.3em;}
-  @media (max-width:760px){ .br-prop .two,.br-prop .ps{grid-template-columns:minmax(0,1fr);} .br-prop .ps > div + div{border-left:0;border-top:1px solid var(--border);} .br-prop .go{grid-template-columns:minmax(0,1fr);} .br-at{display:none;} }
+  @media (max-width:760px){ :is(.br-prop,.br-pc) .two,:is(.br-prop,.br-pc) .ps{grid-template-columns:minmax(0,1fr);} :is(.br-prop,.br-pc) .ps > div + div{border-left:0;border-top:1px solid var(--border);} :is(.br-prop,.br-pc) .go{grid-template-columns:minmax(0,1fr);} .br-at{display:none;} }
+
+  /* 브리핑 v2: 원본 레이아웃 개편 (본문 + 오른쪽 레일) */
+  .br-mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+  .br-lnk{border:0;background:transparent;padding:4px 0;font-size:13px;font-weight:700;color:var(--work);cursor:pointer;}
+  .br-mast2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 18px;border-bottom:2px solid var(--text);padding-bottom:10px;}
+  .br-mast2 h2{font-family:var(--brs);font-weight:800;font-size:clamp(24px,3.4vw,32px);letter-spacing:-.02em;line-height:1.15;margin:0;}
+  .br-meta{margin:6px 0 0;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:12px;color:var(--text-soft);letter-spacing:.02em;}
+  .br-qw{display:flex;gap:6px;align-items:center;flex:1 1 280px;max-width:440px;} .br-qw .br-q{flex:1;min-width:0;}
+  .br-res:not(:empty){margin-top:10px;padding:4px 14px;border:1px solid var(--border);border-radius:8px;max-height:60vh;overflow:auto;}
+  .br-lay2,.br-lay3{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;margin-top:20px;}
+  .br-main > section + section{margin-top:30px;} .br-main section{margin-top:0;}
+  .br-lbl{font-size:12px;font-weight:800;color:var(--work);margin:0 0 6px;letter-spacing:.02em;}
+  .br-t3 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid var(--text);}
+  .br-t3 li{border-bottom:1px solid var(--border);}
+  .br-t3 button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 8px;width:100%;padding:13px 0;}
+  .br-t3 button:focus-visible{outline:2px solid var(--work);outline-offset:2px;}
+  .br-t3 .n{grid-row:1/4;font-family:var(--brs);font-weight:800;font-size:22px;line-height:1.15;color:var(--work);}
+  .br-t3 .h{font-family:var(--brs);font-weight:800;font-size:17.5px;line-height:1.4;letter-spacing:-.02em;}
+  .br-t3 .p{margin-top:5px;font-size:14px;line-height:1.55;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .br-t3 .mm{margin-top:5px;font-size:12px;color:var(--text-soft);}
+  .br-t3 button.on .h{text-decoration:underline;text-decoration-color:var(--work);text-underline-offset:4px;}
+  .br-list{border-top:1px solid var(--text);}
+  .br-row{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 18px;padding:13px 0;border-bottom:1px solid var(--border);}
+  .br-row .m{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12px;color:var(--text-soft);}
+  .br-row .t{display:block;font-weight:800;font-size:15.5px;line-height:1.45;}
+  .br-row .k{margin:3px 0 0;font-size:14px;color:var(--text-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .br-row .b{margin:6px 0 0;font-size:14.5px;line-height:1.6;} .br-row ol.b{padding-left:1.2em;} .br-row ol.b li{margin:2px 0;}
+  .br-row .x{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;margin-top:4px;font-size:12.5px;}
+  .br-row .x button{border:0;background:transparent;padding:2px 0;font-size:12.5px;font-weight:700;color:var(--work);cursor:pointer;}
+  .br-row .x .src{color:var(--text-faint);} .br-row .x .o{color:var(--work);}
+  .br-paper .ev{font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;line-height:18px;border:1px solid var(--border);color:var(--text-soft);white-space:nowrap;}
+  .br-paper .ev.s{background:var(--work);border-color:var(--work);color:var(--surface);} .br-paper .sq{font-size:11.5px;color:var(--work);}
+  .br-short{margin:0;font-size:14px;line-height:1.9;} .br-short small{font-size:11.5px;color:var(--text-faint);margin-left:5px;} .br-short i{font-style:normal;color:var(--text-faint);margin:0 8px;}
+  .br-deep .dp{background:var(--surface-2);border-radius:8px;padding:14px 16px 10px;}
+  .br-deep .dk{font-size:12px;font-weight:800;color:var(--work);} .br-deep h4{font-family:var(--brs);font-weight:800;font-size:19px;line-height:1.4;margin:3px 0 6px;}
+  .br-deep .syn{margin:0;font-size:15px;line-height:1.7;} .br-deep h5{font-size:12px;font-weight:800;color:var(--text-soft);margin:16px 0 4px;}
+  .br-deep .rd div{border-top:1px solid var(--border);padding:7px 0;} .br-deep .rd b{display:block;font-size:14.5px;} .br-deep .rd p{margin:2px 0 0;font-size:14px;color:var(--text-soft);} .br-deep .rd.in b{color:var(--work);}
+  .br-deep .ft{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--text);font-size:13.5px;}
+  .br-deep .ft p{margin:2px 0 0;color:var(--text-soft);} .br-deep .ft ul,.br-deep .ft ol{margin:2px 0 0;padding-left:1.1em;color:var(--text-soft);} .br-deep .ft ol span{font-size:11.5px;color:var(--text-faint);margin-left:6px;}
+  .br-rail{display:flex;flex-direction:column;gap:24px;}
+  .br-sh2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--text);padding-bottom:5px;margin-bottom:2px;}
+  .br-sh2 h3{font-size:14px;font-weight:800;margin:0;} .br-sh2 span{font-size:12px;color:var(--text-soft);}
+  .br-cn{position:relative;aspect-ratio:4/5;max-height:440px;border-radius:8px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);}
+  .br-cn .cv{position:absolute;inset:0;background:#191F28;color:#E8E6E1;display:flex;flex-direction:column;padding:22px 20px;}
+  .br-cn .tp{display:flex;justify-content:space-between;font:600 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.04em;opacity:.75;}
+  .br-cn .bn{margin:auto 0 0;font:700 15px/1.35 ui-monospace,Consolas,monospace;color:#4CA9B3;} .br-cn .sp0{margin-top:auto;}
+  .br-cn h4{font-family:var(--brs);font-weight:800;font-size:21px;line-height:1.35;letter-spacing:-.02em;margin:8px 0 0;}
+  .br-cn .sr{font:600 11px/1.4 ui-monospace,Consolas,monospace;opacity:.75;margin-top:16px;padding-right:90px;min-height:30px;display:flex;align-items:center;}
+  .br-cn .flip{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;}
+  .br-cn .flip .k{font-size:11.5px;font-weight:800;color:var(--work);}
+  .br-cn .flip ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:p;border-top:1px solid var(--text);}
+  .br-cn .flip li{counter-increment:p;display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--border);font-weight:700;font-size:14.5px;line-height:1.45;}
+  .br-cn .flip li::before{content:counter(p);font-family:var(--brs);font-weight:800;color:var(--work);}
+  .br-cn .flip .go{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--work);padding-bottom:34px;}
+  .br-cn .tg{position:absolute;right:12px;bottom:12px;min-height:32px;padding:0 12px;border:1px solid rgba(232,230,225,.45);background:transparent;color:#E8E6E1;font-size:12.5px;border-radius:6px;cursor:pointer;}
+  .br-cn.on .tg{color:var(--text);border-color:var(--border);}
+  .br-cnav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+  .br-cnav button{min-width:40px;min-height:34px;border:1px solid var(--border);background:var(--surface);border-radius:6px;font-size:15px;color:var(--text);} .br-cnav button:disabled{opacity:.35;cursor:default;}
+  .br-cnav span{display:flex;gap:6px;} .br-cnav i{width:6px;height:6px;border-radius:50%;background:var(--border-strong);} .br-cnav i.on{background:var(--work);}
+  .br-rep p{margin:0;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;display:flex;justify-content:space-between;gap:8px;}
+  .br-rep b{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--work);}
+  .br-gh2{list-style:none;margin:0;padding:0;} .br-gh2 li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;padding:9px 0;border-bottom:1px solid var(--border);}
+  .br-gh2 .rk{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text-soft);padding-top:2px;} .br-gh2 .rp{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;font-weight:600;}
+  .br-gh2 .u{display:block;font-size:13px;color:var(--text-soft);margin-top:2px;line-height:1.5;} .br-gh2 .u b{font-size:11.5px;color:var(--text-soft);margin-right:5px;} .br-gh2 .u b.now{color:var(--work);}
+  .br-evd{margin:0;font-size:12.5px;color:var(--text-soft);line-height:1.6;border-top:1px solid var(--text);padding-top:8px;} .br-evd b{color:var(--text);margin-right:6px;} .br-evd small{color:var(--text-faint);}
+  /* 개선 리포트 v2 */
+  .br-kick2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--border);padding-bottom:8px;}
+  .br-kick2 b{font-size:14px;} .br-kick2 .br-mono{font-size:12px;color:var(--text-soft);}
+  .br-sum2{font-size:15.5px;line-height:1.7;max-width:70ch;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;} .br-sum2.open{display:block;}
+  .br-lay3{grid-template-areas:"todo" "props" "side";margin-top:22px;} .a-todo{grid-area:todo;} .a-props{grid-area:props;min-width:0;} .a-side{grid-area:side;display:flex;flex-direction:column;gap:22px;}
+  .br-box{background:var(--surface-2);border-radius:10px;padding:14px 16px;}
+  .br-box .td{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+  .br-box .td:last-child{border-bottom:0;padding-bottom:2px;}
+  .br-box .td .l{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--text-soft);} .br-box .td .l.pm{color:var(--work);} .br-box .td .l.om{color:var(--high);}
+  .br-box .td a{color:var(--text);text-decoration:none;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;} .br-box .td a:hover{text-decoration:underline;}
+  .br-box .cy{min-height:32px;min-width:62px;padding:0 10px;border:1px solid var(--text);background:transparent;border-radius:6px;font-size:12.5px;white-space:nowrap;color:var(--text);cursor:pointer;}
+  .br-box .cy.doing{background:var(--work);border-color:var(--work);color:var(--surface);} .br-box .cy.done{background:var(--text);border-color:var(--text);color:var(--surface);} .br-box .cy.skip{border-color:var(--border);color:var(--text-soft);}
+  .br-hint{font-size:12px;color:var(--text-soft);margin:6px 0;}
+  .br-chips.sm{gap:5px;margin:6px 0;} .br-chips.sm button{min-height:30px;padding:0 10px;font-size:12.5px;border-radius:6px;}
+  .br-brow{display:flex;gap:6px;} .br-brow input{flex:1;min-width:0;min-height:36px;padding:0 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font-size:14px;}
+  .br-ab.dark{background:var(--text);color:var(--surface);border-color:var(--text);} .br-ab.dark:disabled{opacity:.35;}
+  .br-paper .sig{display:grid;grid-template-columns:minmax(0,1fr) 70px 24px;gap:3px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+  .br-paper .sig .b{height:4px;background:var(--border);} .br-paper .sig .b i{display:block;height:100%;background:var(--text);} .br-paper .sig .c{text-align:right;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;}
+  .br-pcs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;}
+  .br-pc{border:1px solid var(--border);border-radius:10px;padding:18px 20px 12px;background:var(--surface);scroll-margin-top:70px;}
+  .br-pc.open{border-color:var(--text);}
+  .br-pc .am{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:var(--text-soft);font-weight:700;align-items:baseline;}
+  .br-pc .am .no{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--text);font-weight:700;}
+  .br-pc h3{font-size:18px;font-weight:800;line-height:1.4;letter-spacing:-.01em;margin:7px 0 5px;}
+  .br-pc.open h3{font-family:var(--brs);font-size:clamp(20px,2.4vw,24px);}
+  .br-pc .eff{font-size:15px;margin:0;line-height:1.6;}
+  .br-paper .evs{margin:8px 0 0;font-size:12.5px;color:var(--text-soft);} .br-paper .evs b{color:var(--work);} .br-paper .evs .wk{color:var(--urgent);font-weight:700;}
+  .br-paper .goal{margin:4px 0 0;font-size:12.5px;color:var(--text-soft);} .br-paper .goal b{color:var(--text);}
+  .br-pc .br-act{align-items:center;margin-top:10px;border-top:1px solid var(--border);padding-top:8px;} .br-pc .br-act .br-sp{flex:1;}
+  .br-pb{margin-top:6px;}
+  .br-pb .two.fk{gap:24px;} .br-pb .two.fk h4{margin-top:26px;}
+  .br-flow2{list-style:none;margin:0;padding:0;counter-reset:f;display:flex;flex-direction:column;gap:6px;}
+  .br-flow2 li{counter-increment:f;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 8px;align-items:baseline;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:13.5px;line-height:1.45;}
+  .br-flow2 li::before{content:counter(f);font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text-soft);}
+  .br-flow2 .sn{grid-column:2;grid-row:1;font-size:11px;color:var(--text-soft);} .br-flow2 .tx{grid-column:2;font-weight:700;} .br-flow2 i{grid-column:3;grid-row:1/3;font-style:normal;font-size:11px;font-weight:800;}
+  .br-flow2 li.k-new{border-color:var(--work);} .br-flow2 li.k-new i{color:var(--work);}
+  .br-flow2 li.k-human{background:var(--work);border-color:var(--work);color:var(--surface);} .br-flow2 li.k-human::before,.br-flow2 li.k-human .sn{color:inherit;opacity:.8;}
+  .br-flow2 li.k-ai i{color:#6b4fc8;} .br-flow2 li.k-bad{border-color:var(--urgent);} .br-flow2 li.k-bad i{color:var(--urgent);}
+  .br-kpi{list-style:none;margin:0;padding:0;} .br-kpi li{padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;}
+  .br-kpi b{display:block;font-weight:700;} .br-kpi span{display:block;font-size:12.5px;color:var(--text-soft);} .br-kpi em{font-style:normal;font-weight:800;color:var(--text);}
+  :is(.br-prop,.br-pc) .go small{font-size:12px;color:var(--text-soft);white-space:nowrap;}
+  .br-tabs2{margin-top:26px;} .br-tabs2 .tb{display:flex;align-items:baseline;gap:4px;border-bottom:1px solid var(--text);flex-wrap:wrap;}
+  .br-tabs2 .tb button{border:0;border-bottom:2px solid transparent;background:transparent;padding:8px 10px;margin-bottom:-1px;font-size:14px;font-weight:700;color:var(--text-soft);cursor:pointer;}
+  .br-tabs2 .tb button.on{color:var(--text);border-bottom-color:var(--text);} .br-tabs2 .tb small{font-weight:600;color:var(--text-faint);} .br-tabs2 .tb > span{margin-left:auto;font-size:12px;color:var(--text-soft);}
+  .br-bl .bk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14.5px;}
+  .br-bl .m{font-size:12.5px;color:var(--text-soft);} .br-bl .s{font-size:12px;padding:0 8px;border:1px solid var(--border);border-radius:4px;align-self:start;white-space:nowrap;line-height:22px;} .br-bl .s.on{border-color:var(--work);color:var(--work);}
+  .br-i2 .br-acc{margin-top:0 !important;}
+  .br-i2 #br-saved{margin-top:30px !important;}
+  @container (min-width:640px){ .br-t3 ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;} .br-t3 li{border-bottom:0;}
+    .br-t3 button{grid-template-columns:minmax(0,1fr);padding:12px 0 6px;} .br-t3 .n{grid-row:auto;font-size:20px;margin-bottom:4px;}
+    .br-row{grid-template-columns:118px minmax(0,1fr);} .br-row .m{flex-direction:column;align-items:flex-start;gap:3px;}
+    .br-deep .ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .br-pb .two.fk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} }
+  @container (min-width:880px){ .br-lay2{grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start;}
+    .br-lay3{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;grid-template-areas:"props todo" "props side";column-gap:32px;row-gap:22px;align-items:start;} }
+  @container (min-width:1000px){ .br-pcs{grid-template-columns:repeat(2,minmax(0,1fr));} .br-pcs > .br-pc.open{grid-column:1/-1;} }
+  @media (max-width:760px){ .br-pb .two{grid-template-columns:minmax(0,1fr);} }
   /* 발주 진행 막대: 총 발주를 같은 눈금으로 생산 · 출고 */
   .vo-pgw{display:flex;gap:8px;align-items:stretch;margin-bottom:12px;}
   .vo-stick .vo-pgw{margin-bottom:0;}
@@ -2630,7 +2751,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-10 · 브리핑 데일리 뉴스 새 형식 (깃허브 실무 조언 · 근거 표시)";
+const APP_VERSION = "2026-12-12 · 브리핑 레이아웃 개편 (오늘의 3줄 · 오른쪽 레일 · 이번 주 할 일 · 막힘 기록)";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -2986,7 +3107,7 @@ const ST_ARCHIVE_MAX = 2000;                // 통계용 완료 기록 보관 �
 const INQ_ITEMS_DEFAULT = [{ id: "ok", label: "가능여부" }, { id: "moq", label: "MOQ" }, { id: "price", label: "예상단가" }, { id: "limit", label: "제한사항" }];
 const Store = (() => {
   const KEY = "scheduler:v1";
-  let state = { version: 2, events: [], todos: [], projects: [], orders: [], archive: [], vendors: [], inquiries: [], inqItems: INQ_ITEMS_DEFAULT.map((x) => ({ ...x })), vorders: [], briefSaved: [] };
+  let state = { version: 2, events: [], todos: [], projects: [], orders: [], archive: [], vendors: [], inquiries: [], inqItems: INQ_ITEMS_DEFAULT.map((x) => ({ ...x })), vorders: [], briefSaved: [], briefBlocks: [] };
   // ---- 업체 탐색 ----
   const str = (v) => (v == null ? "" : String(v));
   function normalizeVendor(v) {
@@ -3044,7 +3165,8 @@ const Store = (() => {
   const inqPart = (p) => { const alias = {}; const inqItems = normalizeInqItems(p.inqItems, alias);
     return { vendors: Array.isArray(p.vendors) ? p.vendors.map(normalizeVendor).filter((v) => v.name) : [],
       inquiries: Array.isArray(p.inquiries) ? p.inquiries.map((q) => normalizeInquiry(inqApplyAlias(q, alias))) : [], inqItems, vorders: Array.isArray(p.vorders) ? p.vorders.map(normalizeVorder) : [],
-      briefSaved: Array.isArray(p.briefSaved) ? p.briefSaved.filter((x) => x && x.id && x.p && typeof x.p === "object").map((x) => ({ id: String(x.id), savedAt: +x.savedAt || Date.now(), no: String(x.no || ""), date: String(x.date || ""), p: x.p })) : [] }; };
+      briefSaved: Array.isArray(p.briefSaved) ? p.briefSaved.filter((x) => x && x.id && x.p && typeof x.p === "object").map((x) => ({ id: String(x.id), savedAt: +x.savedAt || Date.now(), no: String(x.no || ""), date: String(x.date || ""), p: x.p })) : [],
+      briefBlocks: Array.isArray(p.briefBlocks) ? p.briefBlocks.filter((x) => x && x.id && x.stage).map((x) => ({ id: String(x.id), stage: String(x.stage), min: +x.min || 0, memo: String(x.memo || "").slice(0, 80), at: String(x.at || "") })) : [] }; };
   let loadBroken = false;
   const subs = [];
 
@@ -3280,9 +3402,10 @@ const Store = (() => {
     rollover() { const today = todayStr(); let n = 0; state.todos.forEach((t) => { if (!t.done && !t.projectId && t.due && t.due < today) { t.rolledFrom = t.due; t.due = today; n++; } }); if (n) emit(); return n; },
     replaceAll(next) { if (next && Array.isArray(next.events) && Array.isArray(next.todos)) { state = { version: 2, events: next.events.map(normalizeEvent), todos: next.todos.map(normalizeTodo), projects: Array.isArray(next.projects) ? next.projects.map(normalizeProject) : [], orders: Array.isArray(next.orders) ? next.orders.map(normalizeOrder) : [], archive: Array.isArray(next.archive) ? next.archive.slice(-ST_ARCHIVE_MAX) : [], ...inqPart(next) }; emit(); return true; } return false; },
     exportJSON() { return JSON.stringify({ version: 2, events: state.events, todos: state.todos, projects: state.projects, orders: state.orders, archive: state.archive || [],
-      vendors: state.vendors, inquiries: state.inquiries, inqItems: state.inqItems, vorders: state.vorders || [], briefSaved: state.briefSaved || [] }, null, 2); },
+      vendors: state.vendors, inquiries: state.inquiries, inqItems: state.inqItems, vorders: state.vorders || [], briefSaved: state.briefSaved || [], briefBlocks: state.briefBlocks || [] }, null, 2); },
     // ---- 브리핑: 저장한 개선안 (리포트가 바뀌어도 남음) ----
     saveBrief(x) { state.briefSaved = state.briefSaved || []; if (!state.briefSaved.some((y) => y.id === x.id)) state.briefSaved.unshift({ ...x, savedAt: Date.now() }); emit(); },
+    addBlock(x) { state.briefBlocks = [{ id: uid(), at: new Date().toISOString(), ...x }, ...(state.briefBlocks || [])].slice(0, 500); emit(); },
     deleteBrief(id) { state.briefSaved = (state.briefSaved || []).filter((y) => y.id !== id); emit(); },
     // ---- 변동형 출고 (PO 분납) ----
     normalizeVorder,
@@ -5308,7 +5431,8 @@ const stSrcHtml = (keys) => { const ks = stSrc(keys);
    이 화면은 그 표만 읽음 (표는 로그인한 사용자만 읽을 수 있음) */
 const BR_SRC = { daily: "https://claude.ai/artifact/Fh26GrwEBi4jVMYj8ro7Gr", improve: "https://claude.ai/artifact/52vwUMJJG6rR1KTGFER38M" };
 const BR_CATS = ["적용사례", "리포트", "포럼·세미나", "논문", "뉴스", "블로그"];
-const br = { tab: "daily", data: null, at: 0, loading: false, err: "", idx: 0, rg: "전체", cg: "전체", q: "", flip: {}, svOpen: {}, fg: "전체", onlyS: false, ghOpen: {} };
+const br = { tab: "daily", data: null, at: 0, loading: false, err: "", idx: 0, rg: "전체", cg: "전체", q: "", flip: {}, svOpen: {}, fg: "전체", onlyS: false, ghOpen: {},
+  open: {}, more: false, ghAll: false, card: 0, deep: {}, pOpen: {}, pIssue: null, ptab: "bl", blAll: false, bs: "", bm: "", bmemo: "", sumOpen: false };
 document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.dataset && d.dataset.brSv) br.svOpen[d.dataset.brSv] = d.open; if (d && d.dataset && d.dataset.brMore) br.ghOpen[d.dataset.brMore] = d.open; }, true);   // 저장한 개선안 펼침 상태 유지
 try { if (localStorage.getItem("scheduler:brief-tab") === "improve") br.tab = "improve"; } catch (_) {}
 let brStatus = {}; try { brStatus = JSON.parse(localStorage.getItem("scheduler:report-status") || "{}"); } catch (_) {}
@@ -5349,7 +5473,7 @@ function brCtxHtml(D) {
   if (!D) return "";
   if (br.tab === "daily") { const L = (D.daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)); if (!L.length) return ""; const i = Math.max(0, Math.min(br.idx, L.length - 1));
     return `<span class="br-nav2"><button type="button" data-br-day="1" ${i >= L.length - 1 ? "disabled" : ""} aria-label="이전 날">‹</button><b>${brMD(L[i].date)} ${brW[parseYMD(L[i].date).getDay()]}</b><button type="button" data-br-day="-1" ${i <= 0 ? "disabled" : ""} aria-label="다음 날">›</button></span>`; }
-  const I = D.issue || {}, P = D.proposals || [], ord = I.order || P.map((p) => p.id), PS = ord.map((id) => P.find((p) => p.id === id)).filter(Boolean).concat(P.filter((p) => !ord.includes(p.id))), sv = (Store.state.briefSaved || []).length;
+  const PS = brOrder(D), sv = (Store.state.briefSaved || []).length;
   return `<span class="br-jumps">${PS.map((p, k) => `<a href="#" data-br-jump="${esc(p.id)}" title="${esc(p.title)}">${String(k + 1).padStart(2, "0")}</a>`).join("")}${sv ? `<a href="#" data-br-jump="saved" class="sv">★ 저장 ${sv}</a>` : ""}</span>
     <span class="br-dl2">이번 호 전체 <button type="button" data-br-all="xlsx">엑셀</button><button type="button" data-br-all="ppt">PPT</button></span>`;
 }
@@ -5367,12 +5491,85 @@ function brItem(x) {
 function brGhLi(g, k) {
   return `<li><span class="rk">${esc(g.rank || k + 1)}</span>${brA(g.url, esc(g.repo), "rp")}<span class="st">${g.stars ? "★ " + esc(g.stars) : ""}</span><p>${esc(g.desc || "")}</p>${g.use ? `<p class="use"><b>${g.fit === "바로" ? "써 볼 곳" : "참고"}</b>${esc(g.use)}</p>` : ""}${g.lang || g.tag ? `<span class="tg2">${[g.lang, g.tag].filter(Boolean).map(esc).join(" · ")}</span>` : ""}</li>`;
 }
+// ---- 데일리 v2 (원본 레이아웃 개편): 오늘의 3줄 → 심층 → 나머지 소식(접힘) → 짧은 소식 / 오른쪽: 카드뉴스 · 반복 주제 · 깃허브 · 오늘 근거 ----
+const BR_WE = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"], BR_SHORTF = { "뷰티·화장품": "뷰티" };
+const brPts = (x) => (x.pts && x.pts.length ? x.pts : String(x.sum || "").split(/(?<=[.다])\s+/)).slice(0, 3);
+const brNum = (x) => { const s = String((x.title || "") + " " + (x.sum || "")).replace(/(19|20)\d\d\s?년/g, ""); const m = s.match(/\d[\d,.]*\s?(%p|%|배|억 달러|억|만|조|개|종|일|주|개월|톤|건|곳|명)/); if (!m) return "";
+  const pc = /%/.test(m[0]) ? null : String(x.title || "").match(/(\d[\d,.]*)\s?%\s?([↑↓])?/);                 // 제목에 증감률이 있으면 같이: 190.4억 달러 · +25.2%
+  return m[0].trim() + (pc ? ` · ${pc[2] === "↓" ? "−" : pc[2] === "↑" ? "+" : ""}${pc[1]}%` : ""); };
+const brEvChip = (x) => (x.ev ? `<span class="ev ${brStrong(x) ? "s" : ""}">${esc(brEvL(x.ev))}</span>` : "");
+function brDaily2Html(L, t) {
+  const I = t.items || [], G = t.gh || [], dk = t.date;
+  const rank = (a, b) => (b.imp || 1) - (a.imp || 1) || brStrong(b) - brStrong(a);
+  const M = I.filter((x) => (x.imp || 1) >= 2).sort(rank);
+  let T = M.filter((x) => (x.imp || 1) >= 3).slice(0, 3); if (!T.length) T = M.slice(0, 3);
+  const R = M.filter((x) => !T.includes(x)), S = I.filter((x) => (x.imp || 1) < 2);
+  const key1 = (x) => brPts(x)[0] || "";
+  const mins = Math.max(2, Math.round(([...T, ...R].reduce((n, x) => n + String(x.title || "").length + String(key1(x)).length, 0) + S.length * 40) / 350));
+  const d = parseYMD(t.date), total = L.reduce((n, x) => n + (x.items || []).length, 0);
+  const meta = [`${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${BR_WE[d.getDay()]}`, `주요 ${T.length}`, `소식 ${R.length}`, S.length ? `짧은 ${S.length}` : "", `약 ${mins}분`].filter(Boolean).join(" · ");
+  const fl = (x) => esc(BR_SHORTF[x.field] || x.field || "");
+  // 나머지 소식: 분야 칩 + 실측·논문만, 5건만 보이고 더 보기
+  const cnt = (f) => R.filter((x) => x.field === f).length, Fs = ["전체", ...BR_FIELDS.filter((f) => cnt(f))]; if (!Fs.includes(br.fg)) br.fg = "전체";
+  const F = R.filter((x) => (br.fg === "전체" || x.field === br.fg) && (!br.onlyS || brStrong(x))), vis = br.more ? F : F.slice(0, 5);
+  const chips = (Fs.length > 2 ? Fs.map((f) => `<button type="button" data-br-fg="${esc(f)}" class="${br.fg === f ? "on" : ""}">${f === "전체" ? `전체 ${R.length}` : `${esc(BR_SHORTF[f] || f)} ${cnt(f)}`}</button>`).join("") : "") + (R.some(brStrong) ? `<button type="button" data-br-s class="${br.onlyS ? "on" : ""}">실측·논문만</button>` : "");
+  const row = (x) => { const k = dk + "|" + M.indexOf(x), op = !!br.open[k], P = brPts(x);
+    return `<div class="br-row ${op ? "open" : ""}"><div class="m"><span>${fl(x)}${x.date ? ` · ${esc(x.date)}` : ""}</span>${brEvChip(x)}</div>
+      <div><span class="t">${brA(x.url, esc(x.title))}</span>${op ? `<ol class="b">${P.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>` : x.sum ? `<p class="k">${esc(key1(x))}</p>` : ""}
+      <div class="x">${x.sum ? `<button type="button" data-br-open="${esc(k)}" aria-expanded="${op}">${op ? "접기 ▴" : "펼치면 요약 3줄 ▾"}</button>` : ""}${(x.seq || 0) >= 2 ? `<span class="sq">이 주제 ${esc(x.seq)}번째</span>` : ""}<span class="src">${esc(x.src || "")}</span>${brUrl(x.orig) ? `<a class="o" href="${brUrl(x.orig)}" target="_blank" rel="noopener">원출처 →</a>` : ""}</div></div></div>`; };
+  // 오른쪽: 카드뉴스
+  const ci = Math.max(0, Math.min(br.card, T.length - 1)), cx = T[ci], on = cx && br.flip[dk + ci], cn = cx ? brNum(cx) : "";
+  const card = cx ? `<div class="br-cn ${on ? "on" : ""}" id="br-cn">${on ? `<div class="flip"><span class="k">핵심 3줄</span><ol>${brPts(cx).map((q) => `<li>${esc(q)}</li>`).join("")}</ol>${brA(cx.orig || cx.url, cx.orig ? "원출처 보기 →" : "원문 보기 →", "go")}</div>`
+      : `<div class="cv"><div class="tp"><span>카드뉴스 ${ci + 1}/${T.length}</span><span>${esc(String(t.date).slice(5).replace("-", "."))}</span></div>${cn ? `<p class="bn">${esc(cn)}</p>` : `<span class="sp0"></span>`}<h4>${esc(cx.title)}</h4><div class="sr">${fl(cx)} · ${esc(cx.src || "")}${cx.ev ? ` · ${esc(brEvL(cx.ev))}` : ""}</div></div>`}
+      <button type="button" class="tg" data-br-flip="${esc(dk)}${ci}">${on ? "표지" : "핵심 3줄"}</button></div>
+    <div class="br-cnav"><button type="button" data-br-card="${ci - 1}" ${ci <= 0 ? "disabled" : ""} aria-label="이전 카드">‹</button><span>${T.map((_, k) => `<i class="${k === ci ? "on" : ""}"></i>`).join("")}</span><button type="button" data-br-card="${ci + 1}" ${ci >= T.length - 1 ? "disabled" : ""} aria-label="다음 카드">›</button></div>` : "";
+  // 이번 주 반복 주제
+  const th = {}; I.forEach((x) => { if (x.theme && (x.seq || 0) >= 2) th[x.theme] = Math.max(th[x.theme] || 0, x.seq); });
+  const RP = Object.entries(th).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  // 깃허브: 바로 → 참고, 3개만
+  const G1 = G.filter((g) => g.fit === "바로"), GG = [...G1, ...G.filter((g) => g.fit !== "바로")], gl = br.ghAll ? GG : GG.slice(0, 3);
+  const ghRow = (g, k) => `<li><span class="rk">${String(g.rank || k + 1).padStart(2, "0")}</span><span>${brA(g.url, esc(g.repo), "rp")}<span class="u">${g.use ? `<b class="${g.fit === "바로" ? "now" : ""}">${g.fit === "바로" ? "써 볼 곳" : "참고"}</b>${esc(g.use)}` : esc(g.desc || "")}</span></span></li>`;
+  // 오늘 근거
+  const ec = {}; I.forEach((x) => { if (x.ev) { const k = brEvL(x.ev); ec[k] = (ec[k] || 0) + 1; } });
+  const sN = I.filter(brStrong).length, eo = ["프리프린트", "설문", "보도", "회사 발표"];
+  // 심층
+  const P = t.deep, dOpen = !!br.deep[dk], prev = P ? L.slice(br.idx + 1).find((x) => x.deep && x.deep.dow === P.dow) : null;
+  const deep = P ? `<section class="br-deep ${dOpen ? "open" : ""}"><div class="br-sh"><h3>오늘의 심층</h3><span>${esc(P.dow || "")}요일 · ${esc(P.field || "")}</span></div>
+      <div class="dp"><span class="dk">종합</span><h4>${esc(P.title || "")}</h4><p class="syn">${esc(P.synth || "")}</p>
+      ${dOpen ? `${(P.reads || []).length ? `<h5>해석</h5><div class="rd">${P.reads.map((x) => `<div><b>${esc(x.h)}</b><p>${esc(x.b)}</p></div>`).join("")}</div>` : ""}
+        ${(P.insights || []).length ? `<h5>인사이트</h5><div class="rd in">${P.insights.map((x) => `<div><b>${esc(x.h)}</b><p>${esc(x.b)}</p></div>`).join("")}</div>` : ""}
+        <div class="ft"><div><b>지난 ${esc(P.dow || "")}요일과 비교</b><p>${esc(P.vs || "")}${prev ? ` <a href="#" data-br-go="${esc(prev.date)}">(${brMD(prev.date)} 심층 보기)</a>` : ""}</p></div>
+          <div><b>다음에 볼 신호</b><ul>${(P.watch || []).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>
+          <div><b>근거 강도 · ${esc(P.conf || "")}</b><p>${esc(P.confw || "")}</p></div>
+          <div><b>바탕 소식</b><ol>${(P.refs || []).map((x) => `<li>${brA(x.url, esc(x.t))}${x.ev ? `<span>${esc(brEvL(x.ev))}</span>` : ""}</li>`).join("")}</ol></div></div>` : ""}
+      <button type="button" class="br-lnk" data-br-deep="${esc(dk)}" aria-expanded="${dOpen}">${dOpen ? "접기 ▴" : "해석 · 인사이트 · 바탕 소식 펼치기 ▾"}</button></div></section>` : "";
+  return `<article class="br-paper br-d2">
+    <header class="br-mast2"><div><h2>AI·제조 데일리</h2><p class="br-meta">${meta}</p></div>
+      <div class="br-qw"><input type="search" id="br-q" class="br-q" placeholder="지난 소식 검색 (최근 ${L.length}일 ${total}건)" aria-label="지난 소식 검색" value="${esc(br.q)}" /></div></header>
+    <div id="br-res" class="br-res">${brSearchHtml(L)}</div>
+    <div class="br-lay2"><div class="br-main">
+      ${T.length ? `<section class="br-t3"><p class="br-lbl">오늘의 3줄 · 누르면 카드로</p><ol>${T.map((x, k) => `<li><button type="button" data-br-card="${k}" data-br-t3 class="${k === ci ? "on" : ""}"><span class="n">${k + 1}</span><span class="h">${esc(x.title)}</span><span class="p">${esc(key1(x))}</span><span class="mm">${esc(x.src || "")}${x.ev ? ` · ${esc(brEvL(x.ev))}` : ""}${(x.seq || 0) >= 2 ? ` · 이 주제 ${esc(x.seq)}번째` : ""}</span></button></li>`).join("")}</ol></section>` : ""}
+      ${deep}
+      <section><div class="br-sh"><h3>나머지 소식 <span class="br-mono">${F.length}</span></h3><span>펼치면 요약 3줄</span></div>${chips ? `<div class="br-chips">${chips}</div>` : ""}
+        <div class="br-list">${vis.map(row).join("") || `<p class="muted">해당 소식이 없습니다.</p>`}</div>
+        ${F.length > 5 ? `<button type="button" class="br-lnk" data-br-more>${br.more ? "접기 ▴" : `${F.length - 5}건 더 보기 ▾`}</button>` : ""}</section>
+      ${S.length ? `<section><div class="br-sh"><h3>짧은 소식</h3><span>업무 단계와 거리가 먼 소식</span></div><p class="br-short">${S.map((x) => `${brA(x.url, esc(x.title))}<small>${esc(x.src || "")}</small>`).join(`<i>·</i>`)}</p></section>` : ""}
+    </div>
+    <aside class="br-rail">
+      ${card ? `<div class="br-cbox">${card}</div>` : ""}
+      ${RP.length ? `<div><div class="br-sh2"><h3>이번 주 반복 주제</h3><span>리포트 후보</span></div><div class="br-rep">${RP.map(([k, v]) => `<p><span>${esc(k)}</span><b>${v}</b></p>`).join("")}</div></div>` : ""}
+      ${G.length ? `<div><div class="br-sh2"><h3>깃허브 급상승</h3><span>바로 ${G1.length} · 참고 ${G.length - G1.length}</span></div><ol class="br-gh2">${gl.map(ghRow).join("")}</ol>${GG.length > 3 ? `<button type="button" class="br-lnk" data-br-gh>${br.ghAll ? "접기 ▴" : `${GG.length - 3}개 더 보기 ▾`}</button>` : ""}</div>` : ""}
+      ${Object.keys(ec).length ? `<p class="br-evd"><b>오늘 근거</b> 실측·논문 ${sN}${eo.filter((k) => ec[k]).map((k) => ` · ${k} ${ec[k]}`).join("")}<br><small>실측·논문은 측정·심사된 근거, 회사 발표·보도는 원출처 확인 전.</small></p>` : ""}
+    </aside></div>
+    <p class="br-note">업무 연결과 개선안은 월·수 06:50 업무 개선 리포트에서 다룹니다.</p></article>`;
+}
 function brDailyHtml(D) {
   const L = (D.daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
   if (!L.length) return `<div class="tt-empty"><b>소식이 없습니다</b></div>`;
   br.idx = Math.max(0, Math.min(br.idx, L.length - 1));
   const t = L[br.idx], I = t.items || [], G = t.gh || [];
   const nu = I.some((x) => x.field || x.ev);                                  // 새 형식: 분야 · 근거 종류 · 짧은 소식
+  if (nu) return brDaily2Html(L, t);
   const M = nu ? I.filter((x) => (x.imp || 1) >= 2) : I, S = nu ? I.filter((x) => (x.imp || 1) < 2) : [];
   const H = I.filter((x) => (x.imp || 1) >= 3), dom = M.filter((x) => x.region === "국내").length, sN = M.filter(brStrong).length;
   const pts = (x) => (x.pts && x.pts.length ? x.pts : String(x.sum || "").split(/(?<=[.다])\s+/)).slice(0, 3);
@@ -5420,47 +5617,107 @@ function brSearchHtml(L) {
     (d.gh || []).forEach((g) => { if ([g.repo, g.desc, g.use, g.tag].join(" ").toLowerCase().includes(q)) out.push({ _d: brMD(d.date), imp: 1, region: "해외", cat: "깃허브", src: g.src || "GitHub", title: g.repo, sum: [g.desc, g.use ? `${g.fit === "바로" ? "써 볼 곳" : "참고"}: ${g.use}` : ""].filter(Boolean).join(" — "), url: g.url }); }); });
   return out.slice(0, 40).map(brItem).join("") || `<p class="muted">찾는 소식이 없습니다.</p>`;
 }
+// ---- 업무 개선 리포트 v2 (원본 레이아웃 개편): 카드는 효과·근거·목표만, 상세는 펼치기 / 오른쪽: 이번 주 할 일 · 막힘 기록 · 누적 신호 ----
+const BR_EVK = ["실측", "논문", "설문", "프리프린트", "자체 주장", "보도"];
+const brEvOf = (s) => { const t = String(s || ""), m = t.match(/\(([^()]*)\)\s*$/), src = m ? m[1] : t; return BR_EVK.find((k) => src.includes(k)) || ""; };
+const BR_STATES = [["", "시작 전"], ["doing", "진행 중"], ["done", "완료"], ["skip", "보류"]];
+const BR_STAGES = ["견적", "발주·PO 전환", "자재 부족", "서류·계약", "셋팅·품질", "진도·이동", "마감·정산", "신규처", "기타"], BR_MINS = [["5", "5분"], ["15", "15분"], ["30", "30분"], ["60", "1시간"], ["120", "2시간+"]];
+const brOrder = (D) => { const I = D.issue || {}, P = D.proposals || [], ord = I.order || P.map((p) => p.id); return ord.map((id) => P.find((p) => p.id === id)).filter(Boolean).concat(P.filter((p) => !ord.includes(p.id))); };
+function brEvSum(p) {
+  const e = p.evidence || {}, c = {};
+  (e.recent || []).forEach((x) => { const k = brEvOf(x.point); if (k) c[k] = (c[k] || 0) + 1; });
+  (e.cumulative || []).forEach((x) => { const k = brEvOf(x.t); if (k) c[k] = (c[k] || 0) + 1; else if (/라이브러리 A-/.test(x.from || "")) c["사례 카드"] = (c["사례 카드"] || 0) + 1; });
+  const keys = Object.keys(c); if (!keys.length) return "";
+  const strong = BR_STRONG.filter((k) => c[k]), rest = keys.filter((k) => !BR_STRONG.includes(k)).map((k) => `${brEvL(k)} ${c[k]}`);
+  return `<p class="evs">근거 · ${strong.length ? `<b>${strong.map((k) => `${k} ${c[k]}`).join(" · ")}</b>` : `<span class="wk">실측·논문 없음</span>`}${rest.length ? " · " + rest.join(" · ") : ""}</p>`;
+}
+const brEffS = (t) => { const m = String(t || "").match(/(\d+)\s*주/); return m ? m[1] + "주" : ""; };
 function brImproveHtml(D) {
-  const I = D.issue || {}, P = D.proposals || [], ord = I.order || P.map((p) => p.id);
-  const PS = ord.map((id) => P.find((p) => p.id === id)).filter(Boolean).concat(P.filter((p) => !ord.includes(p.id)));
-  const r = I.range || {}, st = I.stats || {}, AR = { 생산관리: "pm", 외주관리: "om" }; br.issue = I; br.props = PS;
-  const Ln = (D.learn || []).slice(0, 10), mx = Math.max(1, ...Ln.map((x) => x.n || 1)), A = D.archive || [];
-  return `<article class="br-paper">
-    <div class="br-kick"><span><b>업무 개선 리포트</b> · 주 2회 (월·수)</span><span><b>${esc(I.no || "")}</b> · 근거 기간 ${brMD(r.from)}~${brMD(r.to)}</span></div>
-    <h2 class="br-hl">${esc(I.headline || "업무 개선 리포트")}</h2>${I.summary ? `<p class="br-sum">${esc(I.summary)}</p>` : ""}
-    <div class="br-stats"><span><b>${esc(st.days ?? "-")}</b>일치 축약</span><span><b>${esc(st.items ?? "-")}</b>건 검토</span><span><b>${esc(st.used ?? "-")}</b>건 근거로 사용</span><span><b>${PS.length}</b>개 개선안</span>${(D.library || []).length ? `<span><b>${D.library.length}</b>건 누적 자료</span>` : ""}</div>
-    <nav class="br-toc">${PS.map((p, k) => `<a href="#br-p-${esc(p.id)}" data-br-jump="${esc(p.id)}"><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${esc(p.title)}</span><small><span class="${AR[p.area] || ""}">${esc(p.area || "")}</span> · ${brStars(p.imp)}</small></a>`).join("")}</nav>
-    ${PS.map((p, k) => brPropHtml(p, k + 1, I)).join("") || `<p class="muted">이번 호 개선안이 없습니다.</p>`}
-    ${brSavedHtml()}
-    ${Ln.length ? `<section class="br-acc"><div class="br-sh"><h3>누적 신호</h3><span>축약이 쌓일수록 횟수가 늘어난 주제</span></div>${Ln.map((x) => `<div class="sig"><span>${esc(x.t)}</span><span class="b"><i style="width:${((x.n || 1) / mx) * 100}%"></i></span><span class="c">${esc(x.n || 1)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}</section>` : ""}
-    ${A.length ? `<section class="br-acc"><div class="br-sh"><h3>지난 호 개선안</h3><span>${A.length}개 호</span></div>${A.map((a) => `<details><summary>${brMD(a.date)} ${esc(a.no || "")}<small>${esc(a.takeaway || "")}</small></summary><ol>${(a.titles || a.top || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>`).join("")}</section>` : ""}
+  const I = D.issue || {}, PS = brOrder(D), r = I.range || {}, st = I.stats || {}, AR = { 생산관리: "pm", 외주관리: "om" };
+  br.issue = I; br.props = PS;
+  if (br.pIssue !== I.date) { br.pIssue = I.date; br.pOpen = PS[0] ? { [PS[0].id]: true } : {}; }   // 새 호가 오면 첫 개선안만 펼쳐 둠
+  const kno = [I.no || "", r.from ? `근거 ${brMD(r.from)}–${brMD(r.to)}` : "", [st.items != null ? `소식 ${st.items}` : "", st.used != null ? `근거 ${st.used}` : "", `개선안 ${PS.length}`].filter(Boolean).join(" → ")].filter(Boolean).join(" · ");
+  // 이번 주 할 일: 개선안마다 첫 단계 + 상태 (누르면 시작 전 → 진행 중 → 완료 → 보류)
+  let act = 0;
+  const todo = PS.map((p, k) => { const key = (I.date || "") + ":" + p.id, v = brStatus[key] || "", lab = (BR_STATES.find((x) => x[0] === v) || BR_STATES[0])[1]; if (v === "doing" || v === "done") act++;
+    return `<div class="td"><span><span class="l ${AR[p.area] || ""}">${String(k + 1).padStart(2, "0")} ${esc(String(p.area || "").replace("관리", ""))}${brEffS(p.effort) ? ` · ${brEffS(p.effort)}` : ""}</span><a href="#" data-br-jump="${esc(p.id)}">${esc(p.first || p.title)}</a></span><button type="button" class="cy ${esc(v)}" data-br-cyc="${esc(key)}" aria-label="${esc(p.title)} 진행 상태: ${lab}, 눌러서 바꾸기">${lab}</button></div>`; }).join("");
+  // 막힘 기록 (최근 4주 단계별 횟수)
+  const since = Date.now() - 28 * 864e5, BK = (Store.state.briefBlocks || []).filter((x) => +new Date(x.at) >= since), bc = {};
+  BK.forEach((x) => { bc[x.stage] = (bc[x.stage] || 0) + 1; });
+  const BL = Object.entries(bc).sort((a, b) => b[1] - a[1]), bmx = Math.max(1, ...BL.map((a) => a[1]));
+  const blk = `<div class="br-box br-blk" id="br-blk"><div class="br-sh2"><h3>막힘 기록</h3><span>10초</span></div>
+    <p class="br-hint">막힌 단계와 걸린 시간만 고르면 끝. 업체명·제품명 없이.</p>
+    <div class="br-chips sm">${BR_STAGES.map((x) => `<button type="button" data-br-bs="${esc(x)}" class="${br.bs === x ? "on" : ""}">${esc(x)}</button>`).join("")}</div>
+    <div class="br-chips sm">${BR_MINS.map(([v, l]) => `<button type="button" data-br-bm="${v}" class="${br.bm === v ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div class="br-brow"><input type="text" id="br-bmemo" maxlength="80" placeholder="한 줄 메모 (선택)" aria-label="막힘 메모" value="${esc(br.bmemo)}" /><button type="button" class="br-ab dark" data-br-bsave ${br.bs && br.bm ? "" : "disabled"}>기록</button></div>
+    <p class="br-hint">${BK.length ? `최근 4주 ${BK.length}건` : "아직 기록이 없습니다. 2주만 하루 0~2건 남겨 보세요."} · PC·휴대폰에 같이 저장</p>
+    ${BL.map(([k, v]) => `<div class="sig"><span>${esc(k)}</span><span class="b"><i style="width:${(v / bmx) * 100}%"></i></span><span class="c">${v}</span></div>`).join("")}</div>`;
+  const Ln = (D.learn || []).slice(0, 8), mx = Math.max(1, ...Ln.map((x) => x.n || 1)), A = D.archive || [], B = D.backlog || [];
+  const tab = br.ptab === "arc" ? "arc" : "bl";
+  const bl = B.slice(0, br.blAll ? 30 : 6).map((b) => `<div class="bk"><div><b>${esc(b.theme)}</b><div class="m">${esc(b.stage || "")} · 신호 ${esc(b.n || 1)}회${b.ev ? ` · 가장 강한 근거 ${esc(brEvL(b.ev))}` : ""}${b.last ? ` · 최근 ${esc(b.last)}` : ""}</div>${b.note ? `<div class="m">${esc(b.note)}</div>` : ""}</div><span class="s ${/채택|준비됨/.test(b.status || "") ? "on" : ""}">${esc(b.status || "후보")}</span></div>`).join("");
+  return `<article class="br-paper br-i2">
+    <div class="br-kick2"><b>업무 개선 리포트</b><span class="br-mono">${esc(kno)}</span></div>
+    <h2 class="br-hl">${esc(I.headline || "업무 개선 리포트")}</h2>
+    ${I.summary ? `<p class="br-sum2 ${br.sumOpen ? "open" : ""}">${esc(I.summary)}</p>${String(I.summary).length >= 90 ? `<button type="button" class="br-lnk" data-br-sumx aria-expanded="${!!br.sumOpen}">${br.sumOpen ? "접기 ▴" : `왜 이 ${PS.length}개인가 ▾`}</button>` : ""}` : ""}
+    <div class="br-lay3">
+      <div class="a-todo br-box"><div class="br-sh2"><h3>이번 주 할 일</h3><span class="br-mono">${PS.length ? `${act}/${PS.length} 진행` : ""}</span></div>${todo || `<p class="muted">이번 호 할 일이 없습니다.</p>`}</div>
+      <div class="a-props">
+        <div class="br-pcs">${PS.map((p, k) => brCardHtml(p, k + 1, I)).join("") || `<p class="muted">이번 호 개선안이 없습니다. 근거가 충분한 주제가 없어서 다음 후보로 남겼습니다.</p>`}</div>
+        ${B.length || A.length ? `<section class="br-tabs2"><div class="tb">${B.length ? `<button type="button" data-br-ptab="bl" class="${tab === "bl" ? "on" : ""}">다음 후보 <small>${B.length}</small></button>` : ""}${A.length ? `<button type="button" data-br-ptab="arc" class="${tab === "arc" || !B.length ? "on" : ""}">지난 호 <small>${A.length}</small></button>` : ""}<span>근거가 더 쌓이면 개선안으로</span></div>
+          ${tab === "bl" && B.length ? `<div class="br-bl">${bl}${B.length > 6 ? `<button type="button" class="br-lnk" data-br-blall>${br.blAll ? "접기 ▴" : `${Math.min(30, B.length) - 6}개 더 보기 ▾`}</button>` : ""}</div>`
+            : `<div class="br-acc">${A.map((a) => `<details><summary>${brMD(a.date)} ${esc(a.no || "")}<small>${esc(a.takeaway || "")}</small></summary><ol>${(a.titles || a.top || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol></details>`).join("")}</div>`}</section>` : ""}
+        ${brSavedHtml()}
+      </div>
+      <div class="a-side">${blk}
+        ${Ln.length ? `<div class="br-acc2"><div class="br-sh2"><h3>누적 신호</h3><span>쌓인 횟수</span></div>${Ln.map((x) => `<div class="sig" title="${esc(x.note || "")}"><span>${esc(x.t)}</span><span class="b"><i style="width:${((x.n || 1) / mx) * 100}%"></i></span><span class="c">${esc(x.n || 1)}</span></div>`).join("")}</div>` : ""}
+      </div>
+    </div>
     <p class="br-note">근거 소식은 평일 데일리 뉴스에서 가져옵니다. 화면 예시의 업체·제품·값은 가상입니다.</p></article>`;
 }
+// 개선안 카드: 접힌 상태 = 메타 · 제목 · 효과 · 근거 요약 · 목표, 펼치면 근거 · 방향 · 절차 · 업무예상 프로세스 · 효과 측정
+function brCardHtml(p, n, I) {
+  const AR = { 생산관리: "pm", 외주관리: "om" }, sid = (I.date || "") + ":" + p.id, saved = (Store.state.briefSaved || []).some((x) => x.id === sid), op = !!(br.pOpen || {})[p.id], k0 = (p.kpi || [])[0];
+  return `<article class="br-pc ${op ? "open" : ""}" id="br-p-${esc(p.id)}">
+    <div class="am"><span class="no">${String(n).padStart(2, "0")}</span><span class="ar ${AR[p.area] || ""}">${esc(p.area || "")}</span>${p.effort ? `<span>${esc(p.effort)}</span>` : ""}</div>
+    <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${brEvSum(p)}${k0 ? `<p class="goal">목표 · ${esc(k0.name)} <b>${esc(k0.target || "")}</b></p>` : ""}
+    ${op ? brPropBody(p, I) : ""}
+    <div class="br-act"><button type="button" class="br-lnk" data-br-pop="${esc(p.id)}" aria-expanded="${op}">${op ? "접기 ▴" : "펼치기 ▾"}</button><span class="br-sp"></span><button type="button" class="br-ab ${saved ? "on" : ""}" data-br-save="${esc(p.id)}" ${saved ? "disabled" : ""}>${saved ? "★ 저장됨" : "☆ 저장"}</button><button type="button" class="br-ab" data-br-xlsx="${esc(p.id)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc(p.id)}">PPT</button></div>
+  </article>`;
+}
+function brFlowHtml(steps) {
+  const tag = { new: "신규", ai: "AI", human: "사람 판단", bad: "문제" };
+  return `<ol class="br-flow2">${steps.map((x) => `<li class="k-${esc(x.k || "sys")}"><span class="sn">${esc(x.sys || "")}</span><span class="tx">${esc(x.t || "")}</span>${tag[x.k] ? `<i>${tag[x.k]}</i>` : ""}</li>`).join("")}</ol>`;
+}
+function brPropBody(p, I, opt = {}) {
+  const e = p.evidence || {}, dr = p.direction || {}, steps = (p.arch && p.arch.steps) || [], key = (I.date || "") + ":" + p.id, v = brStatus[key] || "";
+  const kpi = `<ul class="br-kpi">${(p.kpi || []).map((k2) => `<li><b>${esc(k2.name)}</b><span>${esc(k2.how || "")}</span><span>지금 ${esc(k2.now || "-")} → 목표 <em>${esc(k2.target || "")}</em></span></li>`).join("")}</ul>`;
+  return `<div class="br-pb">
+    ${p.where ? `<p class="where">업무 단계 · ${esc(p.where)}</p>` : ""}
+    <h4><span>1</span>근거</h4>
+    <div class="two"><div><p class="lab">이번 기간 소식</p><ul class="evl">${(e.recent || []).map((x) => `<li><span class="m">${esc(x.date || "")} · ${esc(x.src || "")}</span><span class="tt">${brA(x.url, esc(x.title))}</span><span class="pt">${esc(x.point || "")}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div>
+      <div><p class="lab">누적 근거</p><ul class="evl">${(e.cumulative || []).map((x) => `<li><span class="tt">${esc(x.t)}</span><span class="m">${esc(x.from || "")}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div></div>
+    ${(p.tools || []).length ? `<div class="oss"><p class="lab">써볼 오픈소스 · 깃허브 급상승에서</p><ul class="evl">${p.tools.map((t) => `<li><span class="tt">${brA(t.url, esc(t.repo), "rp")}</span><span class="pt">${esc(t.why || "")}</span>${t.caution ? `<span class="m">주의 · ${esc(t.caution)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+    <h4><span>2</span>방향</h4>
+    <div class="ps"><div class="now"><p class="lab">지금 문제</p><p>${esc(dr.problem || "")}</p></div><div class="goal"><p class="lab">바뀐 뒤 모습</p><p>${esc(dr.goal || "")}</p></div></div>
+    ${(dr.principles || []).length ? `<div class="pr">${dr.principles.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+    <h4><span>3</span>변경 절차</h4>
+    <div class="br-scroll"><table class="proc"><thead><tr><th></th><th>단계</th><th>할 일</th><th>시스템</th><th>담당</th><th>시점</th></tr></thead><tbody>${(p.procedure || []).map((s2, k) => `<tr><td class="sn">${k + 1}</td><td class="stp">${esc(s2.step)}</td><td>${esc(s2.what)}<span class="ck">완료 기준 · ${esc(s2.check || "")}${s2.out ? ` · 산출물 ${esc(s2.out)}` : ""}</span></td><td>${esc(s2.sys || "")}</td><td>${esc(s2.who || "")}</td><td>${esc(s2.when || "")}</td></tr>`).join("")}</tbody></table></div>
+    <div class="two fk"><div><h4><span>4</span>업무예상 프로세스</h4>${steps.length ? brFlowHtml(steps) : `<p class="muted">없음</p>`}</div><div><h4><span>5</span>효과 측정</h4>${kpi}</div></div>
+    ${p.mock && p.mock.rows ? `<div class="mock"><p class="lab">화면 예시 · ${esc(p.mock.path || p.mock.title || "")}</p><div class="br-scroll"><table><thead><tr>${(p.mock.cols || []).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${p.mock.rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : ""}
+    ${(p.risks || []).length ? `<h4><span>6</span>주의할 점</h4><ul class="risk">${p.risks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    <div class="go"><div><b>이번 주 첫 단계</b>${esc(p.first || "")}</div>${opt.saved ? `<select data-br-st="${esc(key)}" aria-label="진행 상태">${BR_STATES.map(([k2, l]) => `<option value="${k2}" ${v === k2 ? "selected" : ""}>${l}</option>`).join("")}</select>` : `<small>상태는 '이번 주 할 일'에서</small>`}</div>
+  </div>`;
+}
+// 저장한 개선안 (원본 그대로 전체 펼침)
 function brPropHtml(p, n, I, opt = {}) {
-  const AR = { 생산관리: "pm", 외주관리: "om" }, sid = (I.date || "") + ":" + p.id, saved = (Store.state.briefSaved || []).some((x) => x.id === sid);
-    const e = p.evidence || {}, dr = p.direction || {}, key = (I.date || "") + ":" + p.id, num = opt.saved ? "★" : String(n).padStart(2, "0"), v = brStatus[key] || "";
-    const steps = (p.arch && p.arch.steps) || [];
-    return `<article class="br-prop" id="${opt.saved ? "br-s-" : "br-p-"}${esc(p.id)}">
-      <div class="am"><span class="no">${num}</span><span class="ar ${AR[p.area] || ""}">${esc(p.area || "")}</span><span>${brStars(p.imp)}</span><span>${esc(p.effort || "")}</span></div>
-      <div class="br-act">${opt.saved ? `<button type="button" class="br-ab ${voArm === "bdel:" + sid ? "armed" : ""}" data-br-del="${esc(sid)}">${voArm === "bdel:" + sid ? "한 번 더 누르면 삭제" : "저장 삭제"}</button>` : `<button type="button" class="br-ab ${saved ? "on" : ""}" data-br-save="${esc(p.id)}" ${saved ? "disabled" : ""}>${saved ? "★ 저장됨" : "☆ 저장"}</button>`}<button type="button" class="br-ab" data-br-xlsx="${esc(opt.saved ? "s:" + sid : p.id)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc(opt.saved ? "s:" + sid : p.id)}">PPT</button></div>
-      <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${p.where ? `<p class="where">업무 단계 · ${esc(p.where)}</p>` : ""}
-      <h4><span>1</span>근거</h4>
-      <div class="two"><div><p class="lab">이번 기간 소식</p><ul class="evl">${(e.recent || []).map((x) => `<li><span class="m">${esc(x.date || "")} · ${esc(x.src || "")}</span><span class="tt">${brA(x.url, esc(x.title))}</span><span class="pt">${esc(x.point || "")}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div>
-        <div><p class="lab">누적 근거</p><ul class="evl">${(e.cumulative || []).map((x) => `<li><span class="tt">${esc(x.t)}</span><span class="m">${esc(x.from || "")}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div></div>
-      ${(p.tools || []).length ? `<div class="oss"><p class="lab">써볼 오픈소스 · 깃허브 급상승에서</p><ul class="evl">${p.tools.map((t) => `<li><span class="m">${esc(t.rank || "")}</span><span class="tt">${brA(t.url, esc(t.repo), "rp")}</span><span class="pt">${esc(t.why || "")}</span>${t.caution ? `<span class="m">주의 · ${esc(t.caution)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
-      <h4><span>2</span>방향</h4>
-      <div class="ps"><div class="now"><p class="lab">지금 문제</p><p>${esc(dr.problem || "")}</p></div><div class="goal"><p class="lab">바뀐 뒤 모습</p><p>${esc(dr.goal || "")}</p></div></div>
-      ${(dr.principles || []).length ? `<div class="pr">${dr.principles.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-      <h4><span>3</span>변경 절차</h4>
-      <div class="br-scroll"><table class="proc"><thead><tr><th></th><th>단계</th><th>할 일</th><th>시스템</th><th>담당</th><th>시점</th></tr></thead><tbody>${(p.procedure || []).map((s2, k) => `<tr><td class="sn">${k + 1}</td><td class="stp">${esc(s2.step)}</td><td>${esc(s2.what)}<span class="ck">완료 기준 · ${esc(s2.check || "")}${s2.out ? ` · 산출물 ${esc(s2.out)}` : ""}</span></td><td>${esc(s2.sys || "")}</td><td>${esc(s2.who || "")}</td><td>${esc(s2.when || "")}</td></tr>`).join("")}</tbody></table></div>
-      ${steps.length ? `<div class="flow"><p class="lab">업무예상 프로세스</p><ol>${steps.map((x) => `<li class="k-${esc(x.k || "sys")}"><small>${esc(x.sys || "")}</small>${esc(x.t || "")}</li>`).join("")}</ol></div>` : ""}
-      ${p.mock && p.mock.rows ? `<div class="mock"><p class="lab">화면 예시 · ${esc(p.mock.path || p.mock.title || "")}</p><div class="br-scroll"><table><thead><tr>${(p.mock.cols || []).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${p.mock.rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : ""}
-      <h4><span>4</span>효과 측정</h4>
-      <div class="br-scroll"><table class="kpi"><thead><tr><th>지표</th><th>측정 방법</th><th>지금</th><th>목표</th></tr></thead><tbody>${(p.kpi || []).map((k2) => `<tr><td>${esc(k2.name)}</td><td>${esc(k2.how || "")}</td><td>${esc(k2.now || "")}</td><td>${esc(k2.target || "")}</td></tr>`).join("")}</tbody></table></div>
-      ${(p.risks || []).length ? `<h4><span>5</span>주의할 점</h4><ul class="risk">${p.risks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      <div class="go"><div><b>이번 주 첫 단계</b>${esc(p.first || "")}</div><select data-br-st="${esc(key)}" aria-label="진행 상태">${[["", "시작 전"], ["doing", "진행 중"], ["done", "완료"], ["skip", "보류"]].map(([k2, l]) => `<option value="${k2}" ${v === k2 ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-    </article>`;
-  }
+  const AR = { 생산관리: "pm", 외주관리: "om" }, sid = (I.date || "") + ":" + p.id;
+  return `<article class="br-prop" id="br-s-${esc(p.id)}">
+    <div class="am"><span class="no">★</span><span class="ar ${AR[p.area] || ""}">${esc(p.area || "")}</span><span>${esc(p.effort || "")}</span></div>
+    <div class="br-act"><button type="button" class="br-ab ${voArm === "bdel:" + sid ? "armed" : ""}" data-br-del="${esc(sid)}">${voArm === "bdel:" + sid ? "한 번 더 누르면 삭제" : "저장 삭제"}</button><button type="button" class="br-ab" data-br-xlsx="${esc("s:" + sid)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc("s:" + sid)}">PPT</button></div>
+    <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${brEvSum(p)}
+    ${brPropBody(p, I, { saved: true })}
+  </article>`;
+}
 
 // ---- 브리핑: 저장한 개선안 · 엑셀 · PPT ----
 function brSavedHtml() {
@@ -5610,9 +5867,26 @@ function brPptx(list) {
 }
 function brClick(e) {
   if (ui.view !== "briefing") return;
-  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s]"); if (!t) return;
-  if (t.dataset.brFg) { br.fg = t.dataset.brFg; render(); return; }
-  if (t.hasAttribute("data-br-s")) { br.onlyS = !br.onlyS; render(); return; }
+  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s],[data-br-open],[data-br-more],[data-br-gh],[data-br-card],[data-br-deep],[data-br-go],[data-br-pop],[data-br-cyc],[data-br-ptab],[data-br-blall],[data-br-sumx],[data-br-bs],[data-br-bm],[data-br-bsave]"); if (!t) return;
+  if (t.dataset.brOpen) { br.open[t.dataset.brOpen] = !br.open[t.dataset.brOpen]; render(); return; }
+  if (t.hasAttribute("data-br-more")) { br.more = !br.more; render(); return; }
+  if (t.hasAttribute("data-br-gh")) { br.ghAll = !br.ghAll; render(); return; }
+  if (t.dataset.brCard != null) { br.card = +t.dataset.brCard; render();
+    if (t.hasAttribute("data-br-t3")) { const c = document.getElementById("br-cn"); if (c) { const r = c.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) c.scrollIntoView({ behavior: "smooth", block: "center" }); } } return; }
+  if (t.dataset.brDeep) { br.deep[t.dataset.brDeep] = !br.deep[t.dataset.brDeep]; render(); return; }
+  if (t.dataset.brGo) { e.preventDefault(); const L = (((br.data || {}).daily || {}).daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)), k = L.findIndex((x) => x.date === t.dataset.brGo);
+    if (k >= 0) { br.idx = k; br.card = 0; br.more = false; br.deep[t.dataset.brGo] = true; render(); const el = document.querySelector(".br-deep"); if (el) el.scrollIntoView({ block: "start" }); } return; }
+  if (t.dataset.brPop) { br.pOpen[t.dataset.brPop] = !br.pOpen[t.dataset.brPop]; render(); if (!br.pOpen[t.dataset.brPop]) { const el = document.getElementById("br-p-" + t.dataset.brPop); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" }); } return; }
+  if (t.dataset.brCyc) { const k = t.dataset.brCyc, i = BR_STATES.findIndex((x) => x[0] === (brStatus[k] || "")); brStatus[k] = BR_STATES[(i + 1) % BR_STATES.length][0];
+    try { localStorage.setItem("scheduler:report-status", JSON.stringify(brStatus)); } catch (_) {} render(); return; }
+  if (t.dataset.brPtab) { br.ptab = t.dataset.brPtab; render(); return; }
+  if (t.hasAttribute("data-br-blall")) { br.blAll = !br.blAll; render(); return; }
+  if (t.hasAttribute("data-br-sumx")) { br.sumOpen = !br.sumOpen; render(); return; }
+  if (t.dataset.brBs) { br.bs = br.bs === t.dataset.brBs ? "" : t.dataset.brBs; render(); return; }
+  if (t.dataset.brBm) { br.bm = br.bm === t.dataset.brBm ? "" : t.dataset.brBm; render(); return; }
+  if (t.hasAttribute("data-br-bsave")) { if (!br.bs || !br.bm) return; Store.addBlock({ stage: br.bs, min: +br.bm, memo: br.bmemo.trim().slice(0, 80) }); br.bs = ""; br.bm = ""; br.bmemo = ""; toast("막힘을 기록했습니다"); return; }
+  if (t.dataset.brFg) { br.fg = t.dataset.brFg; br.more = false; render(); return; }
+  if (t.hasAttribute("data-br-s")) { br.onlyS = !br.onlyS; br.more = false; render(); return; }
   if (t.dataset.brSave) { const I = br.issue || {}, p = (br.props || []).find((x) => x.id === t.dataset.brSave); if (!p) return;
     Store.saveBrief({ id: (I.date || "") + ":" + p.id, no: I.no || "", date: I.date || "", p: JSON.parse(JSON.stringify(p)) }); toast("저장했습니다 — 아래 '저장한 개선안'에 남습니다"); return; }
   if (t.dataset.brDel) { const k = "bdel:" + t.dataset.brDel; clearTimeout(voArmT);
@@ -5624,13 +5898,14 @@ function brClick(e) {
     try { if (t.dataset.brAll === "xlsx") brDownload(brXlsx(list), brFile(list, "xlsx")); else brDownload(brPptx(list), brFile(list, "pptx")); toast("이번 호 전체를 내려받았습니다"); } catch (err) { toast("만들지 못했습니다: " + err.message); } return; }
   if (t.dataset.brTab) { br.tab = t.dataset.brTab; try { localStorage.setItem("scheduler:brief-tab", br.tab); } catch (_) {} render(); return; }
   if (t.hasAttribute("data-br-reload")) { brLoad(true); return; }
-  if (t.dataset.brDay) { br.idx += +t.dataset.brDay; br.flip = {}; render(); return; }
+  if (t.dataset.brDay) { br.idx += +t.dataset.brDay; br.flip = {}; br.card = 0; br.more = false; br.ghAll = false; render(); return; }
   if (t.dataset.brFlip) { br.flip[t.dataset.brFlip] = !br.flip[t.dataset.brFlip]; render(); return; }
   if (t.dataset.brRg) { br.rg = t.dataset.brRg; render(); return; }
   if (t.dataset.brCg) { br.cg = t.dataset.brCg; render(); return; }
-  if (t.dataset.brJump) { e.preventDefault(); const el = document.getElementById(t.dataset.brJump === "saved" ? "br-saved" : "br-p-" + t.dataset.brJump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  if (t.dataset.brJump) { e.preventDefault(); if (t.dataset.brJump !== "saved" && !br.pOpen[t.dataset.brJump]) { br.pOpen[t.dataset.brJump] = true; render(); } const el = document.getElementById(t.dataset.brJump === "saved" ? "br-saved" : "br-p-" + t.dataset.brJump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 function brInput(e) {
+  if (ui.view === "briefing" && e.target.id === "br-bmemo") { br.bmemo = e.target.value; return; }
   if (ui.view !== "briefing" || e.target.id !== "br-q") return;
   br.q = e.target.value; const D = (br.data || {}).daily, res = document.getElementById("br-res");
   if (D && res) res.innerHTML = brSearchHtml((D.daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)));
@@ -7677,7 +7952,7 @@ function syncSeedOnly(d) {
   if (!ids.size || (d.vendors || []).length || (d.inquiries || []).length) return false;
   return [...(d.events || []), ...(d.todos || []), ...(d.projects || []), ...(d.orders || [])].every((x) => ids.has(x.id));
 }
-const syncCanon = (d) => { const o = {}; ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved"].forEach((k) => (o[k] = d[k] || [])); return o; };
+const syncCanon = (d) => { const o = {}; ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved", "briefBlocks"].forEach((k) => (o[k] = d[k] || [])); return o; };
 // 기준 고르기: local = 이 기기 내용을 서버에 · server = 서버 내용을 이 기기에 · merge = 양쪽 항목을 모두 남김(같은 항목은 이 기기 쪽)
 async function syncChoose(kind) {
   const full = (await supaFetch(`${rowUrl()}&select=data,updated_at`))[0];
@@ -7702,7 +7977,7 @@ function syncBaseGet() { try { return JSON.parse(localStorage.getItem(SYNC_BASE_
 // 3방향 합치기: 한쪽만 바꾼 항목은 바꾼 쪽(삭제 포함), 둘 다 바꾼 항목은 이 기기 쪽
 function syncMerge3(base, local, server) {
   const out = { ...server };
-  ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved"].forEach((k) => {
+  ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved", "briefBlocks"].forEach((k) => {
     const B = new Map((base[k] || []).map((x) => [x.id, JSON.stringify(x)]));
     const L = new Map((local[k] || []).map((x) => [x.id, x])), S = new Map((server[k] || []).map((x) => [x.id, x]));
     const res = [];
