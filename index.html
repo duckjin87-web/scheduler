@@ -684,6 +684,71 @@
     .br-lay3{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;grid-template-areas:"props todo" "props side";column-gap:32px;row-gap:22px;align-items:start;} }
   @container (min-width:1000px){ .br-pcs{grid-template-columns:repeat(2,minmax(0,1fr));} .br-pcs > .br-pc.open{grid-column:1/-1;} }
   @media (max-width:760px){ .br-pb .two{grid-template-columns:minmax(0,1fr);} }
+
+  /* 업무 일지 */
+  .wl-top{gap:8px 12px;}
+  .wl-bar{display:flex;align-items:center;gap:6px;flex:1 1 560px;min-width:0;flex-wrap:wrap;}
+  .wl-bar select{min-height:36px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);padding:0 6px;font-size:13px;}
+  .wl-bar select.ug{border-color:var(--urgent);color:var(--urgent);font-weight:700;}
+  .wl-bar .wl-tx{flex:1 1 220px;min-width:160px;min-height:36px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);padding:0 10px;font-size:14px;}
+  .wl-bar .wl-tx:focus{outline:2px solid var(--work);outline-offset:0;border-color:var(--work);}
+  .wl-bar .br-ab{min-height:36px;padding:0 14px;font-size:13px;}
+  .wl-bar.ed{background:color-mix(in srgb,var(--high) 10%,transparent);border-radius:10px;padding:3px 6px;}
+  .wl-tm{display:inline-flex;align-items:center;gap:2px;}
+  .wl-tm button{min-width:30px;min-height:36px;border:1px solid var(--border);background:var(--surface);border-radius:8px;font-size:15px;color:var(--text);}
+  .wl-tm button.now{min-width:0;padding:0 8px;font-size:12px;font-weight:700;color:var(--work);}
+  .wl-tm b{font-family:ui-monospace,Consolas,monospace;font-size:15px;min-width:58px;text-align:center;line-height:1.1;}
+  .wl-tm b small{display:block;font-family:inherit;font-size:10.5px;color:var(--high);}
+  .wl-brk{display:none;}
+  .wl-trial{font-size:12px;color:var(--work);font-weight:700;border:1px solid var(--work);border-radius:6px;padding:3px 9px;}
+  .wl-wk{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:14px;}
+  .wl-wk .br-nav2 b{font-size:14px;white-space:nowrap;}
+  .wl-days{display:flex;gap:4px;flex-wrap:wrap;}
+  .wl-days button{min-height:32px;padding:0 10px;border:1px solid var(--border);background:var(--surface);border-radius:8px;font-size:12.5px;font-weight:700;color:var(--text);}
+  .wl-days button small{margin-left:5px;font-size:11px;color:var(--text-faint);} .wl-days button.td{border-color:var(--work);}
+  .wl-days button.on{background:var(--text);color:var(--surface);border-color:var(--text);} .wl-days button.on small{color:inherit;opacity:.7;}
+  .wl-sec{margin-top:22px !important;}
+  .wl-day{width:100%;border-collapse:collapse;font-size:14px;}
+  .wl-day th{font-size:12px;font-weight:700;color:var(--text-soft);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--text);white-space:nowrap;}
+  .wl-day td{padding:8px 10px 8px 0;border-bottom:1px solid var(--border);vertical-align:top;}
+  .wl-day tr{cursor:pointer;} .wl-day tbody tr:hover{background:var(--surface-2);} .wl-day tr.cur{background:color-mix(in srgb,var(--high) 14%,transparent);}
+  .wl-day td.t{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:nowrap;color:var(--text-soft);width:1%;}
+  .wl-day td:nth-child(3){white-space:nowrap;} .wl-day td{padding-top:7px;padding-bottom:7px;}
+  .wl-wk .br-nav2{align-items:center;gap:6px;}
+  .wl-day td.tx{width:100%;line-height:1.5;} .wl-day td.k{font-size:12px;color:var(--text-soft);white-space:nowrap;}
+  .wl-day .sy{font-size:12px;font-weight:800;color:var(--sc);white-space:nowrap;}
+  .br-wl .u{font-size:10.5px;font-weight:800;color:#fff;background:var(--urgent);border-radius:3px;padding:0 5px;margin-right:4px;white-space:nowrap;}
+  .wl-none{padding:14px 0;}
+  .wl-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px;}
+  .wl-kp > div{border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+  .wl-kp small{display:block;font-size:12px;color:var(--text-soft);font-weight:700;} .wl-kp b{font-size:21px;font-family:ui-monospace,Consolas,monospace;} .wl-kp span{display:block;font-size:12px;color:var(--text-soft);}
+  .wl-kp .w b{color:var(--urgent);} .wl-kp .a b{color:var(--work);}
+  .wl-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px;}
+  .wl-l{font-size:12px;font-weight:800;color:var(--text-soft);margin:10px 0 4px;} .wl-l small{font-weight:600;color:var(--text-faint);margin-left:6px;}
+  .wl-b{display:grid;grid-template-columns:84px minmax(0,1fr) 84px;gap:8px;align-items:center;padding:4px 0;font-size:13px;}
+  .wl-b .b{height:11px;background:var(--surface-3);border-radius:3px;overflow:hidden;display:flex;} .wl-b .b i{display:block;height:100%;}
+  .wl-b .v{text-align:right;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:nowrap;}
+  .wl-ins{margin:0;padding:0;list-style:none;} .wl-ins li{padding:8px 0 8px 14px;border-bottom:1px solid var(--border);position:relative;font-size:14px;}
+  .wl-ins li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--work);} .wl-ins li b{color:var(--work);}
+  .wl-cp{margin:0;padding:0;list-style:none;} .wl-cp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+  .wl-cp small{grid-column:1/-1;font-size:12px;color:var(--text-soft);} .wl-cp b{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;}
+  .wl-gt{display:flex;align-items:baseline;gap:8px;width:100%;border:0;border-top:1px solid var(--text);background:transparent;padding:10px 0;font-size:14px;font-weight:800;color:var(--text);text-align:left;cursor:pointer;}
+  .wl-gt small{font-size:12px;font-weight:600;color:var(--text-soft);margin-left:auto;}
+  .wl-grid{overflow-x:auto;border:1px solid var(--border);border-radius:10px;}
+  .wl-grid table{border-collapse:collapse;width:100%;min-width:820px;table-layout:fixed;font-size:12.5px;}
+  .wl-grid th{background:var(--surface-2);font-weight:800;font-size:12.5px;padding:6px;border-bottom:1px solid var(--border-strong);text-align:left;} .wl-grid th.td{color:var(--work);}
+  .wl-grid .t{width:56px;font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--text-soft);font-size:11.5px;text-align:right;padding-right:8px;}
+  .wl-grid td{border-bottom:1px solid var(--border);border-left:1px solid var(--border);vertical-align:top;padding:3px;height:30px;}
+  .wl-grid tr.h td{border-bottom-color:var(--border-strong);} .wl-grid td.c{cursor:pointer;} .wl-grid td.c:hover{background:var(--surface-2);}
+  .wl-grid td.sel{outline:2px solid var(--work);outline-offset:-2px;background:var(--work-soft);}
+  .wl-e{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--sc);background:color-mix(in srgb,var(--sc) 11%,var(--surface));border-radius:4px;padding:2px 5px;margin:1px 0;font-size:11.5px;line-height:1.35;color:var(--text);}
+  .wl-e .s{font-size:10.5px;font-weight:800;color:var(--sc);margin-right:4px;} .wl-e.ug{box-shadow:inset 0 0 0 1px var(--urgent);}
+  .wl-e.cont{opacity:.45;font-size:10.5px;} .wl-e.rest{color:var(--text-faint);} .wl-e.cur{outline:2px solid var(--high);}
+  .wl-e .u{font-size:10px;padding:0 4px;}
+  @container (min-width:760px){ .wl-cols{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:760px){ .wl-bar{flex-basis:100%;gap:4px;} .wl-bar select{flex:1 1 0;min-width:0;padding:0 2px;font-size:12.5px;} .wl-tm button{min-width:26px;} .wl-tm b{min-width:50px;font-size:14px;}
+    .wl-bar .wl-tx{order:5;flex:1 1 0;min-width:0;} .wl-bar .br-ab{order:6;} .wl-bar .wl-tm{flex:none;} .wl-bar .wl-tx,.wl-bar .br-ab{margin-top:2px;} .wl-bar .wl-brk{display:block;order:4;flex-basis:100%;height:0;}
+    .wl-day td.k{display:none;} .wl-day th:last-child{display:none;} }
   /* 발주 진행 막대: 총 발주를 같은 눈금으로 생산 · 출고 */
   .vo-pgw{display:flex;gap:8px;align-items:stretch;margin-bottom:12px;}
   .vo-stick .vo-pgw{margin-bottom:0;}
@@ -2751,7 +2816,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-12 · 브리핑 레이아웃 개편 (오늘의 3줄 · 오른쪽 레일 · 이번 주 할 일 · 막힘 기록)";
+const APP_VERSION = "2026-12-12 · 업무 일지 (한 줄 입력 · 그날 한 일 · 이번 주 분석 · 시간대별 상세)";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -3107,7 +3172,7 @@ const ST_ARCHIVE_MAX = 2000;                // 통계용 완료 기록 보관 �
 const INQ_ITEMS_DEFAULT = [{ id: "ok", label: "가능여부" }, { id: "moq", label: "MOQ" }, { id: "price", label: "예상단가" }, { id: "limit", label: "제한사항" }];
 const Store = (() => {
   const KEY = "scheduler:v1";
-  let state = { version: 2, events: [], todos: [], projects: [], orders: [], archive: [], vendors: [], inquiries: [], inqItems: INQ_ITEMS_DEFAULT.map((x) => ({ ...x })), vorders: [], briefSaved: [], briefBlocks: [] };
+  let state = { version: 2, events: [], todos: [], projects: [], orders: [], archive: [], vendors: [], inquiries: [], inqItems: INQ_ITEMS_DEFAULT.map((x) => ({ ...x })), vorders: [], briefSaved: [], briefBlocks: [], worklog: [] };
   // ---- 업체 탐색 ----
   const str = (v) => (v == null ? "" : String(v));
   function normalizeVendor(v) {
@@ -3166,7 +3231,8 @@ const Store = (() => {
     return { vendors: Array.isArray(p.vendors) ? p.vendors.map(normalizeVendor).filter((v) => v.name) : [],
       inquiries: Array.isArray(p.inquiries) ? p.inquiries.map((q) => normalizeInquiry(inqApplyAlias(q, alias))) : [], inqItems, vorders: Array.isArray(p.vorders) ? p.vorders.map(normalizeVorder) : [],
       briefSaved: Array.isArray(p.briefSaved) ? p.briefSaved.filter((x) => x && x.id && x.p && typeof x.p === "object").map((x) => ({ id: String(x.id), savedAt: +x.savedAt || Date.now(), no: String(x.no || ""), date: String(x.date || ""), p: x.p })) : [],
-      briefBlocks: Array.isArray(p.briefBlocks) ? p.briefBlocks.filter((x) => x && x.id && x.stage).map((x) => ({ id: String(x.id), stage: String(x.stage), min: +x.min || 0, memo: String(x.memo || "").slice(0, 80), at: String(x.at || "") })) : [] }; };
+      briefBlocks: Array.isArray(p.briefBlocks) ? p.briefBlocks.filter((x) => x && x.id && x.stage).map((x) => ({ id: String(x.id), stage: String(x.stage), min: +x.min || 0, memo: String(x.memo || "").slice(0, 80), at: String(x.at || "") })) : [],
+      worklog: Array.isArray(p.worklog) ? p.worklog.filter((x) => x && x.id && x.date && x.start).map((x) => ({ id: String(x.id), date: String(x.date), start: String(x.start), slots: Math.max(1, Math.min(24, +x.slots || 1)), sys: Array.isArray(x.sys) ? x.sys.map(String) : [], freq: x.freq === "우발" ? "우발" : "정기", text: String(x.text || "").slice(0, 200), kind: String(x.kind || ""), at: String(x.at || "") })) : [] }; };
   let loadBroken = false;
   const subs = [];
 
@@ -3402,9 +3468,13 @@ const Store = (() => {
     rollover() { const today = todayStr(); let n = 0; state.todos.forEach((t) => { if (!t.done && !t.projectId && t.due && t.due < today) { t.rolledFrom = t.due; t.due = today; n++; } }); if (n) emit(); return n; },
     replaceAll(next) { if (next && Array.isArray(next.events) && Array.isArray(next.todos)) { state = { version: 2, events: next.events.map(normalizeEvent), todos: next.todos.map(normalizeTodo), projects: Array.isArray(next.projects) ? next.projects.map(normalizeProject) : [], orders: Array.isArray(next.orders) ? next.orders.map(normalizeOrder) : [], archive: Array.isArray(next.archive) ? next.archive.slice(-ST_ARCHIVE_MAX) : [], ...inqPart(next) }; emit(); return true; } return false; },
     exportJSON() { return JSON.stringify({ version: 2, events: state.events, todos: state.todos, projects: state.projects, orders: state.orders, archive: state.archive || [],
-      vendors: state.vendors, inquiries: state.inquiries, inqItems: state.inqItems, vorders: state.vorders || [], briefSaved: state.briefSaved || [], briefBlocks: state.briefBlocks || [] }, null, 2); },
+      vendors: state.vendors, inquiries: state.inquiries, inqItems: state.inqItems, vorders: state.vorders || [], briefSaved: state.briefSaved || [], briefBlocks: state.briefBlocks || [], worklog: state.worklog || [] }, null, 2); },
     // ---- 브리핑: 저장한 개선안 (리포트가 바뀌어도 남음) ----
     saveBrief(x) { state.briefSaved = state.briefSaved || []; if (!state.briefSaved.some((y) => y.id === x.id)) state.briefSaved.unshift({ ...x, savedAt: Date.now() }); emit(); },
+    wlAdd(x) { state.worklog = [...(state.worklog || []), { id: uid(), at: new Date().toISOString(), ...x }]; emit(); },
+    wlUpdate(id, x) { state.worklog = (state.worklog || []).map((y) => (y.id === id ? { ...y, ...x } : y)); emit(); },
+    wlDelete(id) { state.worklog = (state.worklog || []).filter((y) => y.id !== id); emit(); },
+    wlSeed(list) { const have = new Set((state.worklog || []).map((y) => y.id)); state.worklog = [...(state.worklog || []), ...list.filter((y) => !have.has(y.id))]; emit(); },
     addBlock(x) { state.briefBlocks = [{ id: uid(), at: new Date().toISOString(), ...x }, ...(state.briefBlocks || [])].slice(0, 500); emit(); },
     deleteBrief(id) { state.briefSaved = (state.briefSaved || []).filter((y) => y.id !== id); emit(); },
     // ---- 변동형 출고 (PO 분납) ----
@@ -5434,7 +5504,7 @@ const BR_CATS = ["적용사례", "리포트", "포럼·세미나", "논문", "�
 const br = { tab: "daily", data: null, at: 0, loading: false, err: "", idx: 0, rg: "전체", cg: "전체", q: "", flip: {}, svOpen: {}, fg: "전체", onlyS: false, ghOpen: {},
   open: {}, more: false, ghAll: false, card: 0, deep: {}, pOpen: {}, pIssue: null, ptab: "bl", blAll: false, bs: "", bm: "", bmemo: "", sumOpen: false };
 document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.dataset && d.dataset.brSv) br.svOpen[d.dataset.brSv] = d.open; if (d && d.dataset && d.dataset.brMore) br.ghOpen[d.dataset.brMore] = d.open; }, true);   // 저장한 개선안 펼침 상태 유지
-try { if (localStorage.getItem("scheduler:brief-tab") === "improve") br.tab = "improve"; } catch (_) {}
+try { const t = localStorage.getItem("scheduler:brief-tab"); if (t === "improve" || t === "work") br.tab = t; } catch (_) {}
 let brStatus = {}; try { brStatus = JSON.parse(localStorage.getItem("scheduler:report-status") || "{}"); } catch (_) {}
 const brUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? esc(u) : "");
 const brA = (u, t, cls = "") => (brUrl(u) ? `<a class="${cls}" href="${brUrl(u)}" target="_blank" rel="noopener">${t}</a>` : t);
@@ -5457,8 +5527,10 @@ async function brLoad(force) {
 function renderBriefing() {
   if (!sync.session) return `<div class="br-wrap"><div class="tt-empty"><b>브리핑은 로그인했을 때만 보입니다</b><p>설정 → 클라우드 동기화에서 로그인하면 탭이 나타납니다.</p></div></div>`;
   if (!br.data && !br.err && !br.loading) setTimeout(() => brLoad(), 0);
-  const D = (br.data || {})[br.tab];
-  let h = `<div class="br-wrap"><div class="br-top"><div class="br-tabs" role="tablist" aria-label="브리핑 종류">${[["daily", "데일리 뉴스", "평일 06:20"], ["improve", "업무 개선 리포트", "월·수 06:50"]].map(([k, l, t]) => `<button type="button" role="tab" aria-selected="${br.tab === k}" class="${br.tab === k ? "on" : ""}" data-br-tab="${k}">${l}<small>${t}</small></button>`).join("")}</div>
+  const D = (br.data || {})[br.tab], tabs = [["daily", "데일리 뉴스", "평일 06:20"], ["improve", "업무 개선 리포트", "월·수 06:50"], ["work", "업무 일지", "12/18까지 전부 기록"]];
+  const tabH = `<div class="br-tabs" role="tablist" aria-label="브리핑 종류">${tabs.map(([k, l, t]) => `<button type="button" role="tab" aria-selected="${br.tab === k}" class="${br.tab === k ? "on" : ""}" data-br-tab="${k}">${l}<small>${t}</small></button>`).join("")}</div>`;
+  if (br.tab === "work") return `<div class="br-wrap"><div class="br-top wl-top">${tabH}${wlBarHtml()}</div>${brWorkHtml()}</div>`;
+  let h = `<div class="br-wrap"><div class="br-top"><div class="br-tabs" role="tablist" aria-label="브리핑 종류">${[["daily", "데일리 뉴스", "평일 06:20"], ["improve", "업무 개선 리포트", "월·수 06:50"], ["work", "업무 일지", "12/18까지 전부 기록"]].map(([k, l, t]) => `<button type="button" role="tab" aria-selected="${br.tab === k}" class="${br.tab === k ? "on" : ""}" data-br-tab="${k}">${l}<small>${t}</small></button>`).join("")}</div>
     <span class="br-ctx">${brCtxHtml(D)}</span><span class="br-sp"></span><span class="br-at">${D && D._at ? `옮겨 온 시각 ${brAt(D._at)}` : ""}</span><button type="button" class="btn-sub" data-br-reload ${br.loading ? "disabled" : ""}>${br.loading ? "불러오는 중…" : "새로 고침"}</button></div>`;
   if (br.err === "setup") return h + `<div class="tt-empty"><b>브리핑 보관 표가 아직 없습니다</b><p>Supabase 대시보드 → SQL Editor에 브리핑용 SQL을 한 번 붙여넣으면, 매일 아침 예약 작업이 내용을 옮겨 둡니다.</p></div></div>`;
   if (br.err) return h + `<div class="tt-empty"><b>불러오지 못했습니다</b><p>${esc(br.err)}</p></div></div>`;
@@ -5668,7 +5740,7 @@ function brImproveHtml(D) {
             : `<div class="br-acc">${A.map((a) => `<details><summary>${brMD(a.date)} ${esc(a.no || "")}<small>${esc(a.takeaway || "")}</small></summary><ol>${(a.titles || a.top || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol></details>`).join("")}</div>`}</section>` : ""}
         ${brSavedHtml()}
       </div>
-      <div class="a-side">${blk}
+      <div class="a-side">
         ${Ln.length ? `<div class="br-acc2"><div class="br-sh2"><h3>누적 신호</h3><span>쌓인 횟수</span></div>${Ln.map((x) => `<div class="sig" title="${esc(x.note || "")}"><span>${esc(x.t)}</span><span class="b"><i style="width:${((x.n || 1) / mx) * 100}%"></i></span><span class="c">${esc(x.n || 1)}</span></div>`).join("")}</div>` : ""}
       </div>
     </div>
@@ -5717,6 +5789,179 @@ function brPropHtml(p, n, I, opt = {}) {
     <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${brEvSum(p)}
     ${brPropBody(p, I, { saved: true })}
   </article>`;
+}
+
+// ---- 업무 일지 (브리핑 탭 셋째): 30분 칸에 한 일을 남기고 시스템 · 정기/우발 · 업무 종류별로 쌓아서 봄 ----
+const WL_SYS = ["Teams", "메일", "SRM", "SAP", "엑셀", "회의", "SRM+엑셀", "SAP+엑셀", "메일+Teams", "기타"];
+const WL_SC = { Teams: "#5B5FC7", 메일: "#0F6CBD", SRM: "#2F8A7E", SAP: "#B8792A", 엑셀: "#1E7145", 회의: "#8A5A9E", 기타: "#7A7F86" };
+const WL_KINDS = ["확인", "답변·대응", "옮겨 적기", "정리·작성", "전환·발행", "서류·요청", "회의", "휴식", "기타"];
+const WL_SLOTS = []; for (let m = 8 * 60; m < 20 * 60; m += 30) WL_SLOTS.push(`${String((m / 60) | 0).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+const wlM = (t) => { const [a, b] = String(t).split(":"); return +a * 60 + +b; }, wlT = (m) => `${String((m / 60) | 0).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const wlNow = () => { const d = new Date(); return wlT(Math.min(19 * 60 + 30, Math.max(8 * 60, Math.floor((d.getHours() * 60 + d.getMinutes()) / 30) * 30))); };
+const wlMD = (s) => { const d = parseYMD(s); return `${d.getMonth() + 1}/${d.getDate()} ${brW[d.getDay()]}`; };
+function wlKind(t, sys) {
+  t = String(t || ""); sys = sys || [];
+  if (/점심|휴식/.test(t)) return "휴식";
+  if (sys.includes("회의") || /미팅|회의/.test(t)) return "회의";
+  if (/PO|PR|발행|전환/i.test(t)) return "전환·발행";
+  if (sys.includes("엑셀") && sys.some((s) => s === "SRM" || s === "SAP")) return "옮겨 적기";
+  if (/답변|대응|회신/.test(t)) return "답변·대응";
+  if (/서류|수불|요청/.test(t)) return "서류·요청";
+  if (/정리|업데이트|업로드|작성|실적처리/.test(t)) return "정리·작성";
+  if (/확인|체크|검토/.test(t)) return "확인";
+  return "기타";
+}
+const wlKindOf = (e) => e.kind || wlKind(e.text, e.sys);
+const wlCovers = (e, slot) => { const s = wlM(e.start), m = wlM(slot); return m >= s && m < s + (e.slots || 1) * 30; };
+// 입력 상태: 시간은 시스템 시각(30분 내림)이 기본, 손으로 옮기면 그 시간 유지
+const wl = { date: "", start: "", auto: true, slots: 1, sys: "Teams", freq: "정기", text: "", kind: "", edit: null, wk: "", day: "", gridOpen: false };
+function wlSync() { const t = todayStr(); if (!wl.date) wl.date = t; if (wl.auto) { wl.date = t; wl.start = wlNow(); } if (!wl.day) wl.day = t; if (!wl.wk) wl.wk = wlWeekOf(wl.day); }
+function wlWeekOf(s) { const d = parseYMD(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); }
+const wlDays = () => { const d = parseYMD(wl.wk); return [0, 1, 2, 3, 4, 5].map((i) => { const x = new Date(d); x.setDate(d.getDate() + i); return ymd(x); }); };
+// 12/10 · 12/11 OneNote 일지 → 처음 한 번 시작 데이터로 (id 고정이라 두 기기에서 넣어도 하나로 합쳐짐)
+const WL_SEED = [
+  ["2026-12-10", "08:00", 1, "Teams", "정기", "팀즈 확인"], ["2026-12-10", "08:30", 1, "메일", "정기", "메일 확인"],
+  ["2026-12-10", "09:00", 1, "SRM+엑셀", "정기", "작일 계획반영분 BNC 시트에 정리 및 생산완료예정일 확인"],
+  ["2026-12-10", "09:00", 1, "SRM+엑셀", "정기", "SRM 발주관리·생산실적진행현황 확인 및 BNC 엑셀 업데이트"],
+  ["2026-12-10", "09:00", 1, "엑셀", "정기", "BNC 제조안팩 이동예정분 예상일정 체크"],
+  ["2026-12-10", "09:30", 1, "SAP+엑셀", "정기", "BNC 제조분 실적처리 및 재고 SAP 확인, 엑셀 시트 업로드"], ["2026-12-10", "09:30", 1, "Teams", "정기", "팀즈 답변"],
+  ["2026-12-10", "10:00", 1, "메일", "정기", "메일 답변"], ["2026-12-10", "10:30", 1, "기타", "정기", "내부 업무 R&R 관련 내용정리"],
+  ["2026-12-10", "11:00", 2, "메일", "정기", "메일 답변"], ["2026-12-10", "12:00", 2, "기타", "정기", "점심"], ["2026-12-10", "13:00", 2, "메일", "정기", "메일 답변"],
+  ["2026-12-10", "14:00", 1, "Teams", "정기", "팀즈 대응"], ["2026-12-10", "14:30", 1, "Teams", "정기", "팀즈 대응 (출고분 수량 매칭)"],
+  ["2026-12-10", "15:00", 1, "Teams", "정기", "팀즈 대응"], ["2026-12-10", "15:00", 1, "엑셀", "정기", "제조 제조+칭량 가능처 정리"],
+  ["2026-12-10", "15:30", 1, "기타", "정기", "전산서류 작성"], ["2026-12-10", "15:30", 1, "SAP", "정기", "반제품 재고 전산 수불 요청 (적합분 SAP 수불 요청)"],
+  ["2026-12-10", "16:00", 1, "엑셀", "정기", "제조 제조칭량 가능처 재정리"], ["2026-12-10", "16:30", 1, "Teams", "정기", "팀즈 대응"], ["2026-12-10", "17:00", 1, "SAP", "정기", "이동계획 PO 발행"],
+  ["2026-12-11", "08:00", 1, "Teams", "정기", "팀즈 답변"], ["2026-12-11", "08:30", 1, "메일+Teams", "정기", "메일 및 팀즈 답변"], ["2026-12-11", "08:30", 1, "회의", "정기", "마스크 R&R 관련 미팅"],
+  ["2026-12-11", "09:00", 1, "Teams", "우발", "팀즈 답변 (샘플 재요청 대응 검토 요청)"], ["2026-12-11", "11:00", 1, "SAP", "정기", "제조 PR 전환"],
+  ["2026-12-11", "13:00", 1, "Teams", "정기", "팀즈 답변"], ["2026-12-11", "13:30", 1, "SRM+엑셀", "정기", "BNC 생산·제조실적 확인 및 엑셀 정리"],
+  ["2026-12-11", "13:30", 1, "SRM", "우발", "협력업체 서류 대리작성"], ["2026-12-11", "14:00", 3, "회의", "정기", "내부 미팅 (콜마스크)"],
+  ["2026-12-11", "15:30", 1, "Teams", "정기", "팀즈 대응"], ["2026-12-11", "15:30", 2, "회의", "우발", "내부 회의"],
+  ["2026-12-11", "16:30", 1, "SRM", "우발", "협력업체 서류 대리작성"], ["2026-12-11", "16:30", 1, "메일", "정기", "메일 답변"], ["2026-12-11", "16:30", 1, "SAP", "정기", "이동계획 PO 전환"],
+];
+function wlSeed() {
+  try { if (localStorage.getItem("scheduler:wl-seeded")) return; localStorage.setItem("scheduler:wl-seeded", "1"); } catch (_) { return; }
+  if ((Store.state.worklog || []).length) return;
+  Store.wlSeed(WL_SEED.map(([date, start, slots, sys, freq, text], i) => ({ id: `wlseed-${date.slice(5).replace("-", "")}-${String(i).padStart(2, "0")}`, date, start, slots, sys: sys.split("+"), freq, text, kind: "", at: new Date().toISOString() })));
+}
+// 분석: 한 칸에 여러 일이면 30분을 나누고, 시스템이 여러 개면 다시 나눔 (휴식 제외)
+function wlAnalyze(dates) {
+  const E = Store.state.worklog || [], R = { tot: 0, sys: {}, kind: {}, ug: 0, ugN: 0, comm: 0, copy: 0, day: {}, hourUg: {}, copyL: {} };
+  dates.forEach((d) => { const L = E.filter((e) => e.date === d && wlKindOf(e) !== "휴식"); R.day[d] = { t: 0, u: 0 };
+    WL_SLOTS.forEach((s) => { const C = L.filter((e) => wlCovers(e, s)); if (!C.length) return; const sh = 30 / C.length;
+      C.forEach((e) => { R.tot += sh; R.day[d].t += sh; const k = wlKindOf(e); R.kind[k] = (R.kind[k] || 0) + sh;
+        const ss = e.sys && e.sys.length ? e.sys : ["기타"]; ss.forEach((x) => (R.sys[x] = (R.sys[x] || 0) + sh / ss.length));
+        if (ss.some((x) => x === "Teams" || x === "메일")) R.comm += sh;
+        if (e.freq === "우발") { R.ug += sh; R.day[d].u += sh; const hh = s.slice(0, 2); R.hourUg[hh] = (R.hourUg[hh] || 0) + sh; }
+        if (k === "옮겨 적기") { R.copy += sh; const key = ss.filter((x) => x !== "엑셀").join("·") + " → 엑셀"; R.copyL[key] = R.copyL[key] || { m: 0, t: new Set() }; R.copyL[key].m += sh; R.copyL[key].t.add(e.text); } }); });
+    R.ugN += L.filter((e) => e.freq === "우발").length; });
+  return R;
+}
+const wlHM = (m) => { m = Math.round(m); const h = (m / 60) | 0, r = m % 60; return h ? `${h}시간${r ? ` ${r}분` : ""}` : `${r}분`; };
+const wlPct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const wlSysL = (e) => (e.sys && e.sys.length ? e.sys.join("+") : "기타");
+// 고정 머리줄 한 줄 입력: 시간 ‹ › · 길이 · 시스템 · 빈도 · 내용 · 기록
+function wlBarHtml() {
+  wlSync();
+  const isT = wl.date === todayStr(), sysV = WL_SYS.includes(wl.sys) ? wl.sys : "기타";
+  const sel = (attr, opts, v, lab) => `<select ${attr} aria-label="${lab}">${opts.map((o) => { const [val, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`; }).join("")}</select>`;
+  return `<span class="wl-bar ${wl.edit ? "ed" : ""}">
+    <span class="wl-tm"><button type="button" data-wl-tm="-30" aria-label="30분 앞으로">‹</button><b title="${wl.auto ? "지금 시각 기준" : "손으로 옮긴 시간"}">${isT ? "" : `<small>${wlMD(wl.date)}</small>`}${wl.start}</b><button type="button" data-wl-tm="30" aria-label="30분 뒤로">›</button>${wl.auto ? "" : `<button type="button" class="now" data-wl-now title="지금 시각으로">지금</button>`}</span>
+    ${sel("data-wl-f=\"slots\"", [[1, "30분"], [2, "1시간"], [3, "1.5시간"], [4, "2시간"], [6, "3시간"], [8, "4시간"]], wl.slots, "길이")}
+    ${sel("data-wl-f=\"sys\"", WL_SYS, sysV, "시스템")}
+    ${sel("data-wl-f=\"freq\" class=\"" + (wl.freq === "우발" ? "ug" : "") + "\"", ["정기", "우발"], wl.freq, "빈도")}
+    <span class="wl-brk"></span><input type="text" id="wl-tx" class="wl-tx" maxlength="200" placeholder="한 일 (예: SRM 생산실적 확인 및 BNC 엑셀 업데이트)" aria-label="한 일" value="${esc(wl.text)}" />
+    ${wl.edit ? `${sel("data-wl-f=\"kind\"", [["", "종류 자동"], ...WL_KINDS], wl.kind, "업무 종류")}<button type="button" class="br-ab ${voArm === "wl:" + wl.edit ? "armed" : ""}" data-wl-del>${voArm === "wl:" + wl.edit ? "한 번 더" : "삭제"}</button><button type="button" class="br-ab" data-wl-cancel>취소</button>` : ""}
+    <button type="button" class="br-ab dark" data-wl-save>${wl.edit ? "수정" : "기록"}</button></span>`;
+}
+function wlPill(e, slot) {
+  const first = e.start === slot, rest = wlKindOf(e) === "휴식", c = rest ? "var(--border-strong)" : WL_SC[(e.sys || [])[0]] || WL_SC.기타;
+  return `<button type="button" class="wl-e ${e.freq === "우발" ? "ug" : ""} ${first ? "" : "cont"} ${rest ? "rest" : ""} ${wl.edit === e.id ? "cur" : ""}" style="--sc:${c}" data-wl-e="${esc(e.id)}" title="${esc(wlSysL(e) + " · " + e.freq + " · " + wlKindOf(e))}">${first ? `${e.freq === "우발" ? `<span class="u">우발</span>` : ""}${rest ? "" : `<span class="s">${esc(wlSysL(e))}</span>`}${esc(e.text)}` : `↳ ${esc(String(e.text).slice(0, 14))}`}</button>`;
+}
+function brWorkHtml() {
+  wlSync(); if (!wl.seeded) { wl.seeded = true; setTimeout(wlSeed, 0); }   // 그리는 중에 저장하지 않도록
+  const E = Store.state.worklog || [], D = wlDays(), today = todayStr(), R = wlAnalyze(D), nd = D.filter((d) => R.day[d].t > 0).length || 1;
+  if (!D.includes(wl.day)) wl.day = D.includes(today) ? today : D[0];
+  const L = E.filter((e) => e.date === wl.day).sort((a, b) => wlM(a.start) - wlM(b.start) || String(a.at).localeCompare(String(b.at)));
+  // 그날 한 일: 넓은 표 (누르면 위 입력줄에서 수정)
+  const dayT = L.length ? `<div class="br-scroll"><table class="wl-day"><thead><tr><th>시간</th><th>시스템</th><th>빈도</th><th>한 일</th><th>종류</th></tr></thead><tbody>${L.map((e) => `<tr class="${wl.edit === e.id ? "cur" : ""} ${e.freq === "우발" ? "ug" : ""}" data-wl-e="${esc(e.id)}"><td class="t">${e.start}–${wlT(wlM(e.start) + (e.slots || 1) * 30)}</td><td><span class="sy" style="--sc:${WL_SC[(e.sys || [])[0]] || WL_SC.기타}">${esc(wlSysL(e))}</span></td><td>${e.freq === "우발" ? `<span class="u">우발</span>` : "정기"}</td><td class="tx">${esc(e.text)}</td><td class="k">${esc(wlKindOf(e))}${e.kind ? "" : ""}</td></tr>`).join("")}</tbody></table></div>`
+    : `<p class="muted wl-none">${wlMD(wl.day)} 기록이 없습니다. 위 입력줄에 남기면 여기에 쌓입니다.</p>`;
+  // 분석
+  const SB = Object.entries(R.sys).sort((a, b) => b[1] - a[1]), smx = Math.max(1, ...SB.map((x) => x[1]));
+  const KB = Object.entries(R.kind).sort((a, b) => b[1] - a[1]), kmx = Math.max(1, ...KB.map((x) => x[1]));
+  const UH = Object.entries(R.hourUg).sort((a, b) => b[1] - a[1]), CL = Object.entries(R.copyL).sort((a, b) => b[1].m - a[1].m);
+  const ins = [];
+  if (R.tot) { ins.push(`메일·Teams 연락 대응이 기록 시간의 <b>${wlPct(R.comm, R.tot)}%</b> (하루 평균 ${wlHM(R.comm / nd)})`);
+    if (R.copy) ins.push(`SRM·SAP 값을 엑셀로 <b>옮겨 적는 데 하루 평균 ${wlHM(R.copy / nd)}</b> — 자동화 1순위 후보`);
+    if (R.ugN) ins.push(`우발 업무 <b>${R.ugN}건 · ${wlHM(R.ug)}</b>${UH.length ? `, 가장 많이 생긴 시간대 ${+UH[0][0]}시대` : ""}`);
+    if (R.kind["회의"]) ins.push(`회의 ${wlHM(R.kind["회의"])} (${wlPct(R.kind["회의"], R.tot)}%)`); }
+  const bar = (k, v, mx, c) => `<div class="wl-b"><span>${esc(k)}</span><span class="b"><i style="width:${(v / mx) * 100}%;background:${c}"></i></span><span class="v">${wlHM(v)}</span></div>`;
+  const an = R.tot ? `<div class="wl-kp"><div><small>기록한 업무 시간</small><b>${wlHM(R.tot)}</b><span>하루 평균 ${wlHM(R.tot / nd)}</span></div><div><small>연락 대응 (메일·Teams)</small><b>${wlPct(R.comm, R.tot)}%</b><span>${wlHM(R.comm)}</span></div><div class="w"><small>우발</small><b>${wlPct(R.ug, R.tot)}%</b><span>${R.ugN}건 · ${wlHM(R.ug)}</span></div><div class="a"><small>옮겨 적기 (자동화 후보)</small><b>${wlHM(R.copy)}</b><span>${wlPct(R.copy, R.tot)}%</span></div></div>
+    <div class="wl-cols"><div><p class="wl-l">시스템별 시간</p>${SB.map(([k, v]) => bar(k, v, smx, WL_SC[k] || WL_SC.기타)).join("")}</div>
+      <div><p class="wl-l">업무 종류별 시간 <small>내용으로 자동 분류</small></p>${KB.map(([k, v]) => bar(k, v, kmx, k === "옮겨 적기" ? "var(--work)" : "var(--text-soft)")).join("")}</div>
+      <div><p class="wl-l">요일별 · 정기 / 우발 <small>막대 끝 = 9시간</small></p>${D.filter((d) => R.day[d].t).map((d) => `<div class="wl-b"><span>${wlMD(d)}</span><span class="b"><i style="width:${((R.day[d].t - R.day[d].u) / 540) * 100}%;background:var(--text-soft)"></i><i style="width:${(R.day[d].u / 540) * 100}%;background:var(--urgent)"></i></span><span class="v">${wlHM(R.day[d].t)}</span></div>`).join("")}</div>
+      <div><p class="wl-l">이번 주 보이는 것</p><ul class="wl-ins">${ins.map((x) => `<li>${x}</li>`).join("")}</ul>${CL.length ? `<p class="wl-l">옮겨 적기 묶음</p><ul class="wl-cp">${CL.map(([k, v]) => `<li><span>${esc(k)}</span><b>${wlHM(v.m)}</b><small>${[...v.t].slice(0, 3).map(esc).join(" · ")}</small></li>`).join("")}</ul>` : ""}</div></div>`
+    : `<p class="muted">이번 주 기록이 아직 없습니다.</p>`;
+  // 시간대별 주간 표 (기본 닫힘)
+  let grid = "";
+  if (wl.gridOpen) { grid = `<div class="wl-grid"><table><thead><tr><th class="t">시간</th>${D.map((d) => `<th class="${d === today ? "td" : ""}">${wlMD(d)}${d === today ? " · 오늘" : ""}</th>`).join("")}</tr></thead><tbody>`;
+    WL_SLOTS.forEach((s) => { grid += `<tr class="${s.endsWith(":30") ? "h" : ""}"><td class="t">${s.endsWith(":00") ? s : ""}</td>${D.map((d) => `<td class="c ${wl.date === d && wlCovers({ start: wl.start, slots: wl.slots }, s) ? "sel" : ""}" data-wl-c="${d}|${s}">${E.filter((e) => e.date === d && wlCovers(e, s)).map((e) => wlPill(e, s)).join("")}</td>`).join("")}</tr>`; });
+    grid += `</tbody></table></div><p class="br-hint">빈 칸을 누르면 그 날짜 · 시간으로 입력 준비, 기록을 누르면 수정 · 삭제.</p>`; }
+  return `<article class="br-paper br-wl">
+    <header class="br-mast2"><div><h2>업무 일지</h2><p class="br-meta">30분 칸 · 시스템 · 정기/우발 · 내용 → 어디에 시간이 쓰이는지 쌓아서 봄</p></div><span class="wl-trial">12/18까지 전부 기록 → 고정 프리셋 확정</span></header>
+    <div class="wl-wk"><span class="br-nav2"><button type="button" data-wl-wk="-1" aria-label="지난 주">‹</button><b>${wlMD(D[0])} – ${wlMD(D[5])}</b><button type="button" data-wl-wk="1" aria-label="다음 주">›</button></span>
+      <span class="wl-days">${D.map((d) => { const n = E.filter((e) => e.date === d).length; return `<button type="button" data-wl-day="${d}" class="${d === wl.day ? "on" : ""} ${d === today ? "td" : ""}">${wlMD(d)}${n ? `<small>${n}</small>` : ""}</button>`; }).join("")}</span>
+      <span class="br-sp"></span><button type="button" class="br-ab" data-wl-xlsx>엑셀 (OneNote 모양)</button></div>
+    <section class="wl-sec"><div class="br-sh2"><h3>${wlMD(wl.day)} 한 일</h3><span>${L.length}건 · 누르면 위 입력줄에서 수정</span></div>${dayT}</section>
+    <section class="wl-sec"><div class="br-sh2"><h3>이번 주 분석</h3><span>기록된 ${nd}일 · 점심 제외</span></div>${an}</section>
+    <section class="wl-sec"><button type="button" class="wl-gt" data-wl-grid aria-expanded="${wl.gridOpen}">${wl.gridOpen ? "▾" : "▸"} 시간대별 상세 (주간 표)<small>${wl.gridOpen ? "접기" : "필요할 때 열어서 확인"}</small></button>${grid}</section>
+  </article>`;
+}
+// 엑셀: OneNote 모양(30분 줄 × 날짜 칸) + 기록 목록 + 이번 주 요약
+function wlXlsx() {
+  const D = wlDays(), E = Store.state.worklog || [], R = wlAnalyze(D), T = (v, s = 3) => ({ v, s }), rows = [], heights = {}, merges = [];
+  rows.push([T(`업무 일지 · ${wlMD(D[0])} – ${wlMD(D[5])}`, 1)]); merges.push("A1:G1"); heights[1] = 24;
+  rows.push([T("시간", 2), ...D.map((d) => T(wlMD(d), 2))]);
+  WL_SLOTS.forEach((s) => { const cells = D.map((d) => E.filter((e) => e.date === d && e.start === s).map((e) => `${e.freq === "우발" ? "[우발] " : ""}[${wlSysL(e)}] ${e.text}${(e.slots || 1) > 1 ? ` (~${wlT(wlM(e.start) + e.slots * 30)})` : ""}`).join("\n"));
+    rows.push([T(`${s}~${wlT(wlM(s) + 30)}`), ...cells.map((c) => T(c))]); const n = Math.max(1, ...cells.map((c) => c ? c.split("\n").reduce((k, ln) => k + Math.ceil(ln.length / 20), 0) : 1)); if (n > 1) heights[rows.length] = Math.min(160, 15 * n + 3); });
+  rows.push([]); rows.push([T("이번 주 요약", 9)]); merges.push(`A${rows.length}:G${rows.length}`);
+  rows.push([T("기록한 업무 시간"), T(wlHM(R.tot))]); rows.push([T("연락 대응 (메일·Teams)"), T(`${wlPct(R.comm, R.tot)}% · ${wlHM(R.comm)}`)]);
+  rows.push([T("우발"), T(`${R.ugN}건 · ${wlHM(R.ug)} (${wlPct(R.ug, R.tot)}%)`)]); rows.push([T("옮겨 적기"), T(`${wlHM(R.copy)} (${wlPct(R.copy, R.tot)}%)`)]);
+  Object.entries(R.sys).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => rows.push([T(`시스템 · ${k}`), T(wlHM(v))]));
+  Object.entries(R.kind).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => rows.push([T(`종류 · ${k}`), T(wlHM(v))]));
+  rows.push([]); rows.push([T("기록 목록", 9)]); merges.push(`A${rows.length}:G${rows.length}`);
+  rows.push(["날짜", "시작", "끝", "시스템", "빈도", "종류", "한 일"].map((h) => T(h, 2)));
+  E.filter((e) => D.includes(e.date)).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)).forEach((e) => rows.push([T(wlMD(e.date)), T(e.start), T(wlT(wlM(e.start) + (e.slots || 1) * 30)), T(wlSysL(e)), T(e.freq), T(wlKindOf(e)), T(e.text)]));
+  return iqXlsx("업무 일지", rows, [12, 28, 28, 28, 28, 28, 28], { headRow: 2, tableEnd: 2, merges, heights });
+}
+function wlClick(t) {
+  const ds = t.dataset;
+  if (ds.wlTm) { const m = wlM(wl.start) + +ds.wlTm; if (m >= 8 * 60 && m + wl.slots * 30 <= 20 * 60) { wl.start = wlT(m); wl.auto = false; } render(); return true; }
+  if (t.hasAttribute("data-wl-now")) { wl.auto = true; render(); return true; }
+  if (ds.wlWk) { const d = parseYMD(wl.wk); d.setDate(d.getDate() + 7 * ds.wlWk); wl.wk = ymd(d); render(); return true; }
+  if (ds.wlDay) { wl.day = ds.wlDay; if (!wl.edit) { if (ds.wlDay === todayStr()) wl.auto = true; else { wl.date = ds.wlDay; wl.auto = false; } } render(); return true; }
+  if (t.hasAttribute("data-wl-grid")) { wl.gridOpen = !wl.gridOpen; render(); return true; }
+  if (ds.wlC) { const [d, s] = ds.wlC.split("|"); Object.assign(wl, { date: d, start: s, auto: false, slots: 1, edit: null, text: "", kind: "", day: d }); render(); const x = document.getElementById("wl-tx"); if (x) x.focus(); return true; }
+  if (ds.wlE) { const e = (Store.state.worklog || []).find((x) => x.id === ds.wlE); if (!e) return true;
+    Object.assign(wl, { date: e.date, start: e.start, auto: false, slots: e.slots || 1, sys: wlSysL(e), freq: e.freq, text: e.text, kind: e.kind || "", edit: e.id, day: e.date }); render();
+    const x = document.getElementById("wl-tx"); if (x) { x.focus(); x.scrollIntoView({ block: "nearest" }); } return true; }
+  if (t.hasAttribute("data-wl-cancel")) { Object.assign(wl, { edit: null, text: "", kind: "", slots: 1, auto: true }); render(); return true; }
+  if (t.hasAttribute("data-wl-del")) { const k = "wl:" + wl.edit; clearTimeout(voArmT);
+    if (voArm !== k) { voArm = k; render(); voArmT = setTimeout(() => { voArm = null; if (ui.view === "briefing") render(); }, 3000); return true; }
+    voArm = null; Store.wlDelete(wl.edit); Object.assign(wl, { edit: null, text: "", kind: "", slots: 1, auto: true }); toast("기록을 지웠습니다"); return true; }
+  if (t.hasAttribute("data-wl-save")) { wlSave(); return true; }
+  if (t.hasAttribute("data-wl-xlsx")) { try { brDownload(wlXlsx(), `업무일지_${wl.wk}.xlsx`); toast("내려받았습니다"); } catch (err) { toast("만들지 못했습니다: " + err.message); } return true; }
+  return false;
+}
+function wlSave() {
+  const x = document.getElementById("wl-tx"); if (x) wl.text = x.value;
+  const text = wl.text.trim(); if (!text) { toast("한 일을 적어 주세요"); if (x) x.focus(); return; }
+  wlSync();
+  const o = { date: wl.date, start: wl.start, slots: wl.slots, sys: String(wl.sys || "기타").split("+"), freq: wl.freq, text, kind: wl.edit ? wl.kind : "" };
+  if (wl.edit) { Store.wlUpdate(wl.edit, o); toast("수정했습니다"); wl.edit = null; wl.kind = ""; wl.auto = true; }
+  else { Store.wlAdd(o); toast(`${wl.date === todayStr() ? "" : wlMD(wl.date) + " "}${wl.start} 기록했습니다`);
+    if (!wl.auto) { const nx = wlM(wl.start) + wl.slots * 30; if (nx < 20 * 60) wl.start = wlT(nx); } }   // 손으로 옮긴 시간이면 다음 칸으로 이어서
+  wl.day = o.date; wl.wk = wlWeekOf(o.date); wl.text = ""; wl.slots = 1; wl.freq = "정기"; render();
+  const y = document.getElementById("wl-tx"); if (y) y.focus();
 }
 
 // ---- 브리핑: 저장한 개선안 · 엑셀 · PPT ----
@@ -5867,6 +6112,8 @@ function brPptx(list) {
 }
 function brClick(e) {
   if (ui.view !== "briefing") return;
+  const w = e.target.closest("[data-wl-tm],[data-wl-now],[data-wl-wk],[data-wl-day],[data-wl-grid],[data-wl-c],[data-wl-e],[data-wl-cancel],[data-wl-del],[data-wl-save],[data-wl-xlsx]");
+  if (w && wlClick(w)) return;
   const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s],[data-br-open],[data-br-more],[data-br-gh],[data-br-card],[data-br-deep],[data-br-go],[data-br-pop],[data-br-cyc],[data-br-ptab],[data-br-blall],[data-br-sumx],[data-br-bs],[data-br-bm],[data-br-bsave]"); if (!t) return;
   if (t.dataset.brOpen) { br.open[t.dataset.brOpen] = !br.open[t.dataset.brOpen]; render(); return; }
   if (t.hasAttribute("data-br-more")) { br.more = !br.more; render(); return; }
@@ -5906,11 +6153,15 @@ function brClick(e) {
 }
 function brInput(e) {
   if (ui.view === "briefing" && e.target.id === "br-bmemo") { br.bmemo = e.target.value; return; }
+  if (ui.view === "briefing" && e.target.id === "wl-tx") { wl.text = e.target.value; return; }
   if (ui.view !== "briefing" || e.target.id !== "br-q") return;
   br.q = e.target.value; const D = (br.data || {}).daily, res = document.getElementById("br-res");
   if (D && res) res.innerHTML = brSearchHtml((D.daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)));
 }
 function brChange(e) {
+  const f = e.target.dataset && e.target.dataset.wlF;
+  if (f && ui.view === "briefing") { const v = e.target.value; if (f === "slots") { const n = +v; wl.slots = wlM(wl.start) + n * 30 <= 20 * 60 ? n : Math.max(1, (20 * 60 - wlM(wl.start)) / 30); } else wl[f] = v;
+    const x = document.getElementById("wl-tx"); if (x) wl.text = x.value; render(); return; }
   const k = e.target.dataset && e.target.dataset.brSt; if (k == null || ui.view !== "briefing") return;
   brStatus[k] = e.target.value; try { localStorage.setItem("scheduler:report-status", JSON.stringify(brStatus)); } catch (_) {}
 }
@@ -7952,7 +8203,7 @@ function syncSeedOnly(d) {
   if (!ids.size || (d.vendors || []).length || (d.inquiries || []).length) return false;
   return [...(d.events || []), ...(d.todos || []), ...(d.projects || []), ...(d.orders || [])].every((x) => ids.has(x.id));
 }
-const syncCanon = (d) => { const o = {}; ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved", "briefBlocks"].forEach((k) => (o[k] = d[k] || [])); return o; };
+const syncCanon = (d) => { const o = {}; ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved", "briefBlocks", "worklog"].forEach((k) => (o[k] = d[k] || [])); return o; };
 // 기준 고르기: local = 이 기기 내용을 서버에 · server = 서버 내용을 이 기기에 · merge = 양쪽 항목을 모두 남김(같은 항목은 이 기기 쪽)
 async function syncChoose(kind) {
   const full = (await supaFetch(`${rowUrl()}&select=data,updated_at`))[0];
@@ -7977,7 +8228,7 @@ function syncBaseGet() { try { return JSON.parse(localStorage.getItem(SYNC_BASE_
 // 3방향 합치기: 한쪽만 바꾼 항목은 바꾼 쪽(삭제 포함), 둘 다 바꾼 항목은 이 기기 쪽
 function syncMerge3(base, local, server) {
   const out = { ...server };
-  ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved", "briefBlocks"].forEach((k) => {
+  ["events", "todos", "projects", "orders", "vendors", "inquiries", "inqItems", "vorders", "briefSaved", "briefBlocks", "worklog"].forEach((k) => {
     const B = new Map((base[k] || []).map((x) => [x.id, JSON.stringify(x)]));
     const L = new Map((local[k] || []).map((x) => [x.id, x])), S = new Map((server[k] || []).map((x) => [x.id, x]));
     const res = [];
@@ -8969,6 +9220,7 @@ function wireGlobal() {
   document.addEventListener("click", brClick);   // 브리핑 화면
   document.addEventListener("input", brInput);
   document.addEventListener("change", brChange);
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.target && e.target.id === "wl-tx" && ui.view === "briefing") { e.preventDefault(); wlSave(); } });   // 업무 일지: 엔터로 기록
   document.addEventListener("click", syncSettingsClick);   // 설정: 클라우드 동기화·복원
   document.addEventListener("click", fbSettingsClick);     // 설정: 자동 백업 파일
   // 모바일 브라우저가 예전 입력값을 제목 추천으로 띄우지 않게 — 창(모달)에 그려지는 글자 칸은 모두 자동완성 끔
