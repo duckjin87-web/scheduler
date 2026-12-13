@@ -1784,12 +1784,13 @@
   .pin-wl button[data-pwl-tm]{flex:none;width:17px;height:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;font-size:13px;line-height:1;padding:0;cursor:pointer;}
   .pin-wl .tm{flex:none;font-family:ui-monospace,Consolas,monospace;font-size:12px;min-width:36px;text-align:center;cursor:pointer;} .pin-wl .tm.man{color:var(--high);}
   .pin-wl select{flex:1 1 0;min-width:0;height:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;font-size:11.5px;padding:0 2px;}
-  .pin-wl select[id$="-wl-sys"]{flex:2 1 0;} .pin-wl select[id$="-wl-fq"]{flex:0 0 40px;}
+  .pin-wl select[id$="-wl-sys"]{flex:2 1 0;} .pin-wl select[id$="-wl-fq"]{flex:0 0 46px;}
   .pin-wl select.ug{border-color:var(--urgent);color:var(--urgent);font-weight:700;}
   .pin-wl input{flex:1;min-width:0;height:28px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:6px;font-size:12px;padding:0 8px;outline:none;}
   .pin-wl input:focus{border-color:var(--work);}
   .pin-wl .r2 button{flex:none;height:28px;border:none;background:var(--work);color:#fff;border-radius:6px;font-size:11.5px;font-weight:700;padding:0 10px;cursor:pointer;}
   .pin-widget.collapsed .pin-wl, body.pip-collapsed #pip-wl{display:none;}
+  #pip-wl{position:sticky;top:38px;z-index:9;box-shadow:0 1px 0 var(--border);}   /* 항상-위 창: 제목줄 바로 아래에 일지 두 줄 고정 (top은 제목줄 높이로 다시 맞춤) */
   .pin-head button.on{background:rgba(255,255,255,.4);}
   .pin-body{padding:8px 10px;overflow:auto;}
   .pin-todo{display:flex;align-items:flex-start;gap:8px;padding:6px;border-radius:7px;margin-bottom:4px;}
@@ -2831,7 +2832,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-12 · 고정 팝업에 업무 일지 두 줄 입력";
+const APP_VERSION = "2026-12-13 · 고정 팝업: 업무 일지 줄 행 고정";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -8787,6 +8788,7 @@ async function openPip() {
     });
     doc.title = "오늘 할 일";
     doc.body.style.margin = "0"; doc.body.style.background = "var(--bg)"; doc.body.style.color = "var(--text)";
+    doc.body.style.height = "auto";   // 앱 CSS의 body{height:100%} 때문에 창 높이 이상 내리면 고정 줄(제목 · 일지)이 같이 올라가 버림
     // 팝업(창) 전체에 투명도를 적용 — 제목줄·배경 포함 창 자체가 투명해짐
     doc.documentElement.style.background = "transparent";
     doc.documentElement.style.opacity = (pinState.opacity / 100).toFixed(2);
@@ -8978,6 +8980,7 @@ function pinWlMount(doc, px) {
 }
 function pinWlRefresh(doc, px) {
   if (!doc) return; const t = doc.getElementById(px + "-wl-t"); if (!t) return;
+  if (px === "pip") { const hd = doc.getElementById("pip-head"), box = doc.getElementById("pip-wl"); if (hd && box && hd.offsetHeight) box.style.top = hd.offsetHeight + "px"; }
   if (!pwl.auto && wlM(pwl.start) === wlM(wlNow())) pwl.auto = true;
   t.textContent = pwl.auto ? wlNow() : pwl.start; t.classList.toggle("man", !pwl.auto); t.title = pwl.auto ? "지금 시각 기준" : "손으로 옮긴 시간 · 누르면 지금 시각으로";
   const n = (Store.state.worklog || []).filter((e) => e.date === todayStr()).length; doc.getElementById(px + "-wl-n").textContent = n ? String(n) : "";
