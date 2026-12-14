@@ -761,6 +761,10 @@
   .vo-trk i.so{background:repeating-linear-gradient(135deg,color-mix(in srgb, var(--done) 45%, transparent) 0 4px,transparent 4px 8px);}
   .vo-trk em{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;padding:0 8px;font-style:normal;font-size:13px;font-weight:800;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;}
   .vo-trk em.out{color:var(--text);}
+  .vo-trk i.pp{background:repeating-linear-gradient(135deg,color-mix(in srgb, var(--work) 42%, transparent) 0 4px,transparent 4px 8px);}
+  .vo-trk i.p + i.pp{background:repeating-linear-gradient(135deg,color-mix(in srgb, var(--work) 42%, transparent) 0 4px,transparent 4px 8px),linear-gradient(90deg,color-mix(in srgb, #fff 35%, transparent) 0 0);}
+  .vo-trk .pl{position:absolute;top:3px;bottom:3px;display:flex;align-items:center;gap:4px;margin:0 6px;padding:0 7px;border-radius:5px;background:color-mix(in srgb, var(--surface) 88%, transparent);font-size:12px;font-weight:700;color:var(--text-soft);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .vo-trk .pl b{color:var(--work);font-weight:800;font-size:12.5px;} .vo-trk .pl.out{background:transparent;margin-left:6px;}
   .vo-pgr .v{font-size:12.5px;color:var(--text-soft);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;}
   .vo-pgr .v b{color:var(--text);font-size:15px;font-weight:800;}
   .vo-pt{display:flex;flex:0 0 auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden;}
@@ -2832,7 +2836,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-13 · 고정 팝업: 업무 일지 줄 행 고정";
+const APP_VERSION = "2026-12-14 · 변동형 생산 막대에 생산예정량 빗금";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -4122,7 +4126,8 @@ function vorCalc(v) {
   const excess = v.po ? Math.max(0, shipped + open - v.po) : 0, cc = voCons(v);
   const sup = v.sup.map((s) => voSupState(v, s, cc.out));
   let produced = v.prodOn ? v.fgOpen || 0 : 0; Object.keys(v.prod || {}).forEach((d) => { if (d <= today) produced += v.prod[d]; });   // 생산 누계: 시작 완제품 재고 + 오늘까지 생산 실적 (예정 제외)
-  return { shipped, produced, open, remain: v.po - shipped, need: v.po ? Math.max(0, v.po - shipped - open) : 0, excess, overAt, lateN, lateMax, sup, cons: cc.out, auto: cc.auto, capd: cc.capd, capShort: cc.capShort, basis: cc.basis, fg: v.prodOn ? voFgAt(v, today) : null,
+  let planned = 0, plannedToday = 0; if (v.prodOn) Object.keys(v.prod || {}).forEach((d) => { if (d >= today) { planned += +v.prod[d] || 0; if (d === today) plannedToday += +v.prod[d] || 0; } });   // 생산예정량: 오늘 포함 이후 날짜에 적힌 생산량 합계
+  return { shipped, produced, planned, plannedToday, open, remain: v.po - shipped, need: v.po ? Math.max(0, v.po - shipped - open) : 0, excess, overAt, lateN, lateMax, sup, cons: cc.out, auto: cc.auto, capd: cc.capd, capShort: cc.capShort, basis: cc.basis, fg: v.prodOn ? voFgAt(v, today) : null,
     pct: v.po ? Math.min(100, (shipped / v.po) * 100) : 0 };
 }
 function vorLog(v, text) { v.log = [...(v.log || []), { at: Date.now(), text }].slice(-80); }
@@ -4219,11 +4224,15 @@ function vorDetailHtml(v) {
   if (v.po) {
     const P = (n) => Math.max(0, Math.min(100, (n / v.po) * 100));
     const pW = P(c.produced), sW = P(c.shipped), oW = Math.min(100 - sW, P(c.open));
+    // 생산 막대 빗금 = 생산예정량 (오늘 포함 이후 날짜에 적힌 생산량 합계). 오늘분은 생산 누계에도 들어 있어서
+    // 빗금은 '어제까지 생산' 끝에서 시작 → 오늘분은 진한 막대 위에 빗금이 겹쳐 보이고, 빗금 길이 = 생산예정량 그대로
+    const plL = P(c.produced - c.plannedToday), plW = Math.min(100 - plL, P(c.planned)), plEnd = plL + plW;
+    const plLab = `생산예정량 <b>${voF(c.planned)}</b>`, plSeg = c.planned > 0 ? `<i class="pp" style="left:${plL}%;width:${plW}%"></i>${plEnd - pW >= 24 ? `<span class="pl" style="right:${100 - plEnd}%">${plLab}</span>` : plEnd <= 76 ? `<span class="pl out" style="left:${plEnd}%">${plLab}</span>` : ""}` : "";
     const row = (lab, cls, w, n, seg, right, tip) => `<div class="vo-pgr" title="${tip}"><span class="l">${lab}</span><div class="vo-trk"><i class="${cls}" style="width:${w}%"></i>${seg}<em class="${w < 16 ? "out" : ""}" style="${w < 16 ? `left:${w}%` : ""}">${voF(n)}</em></div><span class="v">${right}</span></div>`;
     const cell = (head, val, cls = "", tip = "", tag = "div", attrs = "") => `<${tag} class="vo-pc ${cls}" title="${tip}" ${attrs}><span>${head}</span><b>${val}</b></${tag}>`;
     h += `<div class="vo-pgw"><div class="vo-pg${A ? " grow" : ""}">
-      ${v.prodOn ? row("생산", "p", pW, c.produced, "", `<span class="pc">${((c.produced / v.po) * 100).toFixed(1)}% · </span>잔량 <b>${voF(v.po - c.produced)}</b>`,
-        `생산 누계 = 시작 완제품 재고${v.fgOpen ? ` ${voF(v.fgOpen)}` : ""} + 오늘까지 생산 ${voF(c.produced - (v.fgOpen || 0))} · 생산 잔량 = 총 발주 − 생산 누계`) : ""}
+      ${v.prodOn ? row("생산", "p", pW, c.produced, plSeg, `<span class="pc">${((c.produced / v.po) * 100).toFixed(1)}% · </span>잔량 <b>${voF(v.po - c.produced)}</b>`,
+        `생산 누계 = 시작 완제품 재고${v.fgOpen ? ` ${voF(v.fgOpen)}` : ""} + 오늘까지 생산 ${voF(c.produced - (v.fgOpen || 0))} · 생산 잔량 = 총 발주 − 생산 누계${c.planned ? ` · 빗금 = 생산예정량 ${voF(c.planned)} (오늘${c.plannedToday ? ` ${voF(c.plannedToday)}` : ""} 포함 이후 날짜에 적힌 생산량 합계)` : ""}`) : ""}
       ${row("출고", "s", sW, c.shipped, oW ? `<i class="so" style="left:${sW}%;width:${oW}%"></i>` : "", `<span class="pc">${c.pct.toFixed(1)}% · </span>잔량 <b>${voF(c.remain)}</b>`,
         `출고 누계(실출고) ${voF(c.shipped)} · 출고 잔량 = 총 발주 − 출고 누계 · 빗금 = 출고요청 반영(아직 안 나간 요청) ${voF(c.open)}`)}
     </div><div class="vo-pt">
