@@ -753,7 +753,8 @@
   .vo-pgw{display:flex;gap:8px;align-items:stretch;margin-bottom:12px;}
   .vo-stick .vo-pgw{margin-bottom:0;}
   .vo-pg{flex:1 1 auto;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px 7px;display:grid;gap:5px;}
-  .vo-pg{grid-template-columns:30px minmax(0,1fr) auto;column-gap:12px;row-gap:5px;align-items:center;}
+  .vo-pg{grid-template-columns:30px minmax(0,1fr) auto auto auto;column-gap:12px;row-gap:5px;align-items:center;}
+  .vo-pgr .v.c2,.vo-pgr .v.c3{border-left:1px solid var(--border-strong);padding-left:12px;margin-left:-2px;}   /* 세로줄로 칸 나눔 · 숫자는 오른쪽 끝 맞춤 */
   .vo-pgr{display:contents;}   /* 두 막대가 같은 폭 · 오른쪽 숫자 칸은 긴 쪽(생산) 기준 */
   .vo-pgr .l{font-size:12.5px;font-weight:800;color:var(--text-soft);}
   .vo-trk{position:relative;height:22px;border-radius:6px;background:var(--surface-2);overflow:hidden;}
@@ -768,7 +769,7 @@
   .vo-trk .pl b{color:var(--work);font-weight:800;font-size:12.5px;} .vo-trk .pl.out{background:transparent;margin-left:6px;}
   .vo-pgr .v{font-size:12.5px;color:var(--text-soft);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;}
   .vo-pgr .v b{color:var(--text);font-size:15px;font-weight:800;}
-  .vo-pgr .v .sp{font-style:normal;color:var(--border-strong);margin:0 8px;} .vo-pgr .v b.pl{color:var(--work);} .vo-pgr .v b.bad{color:var(--urgent);} .vo-pgr .v b.warn{color:var(--high);}
+  .vo-pgr .v b.pl{color:var(--work);} .vo-pgr .v b.sl{color:var(--done);} .vo-pgr .v b.bad{color:var(--urgent);} .vo-pgr .v b.ok{color:var(--done);} .vo-pgr .v b.warn{color:var(--high);}
   .vo-pc > b em.vo-bad,.vo-k small.vo-bad{color:var(--urgent);}
   .vo-pgr .v3{display:none;}
   .vo-pt{display:flex;flex:0 0 auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden;}
@@ -782,7 +783,7 @@
   button.vo-pc{cursor:pointer;} button.vo-pc:hover > b{text-decoration:underline;}
   .vo-pg.grow .vo-trk i{animation:vo-grow .7s cubic-bezier(.2,.7,.2,1) both;}
   @media (prefers-reduced-motion: reduce){ .vo-pg.grow .vo-trk i{animation:none;} }
-  @media (max-width:760px){ .vo-pgw{flex-direction:column;gap:6px;} .vo-pg{padding:6px 9px;gap:4px;} .vo-pg{grid-template-columns:26px minmax(0,1fr) auto;column-gap:7px;} .vo-pgr .pc{display:none;} .vo-pgr .v2{display:none;} .vo-pgr .v3{display:block;grid-column:2 / -1;margin-top:-3px;font-size:11.5px;color:var(--text-soft);text-align:right;white-space:nowrap;} .vo-pgr .v3 .sp{font-style:normal;color:var(--border-strong);margin:0 6px;} .vo-pgr .v3 b{font-size:12.5px;font-weight:800;} .vo-pgr .v3 b.pl{color:var(--work);} .vo-pgr .v3 b.bad{color:var(--urgent);} .vo-pgr .v3 b.warn{color:var(--high);}
+  @media (max-width:760px){ .vo-pgw{flex-direction:column;gap:6px;} .vo-pg{padding:6px 9px;gap:4px;} .vo-pg{grid-template-columns:26px minmax(0,1fr) auto;column-gap:7px;} .vo-pgr .pc{display:none;} .vo-pgr .v.c2,.vo-pgr .v.c3{display:none;} .vo-pgr .v3{display:block;grid-column:2 / -1;margin-top:-3px;font-size:11.5px;color:var(--text-soft);text-align:right;white-space:nowrap;} .vo-pgr .v3 .sp{font-style:normal;color:var(--border-strong);margin:0 6px;} .vo-pgr .v3 b{font-size:12.5px;font-weight:800;} .vo-pgr .v3 b.pl{color:var(--work);} .vo-pgr .v3 b.sl{color:var(--done);} .vo-pgr .v3 b.bad{color:var(--urgent);} .vo-pgr .v3 b.ok{color:var(--done);} .vo-pgr .v3 b.warn{color:var(--high);}
     .vo-trk{height:20px;} .vo-pt{overflow-x:auto;scrollbar-width:none;} .vo-pc{min-width:84px;flex:1 0 auto;} .vo-pc > span{padding:3px 8px;font-size:11px;} .vo-pc > b{font-size:14.5px;padding:4px 8px;} }
   .vo-back{align-self:flex-start;border:0;background:transparent;color:var(--work);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:2px 0;}
   .vo-titlerow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
@@ -918,6 +919,9 @@
   .vo-wk thead th.today{color:var(--urgent);font-weight:800;font-size:12.5px;box-shadow:inset 0 -3px 0 var(--urgent);background:color-mix(in srgb, var(--urgent) 16%, var(--surface));animation:vo-today 2.6s ease-in-out infinite;}
   .vo-wk thead th.today b{color:var(--urgent);font-size:14px;}
   .vo-wk thead th .tdy{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:var(--urgent);border-radius:999px;padding:0 7px;margin-right:4px;vertical-align:1px;}
+  .vo-wk td.past,.vo-wk thead th.past{position:relative;}
+  .vo-wk td.past::before,.vo-wk thead th.past::before{content:"";position:absolute;inset:0;background:var(--text);opacity:.06;pointer-events:none;}
+  .vo-wk thead th.past{color:var(--text-faint);}
   .vo-wk col.c-today{background:color-mix(in srgb, var(--urgent) 6%, transparent);}
   .vo-wk td.neg{position:relative;box-shadow:inset 0 0 0 1.5px var(--urgent);}
   .vo-wk td.neg::after{content:"";position:absolute;inset:0;background:var(--urgent);opacity:.08;pointer-events:none;animation:vo-nego 2.4s ease-in-out infinite;}
@@ -2847,7 +2851,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-14 · 생산예정량 · 미반영 오른쪽 표기 · 부족 시작 표시";
+const APP_VERSION = "2026-12-14 · 출고요청반영 · 미반영을 막대 옆 열로 · 지난 날 회색";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -4241,19 +4245,19 @@ function vorDetailHtml(v) {
     const plSeg = c.planned > 0 ? `<i class="pp" style="left:${plL}%;width:${plW}%"></i>` : "";
     // 생산 미반영 = 총 발주 − 어제까지 생산 − 생산예정량(오늘 포함) → 아직 생산 계획이 안 잡힌 수량 (음수면 계획 초과)
     const unpl = v.po - (c.produced - c.plannedToday) - c.planned;
-    const plTxt = `생산예정량 <b class="pl">${voF(c.planned)}</b><i class="sp">|</i>${unpl >= 0 ? `미반영 <b class="bad">${voF(unpl)}</b>` : `계획 초과 <b class="warn">${voF(-unpl)}</b>`}`;
-    const prodR = `<span class="pc">${((c.produced / v.po) * 100).toFixed(1)}% · </span>잔량 <b>${voF(v.po - c.produced)}</b><span class="v2"><i class="sp">|</i>${plTxt}</span>`;
-    const row = (lab, cls, w, n, seg, right, tip, below = "") => `<div class="vo-pgr" title="${tip}"><span class="l">${lab}</span><div class="vo-trk"><i class="${cls}" style="width:${w}%"></i>${seg}<em class="${w < 16 ? "out" : ""}" style="${w < 16 ? `left:${w}%` : ""}">${voF(n)}</em></div><span class="v">${right}</span>${below ? `<span class="v3">${below}</span>` : ""}</div>`;   // below: 휴대폰에서 막대 아래 줄
+
+    // 오른쪽 세 칸(생산 · 출고 두 줄이 같은 열): ① % · 잔량 ② 생산예정량 / 출고요청반영 ③ 미반영 — 휴대폰은 ②③을 막대 아래 한 줄로
+    const row = (lab, cls, w, n, seg, c1, c2, c3, tip) => `<div class="vo-pgr" title="${tip}"><span class="l">${lab}</span><div class="vo-trk"><i class="${cls}" style="width:${w}%"></i>${seg}<em class="${w < 16 ? "out" : ""}" style="${w < 16 ? `left:${w}%` : ""}">${voF(n)}</em></div><span class="v">${c1}</span><span class="v c2">${c2}</span><span class="v c3">${c3}</span><span class="v3">${c2}<i class="sp">|</i>${c3}</span></div>`;
+    const miss = (n) => (n >= 0 ? `미반영 <b class="${n > 0 ? "bad" : "ok"}">${voF(n)}</b>` : `계획 초과 <b class="warn">${voF(-n)}</b>`);
     const cell = (head, val, cls = "", tip = "", tag = "div", attrs = "") => `<${tag} class="vo-pc ${cls}" title="${tip}" ${attrs}><span>${head}</span><b>${val}</b></${tag}>`;
     h += `<div class="vo-pgw"><div class="vo-pg${A ? " grow" : ""}">
-      ${v.prodOn ? row("생산", "p", pW, c.produced, plSeg, prodR,
-        `생산 누계 = 시작 완제품 재고${v.fgOpen ? ` ${voF(v.fgOpen)}` : ""} + 오늘까지 생산 ${voF(c.produced - (v.fgOpen || 0))} · 생산 잔량 = 총 발주 − 생산 누계${c.planned ? ` · 빗금 = 생산예정량 ${voF(c.planned)} (오늘${c.plannedToday ? ` ${voF(c.plannedToday)}` : ""} 포함 이후 날짜에 적힌 생산량 합계)` : ""} · 미반영 = 총 발주 − 어제까지 생산 − 생산예정량 (아직 생산 계획이 안 잡힌 수량)`, plTxt) : ""}
-      ${row("출고", "s", sW, c.shipped, oW ? `<i class="so" style="left:${sW}%;width:${oW}%"></i>` : "", `<span class="pc">${c.pct.toFixed(1)}% · </span>잔량 <b>${voF(c.remain)}</b>`,
-        `출고 누계(실출고) ${voF(c.shipped)} · 출고 잔량 = 총 발주 − 출고 누계 · 빗금 = 출고요청 반영(아직 안 나간 요청) ${voF(c.open)}`)}
+      ${v.prodOn ? row("생산", "p", pW, c.produced, plSeg, `<span class="pc">${((c.produced / v.po) * 100).toFixed(1)}% · </span>잔량 <b>${voF(v.po - c.produced)}</b>`, `생산예정량 <b class="pl">${voF(c.planned)}</b>`, miss(unpl),
+        `생산 누계 = 시작 완제품 재고${v.fgOpen ? ` ${voF(v.fgOpen)}` : ""} + 오늘까지 생산 ${voF(c.produced - (v.fgOpen || 0))} · 생산 잔량 = 총 발주 − 생산 누계${c.planned ? ` · 빗금 = 생산예정량 ${voF(c.planned)} (오늘${c.plannedToday ? ` ${voF(c.plannedToday)}` : ""} 포함 이후 날짜에 적힌 생산량 합계)` : ""} · 미반영 = 총 발주 − 어제까지 생산 − 생산예정량 (아직 생산 계획이 안 잡힌 수량)`) : ""}
+      ${row("출고", "s", sW, c.shipped, oW ? `<i class="so" style="left:${sW}%;width:${oW}%"></i>` : "", `<span class="pc">${c.pct.toFixed(1)}% · </span>잔량 <b>${voF(c.remain)}</b>`, `출고요청반영 <b class="sl">${voF(c.open)}</b>`, miss(c.need),
+        `출고 누계(실출고) ${voF(c.shipped)} · 출고 잔량 = 총 발주 − 출고 누계 · 빗금 = 출고요청 반영(아직 안 나간 요청) ${voF(c.open)} · 미반영 = 총 발주 − 출고 누계 − 출고요청 반영 (아직 요청이 안 온 발주)`)}
     </div><div class="vo-pt">
       ${cell("총 발주", voF(v.po))}
       ${v.prodOn ? cell("완제품 재고", c.fg == null ? "—" : voF(c.fg), "", "시작 재고 + 생산 − 실출고") : ""}
-      ${cell("출고요청 반영 / 미반영", `${voF(c.open)} <i>/</i> <em class="${c.need > 0 ? "vo-bad" : "vo-ok"}">${voF(c.need)}</em>`, "", `반영 = 타임테이블에 넣은 출고 요청 중 아직 안 나간 수량의 합계 · 미반영 = 총 발주 − 출고 누계 − 반영 (아직 요청이 안 온 발주)`)}
       ${c.excess ? cell("요청 초과", `${voF(c.excess)}${c.overAt ? ` <small>${voMD(c.overAt)}~</small>` : ""}`, "bad", c.overAt ? `${voMD(c.overAt)} 요청분부터 총 발주를 넘음 — 추가 PO 확인` : "") : ""}
       ${c.lateN ? cell("실출고 미입력", `${c.lateN}건 <small>D+${c.lateMax}</small>`, "bad", "요청일이 지났는데 실출고 입력 없음") : ""}
       ${shortS.length ? cell("자재 부족 예상", `${shortS.length} <small>${voMD(shortS.map((x) => x.negAt).sort()[0])}~</small>`, "bad vo-kbtn", `${esc(shortS.map((x) => `${x.s.name} ${voMD(x.negAt)}`).join(", "))} — 눌러서 공급 · 재고로`, "button", 'type="button" data-vo-jump="sup"') : ""}
@@ -4314,7 +4318,7 @@ function vorWeekHtml(v, w0, c) {
   const stk = (n, dp = 0) => (n == null ? "" : `<span class="${n < 0 ? "bad" : ""}">${voF(n, dp)}</span>`);
   const negOn = (d) => c.sup.filter((y) => y.st === "short" && y.negAt === d).map((y) => y.s.name);   // 자재 줄을 접어 두면 날짜 머리에 '부족 시작'
   const head = cols.map((d) => { const x = X(d), hol = holidayName(d), ng = vo.supRows ? [] : negOn(d);
-    return `<th class="${x.kol && x.req ? "kol" : ""} ${d === today ? "today" : ""} ${hol ? "hol" : ""}" ${hol ? `title="${esc(hol)}"` : ""}>${d === today ? `<span class="tdy">오늘</span>` : ""}${DOW[parseYMD(d).getDay()]} <b>${voMD(d)}</b>${hol ? ` <small>${esc(hol)}</small>` : ""}${ng.length ? `<span class="vo-negh" title="${esc(ng.join(", "))} 부족 시작 — 자재 줄을 펼치면 칸에 표시">부족 시작 ${ng.length > 1 ? ng.length : ""}</span>` : ""}</th>`; }).join("");
+    return `<th class="${x.kol && x.req ? "kol" : ""} ${d === today ? "today" : ""} ${d < today ? "past" : ""} ${hol ? "hol" : ""}" ${hol ? `title="${esc(hol)}"` : ""}>${d === today ? `<span class="tdy">오늘</span>` : ""}${DOW[parseYMD(d).getDay()]} <b>${voMD(d)}</b>${hol ? ` <small>${esc(hol)}</small>` : ""}${ng.length ? `<span class="vo-negh" title="${esc(ng.join(", "))} 부족 시작 — 자재 줄을 펼치면 칸에 표시">부족 시작 ${ng.length > 1 ? ng.length : ""}</span>` : ""}</th>`; }).join("");
   let rows = `<tr class="r-req"><th>출고 요청</th>${cols.map((d) => { const x = X(d); return `<td class="${x.kol && x.req ? "kol" : ""}">${voIn(`r:${id}:${d}`, x.req ? voF(x.req) : "", `inputmode="numeric" placeholder="—" aria-label="${voMD(d)} 출고 요청"`)}</td>`; }).join("")}${tail(`<b>${reqS ? voF(reqS) : "—"}</b>`)}</tr>`;
   rows += `<tr class="r-plt"><th>PLT</th>${cols.map((d) => `<td>${X(d).req && v.plt ? voPlt(v, X(d).req) : ""}</td>`).join("")}${tail(v.plt ? pltS || "" : `<small class="muted">적재 수량 입력</small>`)}</tr>`;
   rows += `<tr class="r-car"><th>배차</th>${cols.map((d) => { const x = X(d); return `<td>${x.req ? `<button type="button" class="vo-car ${x.kol ? "kol" : ""}" data-vo-kol="${id}:${d}" title="눌러서 콜마 ↔ ${esc(voMaker(v))} 배차 바꾸기">${x.kol ? "콜마" : esc(voMaker(v))}</button>` : ""}</td>`; }).join("")}${tail(kolS ? `콜마 ${kolS}회` : "")}</tr>`;
@@ -4329,6 +4333,8 @@ function vorWeekHtml(v, w0, c) {
     rows += `<tr class="r-sup ${i === 0 ? "first" : ""}"><th title="${esc(s.name)} · 기본 ${VO_VIA[s.via]} 입고(${voUnit(s)}) — 사내이동은 D+2 · 긴급이동은 D+1에 재고로 잡힘 · 날짜 칸의 배지를 누르면 그날 입고만 직납 → 사내이동 → 긴급이동 순으로 바뀜">${esc(s.name)} <small class="via ${s.via}">${VO_VIA[s.via]}</small></th>${cols.map((d) => { const vw = voViaAt(s, d), ar = s.in[d] ? voArr(v, s, d) : d;
       const ng = d === negD;   // 부족 시작일: 빨갛게 천천히 반짝 + '부족 시작'
       return `<td class="${s.in[d] && ar > today ? "plan" : ""} ${s.in[d] ? "has" : ""} ${ng ? "neg" : ""}" ${ng ? `title="${esc(s.name)} ${voDay(d)}부터 부족 — 이날 ${voF(xs.negQty, dp)}${voUnit(s)} 모자람 (입고 예정 · 이동 도착일 반영 후)"` : ""}>${ng ? `<span class="vo-negl">부족 시작 −${voF(xs.negQty, dp)}</span>` : ""}${s.in[d] ? `<button type="button" class="vo-vb ${vw} ${vw !== s.via ? "ov" : ""}" data-vo-vb="${id}:${s.id}:${d}" title="${voMD(d)} ${VO_VIA[vw]}${ar !== d ? ` → ${voMD(ar)} 도착(D+${VO_LAG[vw]})` : ""} — 눌러서 ${VO_VIA[VO_NEXT[vw]]}(으)로">${VO_VIA[vw]}${ar !== d ? ` →${voMD(ar)}` : ""}</button>` : ""}${voIn(`s:${id}:${s.id}:${d}`, s.in[d] ? voF(s.in[d], 2) : "", `inputmode="decimal" placeholder="" aria-label="${voMD(d)} ${esc(s.name)} 입고${d > today ? " (예정)" : ""}"`)}</td>`; }).join("")}${tail(inS ? `${voF(inS, 2)}<small>${voUnit(s)}</small>` : "", planS ? voF(planS, 2) : "", per ? stk(st, dp) : "")}</tr>`; });
+  // 지난 날 칸: 옅은 회색 (각 줄의 날짜 칸 = th 다음 td부터 날짜 수만큼)
+  rows = rows.replace(/<tr[\s\S]*?<\/tr>/g, (tr) => { const P = tr.split("<td"); for (let k = 1; k <= cols.length && k < P.length; k++) if (cols[k - 1] < today) P[k] = P[k].startsWith(' class="') ? ' class="past ' + P[k].slice(8) : ' class="past"' + P[k]; return P.join("<td"); });
   const wd = vorWeekHasData(v, w0), armed = voArm === `wk:${id}:${w0}`;
   return `<div class="vo-wk ${w0 === thisW ? "cur" : ""}" data-w="${w0}"><table><colgroup><col class="c-lab" />${cols.map((d) => `<col class="${d === today ? "c-today" : ""}" />`).join("")}<col class="c-sum" /><col class="c-xp" /><col class="c-xs" /></colgroup>
     <thead><tr><th class="wl">${voMD(w0)} 주${tag ? ` <small>${tag}</small>` : ""} <button type="button" class="vo-wdel ${armed ? "armed" : ""}" data-vo-del="wk:${id}:${w0}" title="${wd ? "이 주의 요청 · 실출고 · 입고를 지우고 주를 뺌" : "이 주 빼기"}">${armed ? (wd ? "내용까지 삭제" : "빼기 확인") : "주 삭제"}</button></th>${head}
