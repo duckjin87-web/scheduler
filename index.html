@@ -641,6 +641,28 @@
   .br-av h2{font-family:var(--brs);font-weight:800;font-size:21px;line-height:1.45;margin:6px 0 14px;}
   .br-av p{font-size:15.5px;line-height:1.8;margin:0 0 13px;}
   .br-av .an{font-size:12px;color:var(--text-soft);border-top:1px solid var(--border);padding-top:10px;margin-top:8px;}
+  .br-no{font:700 12px/1 ui-monospace,Consolas,monospace;color:var(--work);margin-right:8px;letter-spacing:.04em;}
+  .br-t3 li{display:flex;flex-direction:column;} .br-t3 .t3l{padding:0 0 10px 34px;margin-top:-6px;} @container (min-width:640px){ .br-t3 .t3l{padding-left:0;margin-top:0;} }
+  .br-rcs{display:grid;gap:12px;}
+  .br-rc{--fc:var(--work);border:1px solid var(--border);border-top:3px solid var(--fc);border-radius:10px;padding:14px 16px 8px;background:var(--surface);scroll-margin-top:70px;}
+  .br-rc.fb{--fc:color-mix(in srgb,#9B3D5A 72%,var(--text));} .br-rc.fa{--fc:color-mix(in srgb,#2F5DA8 72%,var(--text));} .br-rc.ft{--fc:color-mix(in srgb,#8A5A12 72%,var(--text));} .br-rc.fu{--fc:color-mix(in srgb,#6A4A9C 72%,var(--text));} .br-rc.fi{--fc:var(--work);}
+  .br-rc .rch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .br-rc .rch .fc,.br-rc .rch .lc{font-size:11.5px;font-weight:700;padding:0 9px;line-height:22px;border-radius:11px;}
+  .br-rc .rch .fc{background:color-mix(in srgb,var(--fc) 12%,var(--surface));color:var(--fc);} .br-rc .rch .lc{border:1px solid var(--border);color:var(--text-soft);}
+  .br-rc .rch .ev{margin-left:auto;}
+  .br-rc .rt{font-family:var(--brs);font-weight:800;font-size:18px;line-height:1.42;letter-spacing:-.02em;margin:9px 0 3px;} .br-rc .rt a{text-decoration:none;} .br-rc .rt a:hover{text-decoration:underline;}
+  .br-rc .rf{margin:0;font-size:14.5px;line-height:1.55;font-weight:700;color:var(--fc);}
+  .br-rc .rm{display:grid;grid-template-columns:40px minmax(0,1fr);gap:3px 10px;margin:10px 0 0;padding-top:9px;border-top:1px solid var(--border);font-size:13px;line-height:1.5;}
+  .br-rc .rm dt{color:var(--text-soft);font-weight:700;} .br-rc .rm dd{margin:0;}
+  .br-rc .rb{margin:10px 0 0;font-size:14.5px;line-height:1.7;}
+  .br-rc .ra{margin:12px 0 2px;padding:14px 16px 6px;background:var(--surface-2);border-radius:8px;border-left:3px solid var(--fc);}
+  .br-rc .ra p{margin:0 0 11px;font-size:15px;line-height:1.8;} .br-rc .ra .rah{font-family:var(--brs);font-weight:800;font-size:15.5px;line-height:1.5;color:var(--text);}
+  .br-rc .ra .an{font-size:11.5px;color:var(--text-soft);border-top:1px solid var(--border);padding-top:8px;}
+  .br-rc .lk{display:flex;margin-top:8px;padding-top:4px;border-top:1px dashed var(--border);}
+  .br-rc .lk .rx{color:var(--text-soft);text-decoration:none;font-weight:600;} .br-rc .lk .ain{color:var(--fc);font-weight:800;text-decoration:none;}
+  .br-deep .cf{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--text-soft);} .br-deep .cf b{color:var(--text);}
+  .br-deep .wq{margin:12px 0 4px;padding:10px 12px;background:var(--surface);border-radius:6px;} .br-deep .wq b{display:block;font-size:12px;color:var(--work);margin-bottom:3px;} .br-deep .wq ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.6;}
+  .br-gh2 .u.df{color:var(--text);font-size:13.5px;} .br-gh2 .u.df b{color:var(--text-soft);}
   /* 개선 리포트 v2 */
   .br-kick2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--border);padding-bottom:8px;}
   .br-kick2 b{font-size:14px;} .br-kick2 .br-mono{font-size:12px;color:var(--text-soft);}
@@ -2864,7 +2886,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-15 · 데일리: 기사로 읽기 · 한글로 원문 보기";
+const APP_VERSION = "2026-12-15 · 데일리 개편 반영: 오늘의 테마 · 주목할 소식 카드 · 기사 바로 읽기";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -5563,7 +5585,7 @@ const stSrcHtml = (keys) => { const ks = stSrc(keys);
 const BR_SRC = { daily: "https://claude.ai/artifact/Fh26GrwEBi4jVMYj8ro7Gr", improve: "https://claude.ai/artifact/52vwUMJJG6rR1KTGFER38M" };
 const BR_CATS = ["적용사례", "리포트", "포럼·세미나", "논문", "뉴스", "블로그"];
 const br = { tab: "daily", data: null, at: 0, loading: false, err: "", idx: 0, rg: "전체", cg: "전체", q: "", flip: {}, svOpen: {}, fg: "전체", onlyS: false, ghOpen: {},
-  open: {}, more: false, ghAll: false, card: 0, deep: {}, pOpen: {}, pIssue: null, ptab: "bl", blAll: false, bs: "", bm: "", bmemo: "", sumOpen: false };
+  open: {}, artIn: {}, more: false, ghAll: false, card: 0, deep: {}, pOpen: {}, pIssue: null, ptab: "bl", blAll: false, bs: "", bm: "", bmemo: "", sumOpen: false };
 document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.dataset && d.dataset.brSv) br.svOpen[d.dataset.brSv] = d.open; if (d && d.dataset && d.dataset.brMore) br.ghOpen[d.dataset.brMore] = d.open; }, true);   // 저장한 개선안 펼침 상태 유지
 try { const t = localStorage.getItem("scheduler:brief-tab"); if (t === "improve" || t === "work") br.tab = t; } catch (_) {}
 let brStatus = {}; try { brStatus = JSON.parse(localStorage.getItem("scheduler:report-status") || "{}"); } catch (_) {}
@@ -5650,7 +5672,7 @@ function brDaily2Html(L, t) {
   const M = I.filter((x) => (x.imp || 1) >= 2).sort(rank);
   let T = M.filter((x) => (x.imp || 1) >= 3).slice(0, 3); if (!T.length) T = M.slice(0, 3);
   const R = M.filter((x) => !T.includes(x)), S = I.filter((x) => (x.imp || 1) < 2);
-  const key1 = (x) => brPts(x)[0] || "";
+  const key1 = (x) => x.find || brPts(x)[0] || "";
   const mins = Math.max(2, Math.round(([...T, ...R].reduce((n, x) => n + String(x.title || "").length + String(key1(x)).length, 0) + S.length * 40) / 350));
   const d = parseYMD(t.date), total = L.reduce((n, x) => n + (x.items || []).length, 0);
   const meta = [`${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${BR_WE[d.getDay()]}`, `주요 ${T.length}`, `소식 ${R.length}`, S.length ? `짧은 ${S.length}` : "", `약 ${mins}분`].filter(Boolean).join(" · ");
@@ -5659,10 +5681,17 @@ function brDaily2Html(L, t) {
   const cnt = (f) => R.filter((x) => x.field === f).length, Fs = ["전체", ...BR_FIELDS.filter((f) => cnt(f))]; if (!Fs.includes(br.fg)) br.fg = "전체";
   const F = R.filter((x) => (br.fg === "전체" || x.field === br.fg) && (!br.onlyS || brStrong(x))), vis = br.more ? F : F.slice(0, 5);
   const chips = (Fs.length > 2 ? Fs.map((f) => `<button type="button" data-br-fg="${esc(f)}" class="${br.fg === f ? "on" : ""}">${f === "전체" ? `전체 ${R.length}` : `${esc(BR_SHORTF[f] || f)} ${cnt(f)}`}</button>`).join("") : "") + (R.some(brStrong) ? `<button type="button" data-br-s class="${br.onlyS ? "on" : ""}">실측·논문만</button>` : "");
-  const row = (x) => { const k = dk + "|" + M.indexOf(x), op = !!br.open[k], P = brPts(x);
-    return `<div class="br-row ${op ? "open" : ""}"><div class="m"><span>${fl(x)}${x.date ? ` · ${esc(x.date)}` : ""}</span>${brEvChip(x)}</div>
-      <div><span class="t">${brA(x.url, esc(x.title))}</span>${op ? `<ol class="b">${P.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>` : x.sum ? `<p class="k">${esc(key1(x))}</p>` : ""}
-      <div class="x">${x.sum ? `<button type="button" data-br-open="${esc(k)}" aria-expanded="${op}">${op ? "접기 ▴" : "펼치면 요약 3줄 ▾"}</button>` : ""}${(x.seq || 0) >= 2 ? `<span class="sq">이 주제 ${esc(x.seq)}번째</span>` : ""}<span class="src">${esc(x.src || "")}</span>${brUrl(x.orig) ? `<a class="o" href="${brUrl(x.orig)}" target="_blank" rel="noopener">원출처 →</a>` : ""}${brLks(x)}</div></div></div>`; };
+  // 주목할 소식 카드: 분야(색) · 렌즈 · 근거 / 질문형 제목 · 찾은 것 / 채널 · 한계 / 요약 펼치기 · 기사 바로 읽기(카드 안에서 펼침)
+  const BR_FK = { "뷰티·화장품": "fb", AI: "fa", 트렌드: "ft", 융합: "fu", 개선사례: "fi" };
+  const rcard = (x) => { const k = dk + "|" + M.indexOf(x), op = !!br.open[k], m = x.meta || {}, art = Array.isArray(x.article) && x.article.length, ao = art && !!br.artIn[x.url];
+    const ttl = x.q || x.title, find = x.find || (x.q ? x.title : key1(x)), ch = m.ch || `${x.src || ""}${x.cat ? ` · ${x.cat}` : ""}`, rows = [["채널", ch], ["한계", m.limit]].filter((r) => r[1]);
+    return `<article class="br-rc ${BR_FK[x.field] || ""} ${op ? "open" : ""}">
+      <div class="rch"><span class="fc">${fl(x)}${x.kind ? ` · ${esc(x.kind)}` : ""}</span>${x.lens ? `<span class="lc">${esc(x.lens)}</span>` : ""}${(x.seq || 0) >= 2 ? `<span class="sq">이 주제 ${esc(x.seq)}번째</span>` : ""}${brEvChip(x)}</div>
+      <h4 class="rt">${brA(x.url, esc(ttl))}</h4>${find && find !== ttl ? `<p class="rf">${esc(find)}</p>` : ""}
+      ${rows.length ? `<dl class="rm">${rows.map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>` : ""}
+      ${op && x.sum ? `<p class="rb">${esc(x.sum)}</p>` : ""}
+      ${ao ? `<div class="ra"><p class="rah">${esc(x.title)}</p>${x.article.map((q) => `<p>${esc(q)}</p>`).join("")}<p class="an">원문을 읽고 한국어로 다시 쓴 기사형 요약입니다 (전문 번역 아님).</p></div>` : ""}
+      <div class="br-lk lk">${x.sum ? `<button type="button" class="rx" data-br-open="${esc(k)}" aria-expanded="${op}">${op ? "요약 접기 ▴" : "요약 펼치기 ▾"}</button>` : ""}${art ? `<button type="button" class="ain" data-br-ain="${esc(x.url)}" aria-expanded="${ao}">${ao ? "기사 접기 ▴" : "기사 바로 읽기 ▾"}</button>` : ""}${brUrl(x.url) ? `<a href="${brUrl(x.url)}" target="_blank" rel="noopener">원문 →</a>` : ""}${brUrl(x.orig) ? `<a href="${brUrl(x.orig)}" target="_blank" rel="noopener">원출처 →</a>` : ""}${brIsFor(x) ? `<a href="${esc(brTrU(x.orig || x.url))}" target="_blank" rel="noopener">한글로 원문 보기</a>` : ""}</div></article>`; };
   // 오른쪽: 카드뉴스
   const ci = Math.max(0, Math.min(br.card, T.length - 1)), cx = T[ci], on = cx && br.flip[dk + ci], cn = cx ? brNum(cx) : "";
   const card = cx ? `<div class="br-cn ${on ? "on" : ""}" id="br-cn">${on ? `<div class="flip"><span class="k">핵심 3줄</span><ol>${brPts(cx).map((q) => `<li>${esc(q)}</li>`).join("")}</ol><div class="go">${brA(cx.orig || cx.url, cx.orig ? "원출처 보기 →" : "원문 보기 →")}${brLks(cx)}</div></div>`
@@ -5674,19 +5703,19 @@ function brDaily2Html(L, t) {
   const RP = Object.entries(th).sort((a, b) => b[1] - a[1]).slice(0, 5);
   // 깃허브: 바로 → 참고, 3개만
   const G1 = G.filter((g) => g.fit === "바로"), GG = [...G1, ...G.filter((g) => g.fit !== "바로")], gl = br.ghAll ? GG : GG.slice(0, 3);
-  const ghRow = (g, k) => `<li><span class="rk">${String(g.rank || k + 1).padStart(2, "0")}</span><span>${brA(g.url, esc(g.repo), "rp")}<span class="u">${g.use ? `<b class="${g.fit === "바로" ? "now" : ""}">${g.fit === "바로" ? "써 볼 곳" : "참고"}</b>${esc(g.use)}` : esc(g.desc || "")}</span></span></li>`;
+  const ghRow = (g, k) => `<li><span class="rk">${String(g.rank || k + 1).padStart(2, "0")}</span><span>${brA(g.url, esc(g.repo), "rp")}${g.desc ? `<span class="u df"><b>기능</b>${esc(g.desc)}</span>` : ""}${g.use ? `<span class="u"><b class="${g.fit === "바로" ? "now" : ""}">${g.fit === "바로" ? "써 볼 곳" : "참고"}</b>${esc(g.use)}</span>` : ""}</span></li>`;
   // 오늘 근거
   const ec = {}; I.forEach((x) => { if (x.ev) { const k = brEvL(x.ev); ec[k] = (ec[k] || 0) + 1; } });
   const sN = I.filter(brStrong).length, eo = ["프리프린트", "설문", "보도", "회사 발표"];
   // 심층
   const P = t.deep, dOpen = !!br.deep[dk], prev = P ? L.slice(br.idx + 1).find((x) => x.deep && x.deep.dow === P.dow) : null;
-  const deep = P ? `<section class="br-deep ${dOpen ? "open" : ""}"><div class="br-sh"><h3>오늘의 심층</h3><span>${esc(P.dow || "")}요일 · ${esc(P.field || "")}</span></div>
-      <div class="dp"><span class="dk">종합</span><h4>${esc(P.title || "")}</h4><p class="syn">${esc(P.synth || "")}</p>
+  const deep = P ? `<section class="br-deep ${dOpen ? "open" : ""}"><div class="br-sh"><h3><span class="br-no">02</span>오늘의 테마</h3><span>근거 ${(P.refs || []).length}건</span></div>
+      <div class="dp"><span class="dk">${esc(P.dow || "")}요일 테마 · ${esc(P.field || "")}</span><h4>${esc(P.title || "")}</h4><p class="syn">${esc(P.synth || "")}</p>
+      ${P.conf ? `<span class="cf">근거 강도 <b>${esc(P.conf)}</b>${P.confw ? ` · ${esc(P.confw)}` : ""}</span>` : ""}
+      ${(P.watch || []).length ? `<div class="wq"><b>다음에 볼 질문</b><ol>${P.watch.map((w) => `<li>${esc(w)}</li>`).join("")}</ol></div>` : ""}
       ${dOpen ? `${(P.reads || []).length ? `<h5>해석</h5><div class="rd">${P.reads.map((x) => `<div><b>${esc(x.h)}</b><p>${esc(x.b)}</p></div>`).join("")}</div>` : ""}
         ${(P.insights || []).length ? `<h5>인사이트</h5><div class="rd in">${P.insights.map((x) => `<div><b>${esc(x.h)}</b><p>${esc(x.b)}</p></div>`).join("")}</div>` : ""}
-        <div class="ft"><div><b>지난 ${esc(P.dow || "")}요일과 비교</b><p>${esc(P.vs || "")}${prev ? ` <a href="#" data-br-go="${esc(prev.date)}">(${brMD(prev.date)} 심층 보기)</a>` : ""}</p></div>
-          <div><b>다음에 볼 신호</b><ul>${(P.watch || []).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>
-          <div><b>근거 강도 · ${esc(P.conf || "")}</b><p>${esc(P.confw || "")}</p></div>
+        <div class="ft"><div><b>지난 ${esc(P.dow || "")}요일과 비교</b><p>${esc(P.vs || "")}${prev ? ` <a href="#" data-br-go="${esc(prev.date)}">(${brMD(prev.date)} 테마 보기)</a>` : ""}</p></div>
           <div><b>바탕 소식</b><ol>${(P.refs || []).map((x) => `<li>${brA(x.url, esc(x.t))}${x.ev ? `<span>${esc(brEvL(x.ev))}</span>` : ""}</li>`).join("")}</ol></div></div>` : ""}
       <button type="button" class="br-lnk" data-br-deep="${esc(dk)}" aria-expanded="${dOpen}">${dOpen ? "접기 ▴" : "해석 · 인사이트 · 바탕 소식 펼치기 ▾"}</button></div></section>` : "";
   return `<article class="br-paper br-d2">
@@ -5694,17 +5723,17 @@ function brDaily2Html(L, t) {
       <div class="br-qw"><input type="search" id="br-q" class="br-q" placeholder="지난 소식 검색 (최근 ${L.length}일 ${total}건)" aria-label="지난 소식 검색" value="${esc(br.q)}" /></div></header>
     <div id="br-res" class="br-res">${brSearchHtml(L)}</div>
     <div class="br-lay2"><div class="br-main">
-      ${T.length ? `<section class="br-t3"><p class="br-lbl">오늘의 3줄 · 누르면 카드로</p><ol>${T.map((x, k) => `<li><button type="button" data-br-card="${k}" data-br-t3 class="${k === ci ? "on" : ""}"><span class="n">${k + 1}</span><span class="h">${esc(x.title)}</span><span class="p">${esc(key1(x))}</span><span class="mm">${esc(x.src || "")}${x.ev ? ` · ${esc(brEvL(x.ev))}` : ""}${(x.seq || 0) >= 2 ? ` · 이 주제 ${esc(x.seq)}번째` : ""}</span></button></li>`).join("")}</ol></section>` : ""}
+      ${T.length ? `<section class="br-t3"><p class="br-lbl"><span class="br-no">01</span>오늘의 3줄 · 누르면 카드로</p><ol>${T.map((x, k) => `<li><button type="button" data-br-card="${k}" data-br-t3 class="${k === ci ? "on" : ""}"><span class="n">${k + 1}</span><span class="h">${esc(x.title)}</span><span class="p">${esc(key1(x))}</span><span class="mm">${esc(x.src || "")}${x.ev ? ` · ${esc(brEvL(x.ev))}` : ""}${(x.seq || 0) >= 2 ? ` · 이 주제 ${esc(x.seq)}번째` : ""}</span></button>${brLks(x) ? `<div class="t3l">${brLks(x)}</div>` : ""}</li>`).join("")}</ol></section>` : ""}
       ${deep}
-      <section><div class="br-sh"><h3>나머지 소식 <span class="br-mono">${F.length}</span></h3><span>펼치면 요약 3줄</span></div>${chips ? `<div class="br-chips">${chips}</div>` : ""}
-        <div class="br-list">${vis.map(row).join("") || `<p class="muted">해당 소식이 없습니다.</p>`}</div>
+      <section><div class="br-sh"><h3><span class="br-no">03</span>주목할 소식 <span class="br-mono">${F.length}</span></h3><span>기사 바로 읽기 · 요약 펼치기</span></div>${chips ? `<div class="br-chips">${chips}</div>` : ""}
+        <div class="br-rcs">${vis.map(rcard).join("") || `<p class="muted">해당 소식이 없습니다.</p>`}</div>
         ${F.length > 5 ? `<button type="button" class="br-lnk" data-br-more>${br.more ? "접기 ▴" : `${F.length - 5}건 더 보기 ▾`}</button>` : ""}</section>
-      ${S.length ? `<section><div class="br-sh"><h3>짧은 소식</h3><span>업무 단계와 거리가 먼 소식</span></div><p class="br-short">${S.map((x) => `${brA(x.url, esc(x.title))}<small>${esc(x.src || "")}</small>`).join(`<i>·</i>`)}</p></section>` : ""}
+      ${S.length ? `<section><div class="br-sh"><h3><span class="br-no">04</span>짧은 소식</h3><span>업무 단계와 거리가 먼 소식</span></div><p class="br-short">${S.map((x) => `${brA(x.url, esc(x.title))}<small>${esc(x.src || "")}</small>`).join(`<i>·</i>`)}</p></section>` : ""}
     </div>
     <aside class="br-rail">
       ${card ? `<div class="br-cbox">${card}</div>` : ""}
       ${RP.length ? `<div><div class="br-sh2"><h3>이번 주 반복 주제</h3><span>리포트 후보</span></div><div class="br-rep">${RP.map(([k, v]) => `<p><span>${esc(k)}</span><b>${v}</b></p>`).join("")}</div></div>` : ""}
-      ${G.length ? `<div><div class="br-sh2"><h3>깃허브 급상승</h3><span>바로 ${G1.length} · 참고 ${G.length - G1.length}</span></div><ol class="br-gh2">${gl.map(ghRow).join("")}</ol>${GG.length > 3 ? `<button type="button" class="br-lnk" data-br-gh>${br.ghAll ? "접기 ▴" : `${GG.length - 3}개 더 보기 ▾`}</button>` : ""}</div>` : ""}
+      ${G.length ? `<div><div class="br-sh2"><h3><span class="br-no">05</span>깃허브 급상승</h3><span>바로 ${G1.length} · 참고 ${G.length - G1.length}</span></div><ol class="br-gh2">${gl.map(ghRow).join("")}</ol>${GG.length > 3 ? `<button type="button" class="br-lnk" data-br-gh>${br.ghAll ? "접기 ▴" : `${GG.length - 3}개 더 보기 ▾`}</button>` : ""}</div>` : ""}
       ${Object.keys(ec).length ? `<p class="br-evd"><b>오늘 근거</b> 실측·논문 ${sN}${eo.filter((k) => ec[k]).map((k) => ` · ${k} ${ec[k]}`).join("")}<br><small>실측·논문은 측정·심사된 근거, 회사 발표·보도는 원출처 확인 전.</small></p>` : ""}
     </aside></div>
     <p class="br-note">업무 연결과 개선안은 월·수 06:50 업무 개선 리포트에서 다룹니다.</p></article>`;
@@ -6201,9 +6230,11 @@ function brClick(e) {
   if (ui.view !== "briefing") return;
   const w = e.target.closest("[data-wl-tm],[data-wl-now],[data-wl-wk],[data-wl-day],[data-wl-grid],[data-wl-c],[data-wl-e],[data-wl-cancel],[data-wl-del],[data-wl-save],[data-wl-xlsx],[data-wl-all]");
   if (w && wlClick(w)) return;
-  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s],[data-br-open],[data-br-more],[data-br-gh],[data-br-card],[data-br-deep],[data-br-go],[data-br-pop],[data-br-cyc],[data-br-ptab],[data-br-blall],[data-br-sumx],[data-br-bs],[data-br-bm],[data-br-bsave],[data-br-art],[data-br-artx]"); if (!t) return;
+  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s],[data-br-open],[data-br-more],[data-br-gh],[data-br-card],[data-br-deep],[data-br-go],[data-br-pop],[data-br-cyc],[data-br-ptab],[data-br-blall],[data-br-sumx],[data-br-bs],[data-br-bm],[data-br-bsave],[data-br-art],[data-br-artx],[data-br-ain]"); if (!t) return;
   if (t.dataset.brArt) { br.art = t.dataset.brArt; render(); const b = document.querySelector(".br-av .box"); if (b) { b.scrollTop = 0; const c = b.querySelector("button[data-br-artx]"); if (c) c.focus(); } return; }
   if (t.hasAttribute("data-br-artx")) { if (t.classList.contains("br-av") && e.target.closest(".box")) return; br.art = null; render(); return; }
+  if (t.dataset.brAin) { br.artIn[t.dataset.brAin] = !br.artIn[t.dataset.brAin]; render();
+    if (!br.artIn[t.dataset.brAin]) { const c = [...document.querySelectorAll("[data-br-ain]")].find((b) => b.dataset.brAin === t.dataset.brAin); const card = c && c.closest(".br-rc"); if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" }); } return; }
   if (t.dataset.brOpen) { br.open[t.dataset.brOpen] = !br.open[t.dataset.brOpen]; render(); return; }
   if (t.hasAttribute("data-br-more")) { br.more = !br.more; render(); return; }
   if (t.hasAttribute("data-br-gh")) { br.ghAll = !br.ghAll; render(); return; }
