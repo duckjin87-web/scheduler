@@ -628,6 +628,19 @@
   .br-gh2 .rk{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text-soft);padding-top:2px;} .br-gh2 .rp{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;font-weight:600;}
   .br-gh2 .u{display:block;font-size:13px;color:var(--text-soft);margin-top:2px;line-height:1.5;} .br-gh2 .u b{font-size:11.5px;color:var(--text-soft);margin-right:5px;} .br-gh2 .u b.now{color:var(--work);}
   .br-evd{margin:0;font-size:12.5px;color:var(--text-soft);line-height:1.6;border-top:1px solid var(--text);padding-top:8px;} .br-evd b{color:var(--text);margin-right:6px;} .br-evd small{color:var(--text-faint);}
+  .br-lk{display:inline-flex;flex-wrap:wrap;gap:2px 12px;}
+  .br-lk a,.br-lk button{border:0;background:transparent;padding:2px 0;font-size:12.5px;font-weight:700;color:var(--work);cursor:pointer;text-decoration:none;}
+  .br-lk button{text-decoration:underline;text-underline-offset:3px;}
+  .br-cn .flip .go{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;padding-right:84px;} .br-cn .flip .go a{color:var(--work);}
+  .br-it .br-lk{display:flex;margin-top:4px;}
+  .br-av{position:fixed;inset:0;z-index:60;background:rgba(14,16,19,.6);display:flex;align-items:center;justify-content:center;padding:16px;}
+  .br-av .box{width:min(660px,100%);max-height:88vh;overflow:auto;background:var(--surface);border-radius:12px;padding:16px 22px 20px;box-shadow:var(--shadow-lg);}
+  .br-av .hd{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:var(--work);margin-bottom:8px;}
+  .br-av .hd button{width:34px;height:34px;border:1px solid var(--border);background:var(--surface);border-radius:8px;font-size:18px;color:var(--text);}
+  .br-av .am{font-size:12px;color:var(--text-soft);margin:0;}
+  .br-av h2{font-family:var(--brs);font-weight:800;font-size:21px;line-height:1.45;margin:6px 0 14px;}
+  .br-av p{font-size:15.5px;line-height:1.8;margin:0 0 13px;}
+  .br-av .an{font-size:12px;color:var(--text-soft);border-top:1px solid var(--border);padding-top:10px;margin-top:8px;}
   /* 개선 리포트 v2 */
   .br-kick2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--border);padding-bottom:8px;}
   .br-kick2 b{font-size:14px;} .br-kick2 .br-mono{font-size:12px;color:var(--text-soft);}
@@ -2851,7 +2864,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-14 · 출고요청반영 · 미반영을 막대 옆 열로 · 지난 날 회색";
+const APP_VERSION = "2026-12-15 · 데일리: 기사로 읽기 · 한글로 원문 보기";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -5585,7 +5598,7 @@ function renderBriefing() {
   if (!br.data) return h + `<div class="tt-empty"><b>불러오는 중…</b></div></div>`;
   if (!D) return h + `<div class="tt-empty"><b>아직 옮겨 온 내용이 없습니다</b><p>${br.tab === "daily" ? "평일 07:15" : "월·수 07:15"}에 자동으로 옮겨집니다.</p></div></div>`;
   h += br.tab === "daily" ? brDailyHtml(D) : brImproveHtml(D);
-  h += `<p class="br-foot">원본: ${brA(BR_SRC[br.tab], "claude.ai 아티팩트")} (사외망에서만 열림) · 이 화면은 매일 아침 옮겨 둔 사본입니다.</p></div>`;
+  h += `<p class="br-foot">원본: ${brA(BR_SRC[br.tab], "claude.ai 아티팩트")} (사외망에서만 열림) · 이 화면은 매일 아침 옮겨 둔 사본입니다.</p>${br.tab === "daily" ? brArtHtml() : ""}</div>`;
   return h;
 }
 // 고정 머리줄 가운데: 데일리 = 날짜 넘기기, 개선 리포트 = 개선안 바로가기 · 저장 · 이번 호 전체 내려받기
@@ -5606,7 +5619,7 @@ function brItem(x) {
   const meta = x.field ? `<span>${esc(x.field)}${x.kind ? ` · ${esc(x.kind)} 개선` : ""}</span><span>${esc(x.src || "")}${x._d ? ` · ${esc(x._d)}` : x.date ? ` · ${esc(x.date)}` : ""}</span>${ev}${(x.seq || 0) >= 2 ? `<span class="sq">이 주제 ${esc(x.seq)}번째${x.theme ? ` · ${esc(x.theme)}` : ""}</span>` : ""}`
     : `<span class="s">${brStars(x.imp)}</span><span>${esc(x.region || "")} · ${esc(x.cat || "")}</span><span>${esc(x.src || "")}</span>${x._d ? `<span>${esc(x._d)}</span>` : ""}${ev}`;
   return `<div class="br-it ${(x.imp || 1) >= 3 && x.field ? "hot" : ""} ${x.ev && !brStrong(x) && x.ev !== "설문" ? "wk" : ""}"><div class="m">${meta}</div>
-    <span class="t">${brA(x.url, esc(x.title))}</span>${x.sum ? `<p>${esc(x.sum)}</p>` : ""}${brUrl(x.orig) ? `<a class="o" href="${brUrl(x.orig)}" target="_blank" rel="noopener">원출처 보기 →</a>` : ""}</div>`;
+    <span class="t">${brA(x.url, esc(x.title))}</span>${x.sum ? `<p>${esc(x.sum)}</p>` : ""}${brUrl(x.orig) ? `<a class="o" href="${brUrl(x.orig)}" target="_blank" rel="noopener">원출처 보기 →</a>` : ""}${x.field || x.article ? brLks(x) : ""}</div>`;
 }
 function brGhLi(g, k) {
   return `<li><span class="rk">${esc(g.rank || k + 1)}</span>${brA(g.url, esc(g.repo), "rp")}<span class="st">${g.stars ? "★ " + esc(g.stars) : ""}</span><p>${esc(g.desc || "")}</p>${g.use ? `<p class="use"><b>${g.fit === "바로" ? "써 볼 곳" : "참고"}</b>${esc(g.use)}</p>` : ""}${g.lang || g.tag ? `<span class="tg2">${[g.lang, g.tag].filter(Boolean).map(esc).join(" · ")}</span>` : ""}</li>`;
@@ -5617,6 +5630,19 @@ const brPts = (x) => (x.pts && x.pts.length ? x.pts : String(x.sum || "").split(
 const brNum = (x) => { const s = String((x.title || "") + " " + (x.sum || "")).replace(/(19|20)\d\d\s?년/g, ""); const m = s.match(/\d[\d,.]*\s?(%p|%|배|억 달러|억|만|조|개|종|일|주|개월|톤|건|곳|명)/); if (!m) return "";
   const pc = /%/.test(m[0]) ? null : String(x.title || "").match(/(\d[\d,.]*)\s?%\s?([↑↓])?/);                 // 제목에 증감률이 있으면 같이: 190.4억 달러 · +25.2%
   return m[0].trim() + (pc ? ` · ${pc[2] === "↓" ? "−" : pc[2] === "↑" ? "+" : ""}${pc[1]}%` : ""); };
+// 외국 기사: '한글로 원문 보기'(구글 번역) · 원본이 한국어로 다시 쓴 기사(article)가 있으면 '기사로 읽기'
+const brIsFor = (x) => !!brUrl(x.url) && !/github\.com/.test(x.url) && (!!(x.article && x.article.length) || !/[가-힣]/.test(x.src || ""));
+const brTrU = (u) => "https://translate.google.com/translate?sl=auto&tl=ko&hl=ko&u=" + encodeURIComponent(u);
+const brLks = (x) => { const a = Array.isArray(x.article) && x.article.length, f = brIsFor(x); if (!a && !f) return "";
+  return `<span class="br-lk">${a ? `<button type="button" data-br-art="${esc(x.url)}">기사로 읽기</button>` : ""}${f ? `<a href="${esc(brTrU(x.orig || x.url))}" target="_blank" rel="noopener">한글로 원문 보기</a>` : ""}</span>`; };
+function brArtHtml() {
+  if (!br.art) return ""; let x = null; (((br.data || {}).daily || {}).daily || []).some((d) => (d.items || []).some((y) => (y.url === br.art ? ((x = y), true) : false)));
+  if (!x || !Array.isArray(x.article)) return "";
+  return `<div class="br-av" data-br-artx role="dialog" aria-modal="true" aria-label="기사로 읽기"><div class="box"><div class="hd"><span>기사로 읽기</span><button type="button" data-br-artx aria-label="닫기">×</button></div>
+    <p class="am">${esc(BR_SHORTF[x.field] || x.field || "")} · ${esc(x.src || "")}${x.date ? ` · ${esc(x.date)}` : ""}${x.ev ? ` · ${esc(brEvL(x.ev))}` : ""}</p><h2>${esc(x.title)}</h2>${x.article.map((q) => `<p>${esc(q)}</p>`).join("")}
+    <div class="br-lk">${brA(x.orig || x.url, x.orig ? "원출처 보기 →" : "원문 보기 →")}<a href="${esc(brTrU(x.orig || x.url))}" target="_blank" rel="noopener">한글로 원문 보기</a></div>
+    <p class="an">원문을 읽고 한국어로 다시 쓴 기사형 요약입니다. 전문 번역이 아니며, 전문은 '한글로 원문 보기'(구글 번역)로 볼 수 있습니다.</p></div></div>`;
+}
 const brEvChip = (x) => (x.ev ? `<span class="ev ${brStrong(x) ? "s" : ""}">${esc(brEvL(x.ev))}</span>` : "");
 function brDaily2Html(L, t) {
   const I = t.items || [], G = t.gh || [], dk = t.date;
@@ -5636,10 +5662,10 @@ function brDaily2Html(L, t) {
   const row = (x) => { const k = dk + "|" + M.indexOf(x), op = !!br.open[k], P = brPts(x);
     return `<div class="br-row ${op ? "open" : ""}"><div class="m"><span>${fl(x)}${x.date ? ` · ${esc(x.date)}` : ""}</span>${brEvChip(x)}</div>
       <div><span class="t">${brA(x.url, esc(x.title))}</span>${op ? `<ol class="b">${P.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>` : x.sum ? `<p class="k">${esc(key1(x))}</p>` : ""}
-      <div class="x">${x.sum ? `<button type="button" data-br-open="${esc(k)}" aria-expanded="${op}">${op ? "접기 ▴" : "펼치면 요약 3줄 ▾"}</button>` : ""}${(x.seq || 0) >= 2 ? `<span class="sq">이 주제 ${esc(x.seq)}번째</span>` : ""}<span class="src">${esc(x.src || "")}</span>${brUrl(x.orig) ? `<a class="o" href="${brUrl(x.orig)}" target="_blank" rel="noopener">원출처 →</a>` : ""}</div></div></div>`; };
+      <div class="x">${x.sum ? `<button type="button" data-br-open="${esc(k)}" aria-expanded="${op}">${op ? "접기 ▴" : "펼치면 요약 3줄 ▾"}</button>` : ""}${(x.seq || 0) >= 2 ? `<span class="sq">이 주제 ${esc(x.seq)}번째</span>` : ""}<span class="src">${esc(x.src || "")}</span>${brUrl(x.orig) ? `<a class="o" href="${brUrl(x.orig)}" target="_blank" rel="noopener">원출처 →</a>` : ""}${brLks(x)}</div></div></div>`; };
   // 오른쪽: 카드뉴스
   const ci = Math.max(0, Math.min(br.card, T.length - 1)), cx = T[ci], on = cx && br.flip[dk + ci], cn = cx ? brNum(cx) : "";
-  const card = cx ? `<div class="br-cn ${on ? "on" : ""}" id="br-cn">${on ? `<div class="flip"><span class="k">핵심 3줄</span><ol>${brPts(cx).map((q) => `<li>${esc(q)}</li>`).join("")}</ol>${brA(cx.orig || cx.url, cx.orig ? "원출처 보기 →" : "원문 보기 →", "go")}</div>`
+  const card = cx ? `<div class="br-cn ${on ? "on" : ""}" id="br-cn">${on ? `<div class="flip"><span class="k">핵심 3줄</span><ol>${brPts(cx).map((q) => `<li>${esc(q)}</li>`).join("")}</ol><div class="go">${brA(cx.orig || cx.url, cx.orig ? "원출처 보기 →" : "원문 보기 →")}${brLks(cx)}</div></div>`
       : `<div class="cv"><div class="tp"><span>카드뉴스 ${ci + 1}/${T.length}</span><span>${esc(String(t.date).slice(5).replace("-", "."))}</span></div>${cn ? `<p class="bn">${esc(cn)}</p>` : `<span class="sp0"></span>`}<h4>${esc(cx.title)}</h4><div class="sr">${fl(cx)} · ${esc(cx.src || "")}${cx.ev ? ` · ${esc(brEvL(cx.ev))}` : ""}</div></div>`}
       <button type="button" class="tg" data-br-flip="${esc(dk)}${ci}">${on ? "표지" : "핵심 3줄"}</button></div>
     <div class="br-cnav"><button type="button" data-br-card="${ci - 1}" ${ci <= 0 ? "disabled" : ""} aria-label="이전 카드">‹</button><span>${T.map((_, k) => `<i class="${k === ci ? "on" : ""}"></i>`).join("")}</span><button type="button" data-br-card="${ci + 1}" ${ci >= T.length - 1 ? "disabled" : ""} aria-label="다음 카드">›</button></div>` : "";
@@ -6175,7 +6201,9 @@ function brClick(e) {
   if (ui.view !== "briefing") return;
   const w = e.target.closest("[data-wl-tm],[data-wl-now],[data-wl-wk],[data-wl-day],[data-wl-grid],[data-wl-c],[data-wl-e],[data-wl-cancel],[data-wl-del],[data-wl-save],[data-wl-xlsx],[data-wl-all]");
   if (w && wlClick(w)) return;
-  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s],[data-br-open],[data-br-more],[data-br-gh],[data-br-card],[data-br-deep],[data-br-go],[data-br-pop],[data-br-cyc],[data-br-ptab],[data-br-blall],[data-br-sumx],[data-br-bs],[data-br-bm],[data-br-bsave]"); if (!t) return;
+  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s],[data-br-open],[data-br-more],[data-br-gh],[data-br-card],[data-br-deep],[data-br-go],[data-br-pop],[data-br-cyc],[data-br-ptab],[data-br-blall],[data-br-sumx],[data-br-bs],[data-br-bm],[data-br-bsave],[data-br-art],[data-br-artx]"); if (!t) return;
+  if (t.dataset.brArt) { br.art = t.dataset.brArt; render(); const b = document.querySelector(".br-av .box"); if (b) { b.scrollTop = 0; const c = b.querySelector("button[data-br-artx]"); if (c) c.focus(); } return; }
+  if (t.hasAttribute("data-br-artx")) { if (t.classList.contains("br-av") && e.target.closest(".box")) return; br.art = null; render(); return; }
   if (t.dataset.brOpen) { br.open[t.dataset.brOpen] = !br.open[t.dataset.brOpen]; render(); return; }
   if (t.hasAttribute("data-br-more")) { br.more = !br.more; render(); return; }
   if (t.hasAttribute("data-br-gh")) { br.ghAll = !br.ghAll; render(); return; }
@@ -9319,7 +9347,8 @@ function wireGlobal() {
   document.addEventListener("click", brClick);   // 브리핑 화면
   document.addEventListener("input", brInput);
   document.addEventListener("change", brChange);
-  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.target && e.target.id === "wl-tx" && ui.view === "briefing") { e.preventDefault(); wlSave(); } });   // 업무 일지: 엔터로 기록
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.target && e.target.id === "wl-tx" && ui.view === "briefing") { e.preventDefault(); wlSave(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && br.art && ui.view === "briefing") { br.art = null; render(); } });   // 기사로 읽기 닫기   // 업무 일지: 엔터로 기록
   document.addEventListener("click", syncSettingsClick);   // 설정: 클라우드 동기화·복원
   document.addEventListener("click", fbSettingsClick);     // 설정: 자동 백업 파일
   // 모바일 브라우저가 예전 입력값을 제목 추천으로 띄우지 않게 — 창(모달)에 그려지는 글자 칸은 모두 자동완성 끔
