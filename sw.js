@@ -1,7 +1,7 @@
 /* 스케줄러 서비스 워커
    전략: 네트워크 우선(network-first). 온라인이면 항상 최신을 보여주고,
    오프라인일 때만 캐시로 대체 → 업데이트가 즉시 반영되면서 오프라인도 지원. */
-const CACHE = "scheduler-cache-v108";
+const CACHE = "scheduler-cache-v109";
 const ASSETS = [
   "./",
   "./index.html",
@@ -49,8 +49,9 @@ self.addEventListener("fetch", (e) => {
   const sameOrigin = new URL(req.url).origin === self.location.origin;
   if (!sameOrigin) return;
 
+  // cache: "no-cache" — 브라우저 HTTP 캐시(깃허브 페이지 10분)를 건너뛰고 항상 서버에 새 버전 확인 (바뀐 게 없으면 304라 가벼움)
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
