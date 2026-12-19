@@ -5004,7 +5004,7 @@ function ttClick(e) {
   if (t.hasAttribute("data-tt-new")) { openOrder(null); return; }
   if (t.hasAttribute("data-tt-sample")) { Store.addOrder(ttSampleOrder()); toast("예시 출고 건을 넣었습니다 — 눌러서 내용을 바꿔 보세요"); return; }
   if (t.hasAttribute("data-tt-csv")) { const n = ttExportCsv(); toast(`출고 건 ${n}개를 CSV로 저장했습니다`); return; }
-  if (t.dataset.ttNav != null) { const n = +t.dataset.ttNav; ui.ttRef = n ? addDays(ui.ttRef, 7 * n) : startOfWeek(new Date()); render(); return; }
+  if (t.dataset.ttNav != null) { const n = +t.dataset.ttNav, cur = ymd(ui.ttRef); ui.ttRef = n ? addDays(ui.ttRef, 7 * n) : startOfWeek(new Date()); const nx = ymd(ui.ttRef); slideNext(nx > cur ? 1 : nx < cur ? -1 : 0, ".tt-scroll"); render(); return; }
   if (t.dataset.ttSpan) { ui.ttSpan = +t.dataset.ttSpan; saveUI(); render(); return; }
   if (t.hasAttribute("data-tt-rules")) { ui.ttRulesOpen = !ui.ttRulesOpen; render(); return; }
   if (t.hasAttribute("data-tt-done")) { ui.ttShowDone = !ui.ttShowDone; render(); return; }
@@ -6082,7 +6082,7 @@ function wlClick(t) {
   const ds = t.dataset;
   if (ds.wlTm) { const m = wlM(wl.start) + +ds.wlTm; if (m >= 8 * 60 && m + wl.slots * 30 <= 20 * 60) { wl.start = wlT(m); wl.auto = false; } render(); return true; }
   if (t.hasAttribute("data-wl-now")) { wl.auto = true; render(); return true; }
-  if (ds.wlWk) { const d = parseYMD(wl.wk); d.setDate(d.getDate() + 7 * ds.wlWk); wl.wk = ymd(d); render(); return true; }
+  if (ds.wlWk) { const d = parseYMD(wl.wk); d.setDate(d.getDate() + 7 * ds.wlWk); wl.wk = ymd(d); slideNext(+ds.wlWk, ".br-wl .wl-sec"); render(); return true; }
   if (ds.wlDay) { wl.day = ds.wlDay; if (!wl.edit) { if (ds.wlDay === todayStr()) wl.auto = true; else { wl.date = ds.wlDay; wl.auto = false; } } render(); return true; }
   if (t.hasAttribute("data-wl-grid")) { foldToggle(wl.gridOpen, () => document.querySelector(".wl-fold"), () => { wl.gridOpen = !wl.gridOpen; render(); }); return true; }
   if (ds.wlC) { const [d, s] = ds.wlC.split("|"); Object.assign(wl, { date: d, start: s, auto: false, slots: 1, edit: null, text: "", kind: "", day: d }); render(); const x = document.getElementById("wl-tx"); if (x) x.focus(); return true; }
@@ -6297,7 +6297,7 @@ function brClick(e) {
     try { if (t.dataset.brAll === "xlsx") brDownload(brXlsx(list), brFile(list, "xlsx")); else brDownload(brPptx(list), brFile(list, "pptx")); toast("이번 호 전체를 내려받았습니다"); } catch (err) { toast("만들지 못했습니다: " + err.message); } return; }
   if (t.dataset.brTab) { br.tab = t.dataset.brTab; try { localStorage.setItem("scheduler:brief-tab", br.tab); } catch (_) {} render(); return; }
   if (t.hasAttribute("data-br-reload")) { brLoad(true); return; }
-  if (t.dataset.brDay) { br.idx += +t.dataset.brDay; br.flip = {}; br.card = 0; br.more = false; br.ghAll = false; render(); return; }
+  if (t.dataset.brDay) { br.idx += +t.dataset.brDay; br.flip = {}; br.card = 0; br.more = false; br.ghAll = false; slideNext(-(+t.dataset.brDay), ".br-paper"); render(); return; }
   if (t.dataset.brFlip) { br.flip[t.dataset.brFlip] = !br.flip[t.dataset.brFlip]; render(); return; }
   if (t.dataset.brRg) { br.rg = t.dataset.brRg; render(); return; }
   if (t.dataset.brCg) { br.cg = t.dataset.brCg; render(); return; }
@@ -7522,6 +7522,7 @@ function render() {
     content.classList.remove("view-in"); void content.offsetWidth; content.classList.add("view-in");
   }
   lastRenderedView = ui.view;
+  navSlidePlay(content);
   // 캘린더 컨트롤을 상단 탭바로 (한 행에 통합 → 캘린더 영역 확대)
   inqTabCount();
   moveNavInd();
@@ -8049,6 +8050,13 @@ function foldToggle(isOpen, getEl, apply) {
     el._closing = a; a.onfinish = () => { if (el._closing !== a) return; el._closing = null; apply(); }; return;
   }
   apply(); if (!isOpen) foldIn(getEl());
+}
+// 넘김 방향(09): ‹ › 로 날짜를 넘기면 새 내용이 넘긴 쪽(› = 오른쪽, ‹ = 왼쪽)에서 들어옴
+let navSlide = null;
+const slideNext = (dir, sel) => { navSlide = dir ? { dir: Math.sign(dir), sel } : null; };
+function navSlidePlay(root) {
+  if (!navSlide) return; const { dir, sel } = navSlide; navSlide = null; if (RMQ.matches) return;
+  root.querySelectorAll(sel).forEach((el) => el.animate([{ transform: `translateX(${dir * 28}px)`, opacity: 0.2 }, { transform: "none", opacity: 1 }], { duration: 240, easing: EASE }));
 }
 // 삭제 → 바로 지우고 5초간 [되돌리기] (확인 창 · 두 번 누르기 대신). Ctrl+Z도 됨
 let undoQ = null;
@@ -9504,9 +9512,10 @@ function wireGlobal() {
     if (t.dataset.delTodo) { const id = t.dataset.delTodo, x = Store.state.todos.find((y) => y.id === id); undoable(`'${x ? String(x.title).slice(0, 20) : "할 일"}' 삭제함`, () => Store.deleteTodo(id)); return; }
     if (t.dataset.calmode) { setCalMode(t.dataset.calmode); return; }
     if (t.dataset.goweek) { ui.calMode = "week"; ui.weekRef = startOfWeek(parseYMD(t.dataset.goweek)); saveUI(); render(); return; }
-    if (t.id === "wk-prev") { if (ui.calMode === "month") ui.monthRef = addMonths(ui.monthRef, -1); else ui.weekRef = addDays(ui.weekRef, -7); render(); return; }
-    if (t.id === "wk-next") { if (ui.calMode === "month") ui.monthRef = addMonths(ui.monthRef, 1); else ui.weekRef = addDays(ui.weekRef, 7); render(); return; }
-    if (t.id === "wk-today") { ui.weekRef = startOfWeek(new Date()); ui.monthRef = startOfMonth(new Date()); render(); return; }
+    if (t.id === "wk-prev") { if (ui.calMode === "month") ui.monthRef = addMonths(ui.monthRef, -1); else ui.weekRef = addDays(ui.weekRef, -7); slideNext(-1, ".week-grid"); render(); return; }
+    if (t.id === "wk-next") { if (ui.calMode === "month") ui.monthRef = addMonths(ui.monthRef, 1); else ui.weekRef = addDays(ui.weekRef, 7); slideNext(1, ".week-grid"); render(); return; }
+    if (t.id === "wk-today") { const w0 = ymd(startOfWeek(new Date())), m0 = ymd(startOfMonth(new Date())), cur = ui.calMode === "month" ? ymd(ui.monthRef) : ymd(ui.weekRef), tg = ui.calMode === "month" ? m0 : w0;
+      ui.weekRef = startOfWeek(new Date()); ui.monthRef = startOfMonth(new Date()); slideNext(tg > cur ? 1 : tg < cur ? -1 : 0, ".week-grid"); render(); return; }
     if (t.id === "roll-desktop" || t.id === "roll-mobile") { const n = Store.rollover(); toast(n ? `${n}건을 오늘로 이월했습니다` : "이월할 업무가 없습니다"); return; }
     if (t.dataset.themeKey) { setPref("theme", t.dataset.themeKey); render(); return; }
     if (t.dataset.skin) { setPref("skin", t.dataset.skin); render(); toast(`전체 테마를 '${SKINS[t.dataset.skin].name}'(으)로 바꿨습니다`); return; }
