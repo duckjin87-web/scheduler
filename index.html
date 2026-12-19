@@ -1698,6 +1698,21 @@
   .todo{display:flex;align-items:flex-start;gap:11px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;}
   .todo .box{width:19px;height:19px;flex:none;border-radius:6px;border:1.8px solid var(--border-strong);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:1px;}
   .todo .box.done{background:var(--done);border-color:var(--done);}
+  /* 탭 선택 표시 · 버튼 눌림 · ★ · 상태 · 드래그 칸 글자 */
+  .seg-anim{position:relative;} .seg-anim > button{position:relative;z-index:1;}
+  .seg-anim > button.on,.seg-anim > button.active{background:transparent !important;box-shadow:none !important;}
+  .seg-anim.seg-ul > button.on{border-bottom-color:transparent !important;}
+  .seg-ind{position:absolute;left:0;z-index:0;pointer-events:none;}
+  @media (prefers-reduced-motion: no-preference){
+    :where(.btn-primary,.btn-sub,.br-ab,.week-nav button,.br-tabs button,.br-chips button,.wl-days button,.vo-chip,.iq-del,.cy,.wl-tm button,.vo-editbtn,.pip-b,.pin-head button,.br-nav2 button,.br-cnav button,.step-btn,.seg button,.icon-btn,.tab,.bottom-nav button){transition:transform .08s ease;}
+    :where(.btn-primary,.btn-sub,.br-ab,.week-nav button,.br-tabs button,.br-chips button,.wl-days button,.vo-chip,.iq-del,.cy,.wl-tm button,.vo-editbtn,.pip-b,.pin-head button,.br-nav2 button,.br-cnav button,.step-btn,.seg button,.icon-btn,.tab,.bottom-nav button):active:not(:disabled){transform:scale(.96);}
+    .br-ab.pop .st{display:inline-block;animation:star-pop .45s cubic-bezier(.2,.8,.2,1);}
+    .cy.swap{animation:cy-swap .3s cubic-bezier(.2,.8,.2,1);}
+  }
+  @keyframes star-pop{0%{transform:scale(1);}40%{transform:scale(1.6) rotate(-14deg);}100%{transform:scale(1);}}
+  @keyframes cy-swap{from{transform:translateY(5px);opacity:.35;}to{transform:none;opacity:1;}}
+  .drop-hover[data-drop-lab]{position:relative;}
+  .drop-hover[data-drop-lab]::after{content:attr(data-drop-lab);position:absolute;left:4px;right:4px;bottom:4px;font-size:11px;font-weight:800;color:var(--work);text-align:center;pointer-events:none;}
   :is(.box,.cal-check).ck-now{background:var(--done) !important;border-color:var(--done) !important;transition:background .15s;}
   :is(.box,.cal-check).ck-now svg{width:12px;height:12px;stroke:#fff;}
   :is(.box,.cal-check).ck-now svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:ck-draw .2s cubic-bezier(.2,.8,.2,1) forwards;}
@@ -2900,7 +2915,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-15 · 새 버전 바로 반영 (캐시 확인 강화)";
+const APP_VERSION = "2026-12-19 · 움직임 개선 (삭제 되돌리기 · 펼치기 · 넘김 · 정렬 · 아이콘 · 탭 · 숫자 · 드래그)";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -5850,7 +5865,8 @@ function brImproveHtml(D) {
   // 이번 주 할 일: 개선안마다 첫 단계 + 상태 (누르면 시작 전 → 진행 중 → 완료 → 보류)
   let act = 0;
   const todo = PS.map((p, k) => { const key = (I.date || "") + ":" + p.id, v = brStatus[key] || "", lab = (BR_STATES.find((x) => x[0] === v) || BR_STATES[0])[1]; if (v === "doing" || v === "done") act++;
-    return `<div class="td"><span><span class="l ${AR[p.area] || ""}">${String(k + 1).padStart(2, "0")} ${esc(String(p.area || "").replace("관리", ""))}${brEffS(p.effort) ? ` · ${brEffS(p.effort)}` : ""}</span><a href="#" data-br-jump="${esc(p.id)}">${esc(p.first || p.title)}</a></span><button type="button" class="cy ${esc(v)}" data-br-cyc="${esc(key)}" aria-label="${esc(p.title)} 진행 상태: ${lab}, 눌러서 바꾸기">${lab}</button></div>`; }).join("");
+    const sw = br.cycJust === key ? " swap" : "";
+    return `<div class="td"><span><span class="l ${AR[p.area] || ""}">${String(k + 1).padStart(2, "0")} ${esc(String(p.area || "").replace("관리", ""))}${brEffS(p.effort) ? ` · ${brEffS(p.effort)}` : ""}</span><a href="#" data-br-jump="${esc(p.id)}">${esc(p.first || p.title)}</a></span><button type="button" class="cy ${esc(v)}${sw}" data-br-cyc="${esc(key)}" aria-label="${esc(p.title)} 진행 상태: ${lab}, 눌러서 바꾸기">${lab}</button></div>`; }).join("");
   // 막힘 기록 (최근 4주 단계별 횟수)
   const since = Date.now() - 28 * 864e5, BK = (Store.state.briefBlocks || []).filter((x) => +new Date(x.at) >= since), bc = {};
   BK.forEach((x) => { bc[x.stage] = (bc[x.stage] || 0) + 1; });
@@ -5891,7 +5907,7 @@ function brCardHtml(p, n, I) {
     <div class="am"><span class="no">${String(n).padStart(2, "0")}</span><span class="ar ${AR[p.area] || ""}">${esc(p.area || "")}</span>${p.effort ? `<span>${esc(p.effort)}</span>` : ""}</div>
     <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${brEvSum(p)}${k0 ? `<p class="goal">목표 · ${esc(k0.name)} <b>${esc(k0.target || "")}</b></p>` : ""}
     ${op ? brPropBody(p, I) : ""}
-    <div class="br-act"><button type="button" class="br-lnk" data-br-pop="${esc(p.id)}" aria-expanded="${op}">${op ? "접기 ▴" : "펼치기 ▾"}</button><span class="br-sp"></span><button type="button" class="br-ab ${saved ? "on" : ""}" data-br-save="${esc(p.id)}" ${saved ? "disabled" : ""}>${saved ? "★ 저장됨" : "☆ 저장"}</button><button type="button" class="br-ab" data-br-xlsx="${esc(p.id)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc(p.id)}">PPT</button></div>
+    <div class="br-act"><button type="button" class="br-lnk" data-br-pop="${esc(p.id)}" aria-expanded="${op}">${op ? "접기 ▴" : "펼치기 ▾"}</button><span class="br-sp"></span><button type="button" class="br-ab ${saved ? "on" : ""} ${br.popSave === p.id ? "pop" : ""}" data-br-save="${esc(p.id)}" ${saved ? "disabled" : ""}><span class="st">${saved ? "★" : "☆"}</span> ${saved ? "저장됨" : "저장"}</button><button type="button" class="br-ab" data-br-xlsx="${esc(p.id)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc(p.id)}">PPT</button></div>
   </article>`;
 }
 function brFlowHtml(steps) {
@@ -6033,7 +6049,8 @@ function brWorkHtml() {
     if (R.ugN) ins.push(`우발 업무 <b>${R.ugN}건 · ${wlHM(R.ug)}</b>${UH.length ? `, 가장 많이 생긴 시간대 ${+UH[0][0]}시대` : ""}`);
     if (R.kind["회의"]) ins.push(`회의 ${wlHM(R.kind["회의"])} (${wlPct(R.kind["회의"], R.tot)}%)`); }
   const bar = (k, v, mx, c) => `<div class="wl-b"><span>${esc(k)}</span><span class="b"><i style="width:${(v / mx) * 100}%;background:${c}"></i></span><span class="v">${wlHM(v)}</span></div>`;
-  const an = R.tot ? `<div class="wl-kp"><div><small>기록한 업무 시간</small><b>${wlHM(R.tot)}</b><span>하루 평균 ${wlHM(R.tot / nd)}</span></div><div><small>연락 대응 (메일·Teams)</small><b>${wlPct(R.comm, R.tot)}%</b><span>${wlHM(R.comm)}</span></div><div class="w"><small>우발</small><b>${wlPct(R.ug, R.tot)}%</b><span>${R.ugN}건 · ${wlHM(R.ug)}</span></div><div class="a"><small>옮겨 적기 (자동화 후보)</small><b>${wlHM(R.copy)}</b><span>${wlPct(R.copy, R.tot)}%</span></div></div>
+  const cnt = (k, v, f, txt) => `<b data-cnt="wl-${k}" data-v="${Math.round(v)}" data-fmt="${f}">${txt}</b>`;
+  const an = R.tot ? `<div class="wl-kp"><div><small>기록한 업무 시간</small>${cnt("tot", R.tot, "hm", wlHM(R.tot))}<span>하루 평균 ${wlHM(R.tot / nd)}</span></div><div><small>연락 대응 (메일·Teams)</small>${cnt("comm", wlPct(R.comm, R.tot), "pct", wlPct(R.comm, R.tot) + "%")}<span>${wlHM(R.comm)}</span></div><div class="w"><small>우발</small>${cnt("ug", wlPct(R.ug, R.tot), "pct", wlPct(R.ug, R.tot) + "%")}<span>${R.ugN}건 · ${wlHM(R.ug)}</span></div><div class="a"><small>옮겨 적기 (자동화 후보)</small>${cnt("copy", R.copy, "hm", wlHM(R.copy))}<span>${wlPct(R.copy, R.tot)}%</span></div></div>
     <div class="wl-cols"><div><p class="wl-l">시스템별 시간</p>${SB.map(([k, v]) => bar(k, v, smx, WL_SC[k] || WL_SC.기타)).join("")}</div>
       <div><p class="wl-l">업무 종류별 시간 <small>내용으로 자동 분류</small></p>${KB.map(([k, v]) => bar(k, v, kmx, k === "옮겨 적기" ? "var(--work)" : "var(--text-soft)")).join("")}</div>
       <div><p class="wl-l">요일별 · 정기 / 우발 <small>막대 끝 = 9시간</small></p>${D.filter((d) => R.day[d].t).map((d) => `<div class="wl-b"><span>${wlMD(d)}</span><span class="b"><i style="width:${((R.day[d].t - R.day[d].u) / 540) * 100}%;background:var(--text-soft)"></i><i style="width:${(R.day[d].u / 540) * 100}%;background:var(--urgent)"></i></span><span class="v">${wlHM(R.day[d].t)}</span></div>`).join("")}</div>
@@ -6282,7 +6299,7 @@ function brClick(e) {
   if (t.dataset.brPop) { const id = t.dataset.brPop, body = () => { const c = document.getElementById("br-p-" + id); return c && c.querySelector(".br-pb"); };
     foldToggle(!!br.pOpen[id], body, () => { br.pOpen[id] = !br.pOpen[id]; render(); if (!br.pOpen[id]) { const el = document.getElementById("br-p-" + id); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" }); } }); return; }
   if (t.dataset.brCyc) { const k = t.dataset.brCyc, i = BR_STATES.findIndex((x) => x[0] === (brStatus[k] || "")); brStatus[k] = BR_STATES[(i + 1) % BR_STATES.length][0];
-    try { localStorage.setItem("scheduler:report-status", JSON.stringify(brStatus)); } catch (_) {} render(); return; }
+    try { localStorage.setItem("scheduler:report-status", JSON.stringify(brStatus)); } catch (_) {} br.cycJust = k; render(); br.cycJust = null; return; }
   if (t.dataset.brPtab) { br.ptab = t.dataset.brPtab; render(); return; }
   if (t.hasAttribute("data-br-blall")) { br.blAll = !br.blAll; render(); return; }
   if (t.hasAttribute("data-br-sumx")) { br.sumOpen = !br.sumOpen; render(); return; }
@@ -6292,7 +6309,7 @@ function brClick(e) {
   if (t.dataset.brFg) { br.fg = t.dataset.brFg; br.more = false; render(); return; }
   if (t.hasAttribute("data-br-s")) { br.onlyS = !br.onlyS; br.more = false; render(); return; }
   if (t.dataset.brSave) { const I = br.issue || {}, p = (br.props || []).find((x) => x.id === t.dataset.brSave); if (!p) return;
-    Store.saveBrief({ id: (I.date || "") + ":" + p.id, no: I.no || "", date: I.date || "", p: JSON.parse(JSON.stringify(p)) }); toast("저장했습니다 — 아래 '저장한 개선안'에 남습니다"); return; }
+    br.popSave = p.id; Store.saveBrief({ id: (I.date || "") + ":" + p.id, no: I.no || "", date: I.date || "", p: JSON.parse(JSON.stringify(p)) }); br.popSave = null; toast("저장했습니다 — 아래 '저장한 개선안'에 남습니다"); return; }
   if (t.dataset.brDel) { const id = t.dataset.brDel, x = (Store.state.briefSaved || []).find((y) => y.id === id);
     undoable(`저장한 개선안 '${x ? String(x.p.title || "").slice(0, 20) : ""}' 지움`, () => Store.deleteBrief(id)); return; }
   if (t.dataset.brXlsx || t.dataset.brPpt) { const tg = brTarget(t.dataset.brXlsx || t.dataset.brPpt); if (!tg) return;
@@ -7502,6 +7519,7 @@ function render() {
   const oldScroll = content.querySelector(".week-scroll");
   const keepScroll = ui.view === "calendar" && lastRenderedView === "calendar" && oldScroll ? { top: oldScroll.scrollTop, left: oldScroll.scrollLeft } : null;
   const flipM = lastRenderedView === ui.view && (ui.view === "today" || ui.view === "todo") ? flipCap(content) : null;
+  const segM = lastRenderedView === ui.view ? segCap(content) : null, cntM = lastRenderedView === ui.view ? cntCap(content) : null;
   if (ui.view === "today") content.innerHTML = renderToday();
   else if (ui.view === "calendar") {
     content.innerHTML = renderCalendar();
@@ -7527,6 +7545,7 @@ function render() {
     content.classList.remove("view-in"); void content.offsetWidth; content.classList.add("view-in");
   }
   if (flipM) flipPlay(content, flipM);
+  segPlay(content, segM); cntPlay(content, cntM);
   lastRenderedView = ui.view;
   navSlidePlay(content);
   // 캘린더 컨트롤을 상단 탭바로 (한 행에 통합 → 캘린더 영역 확대)
@@ -8070,6 +8089,29 @@ function flipPlay(root, m) {
 function checkThen(box, fn) {
   if (!box || RMQ.matches || box.classList.contains("done")) { fn(); return; }
   if (box._ck) return; box._ck = 1; box.classList.add("ck-now"); box.innerHTML = IC.check; setTimeout(fn, 200);
+}
+// 탭 밑줄(02): 다시 그려도 선택 표시가 옛 탭 → 새 탭으로 미끄러짐 (각 탭 줄의 선택 색 · 밑줄을 그대로 옮겨 씀)
+const SEG_SEL = [".br-tabs", ".vo-tabs .seg", ".br-tabs2 .tb"];
+function segCap(root) { const m = {}; SEG_SEL.forEach((sel) => { const c = root.querySelector(sel), a = c && c.querySelector(":scope > button.on, :scope > button.active");
+  if (a) { const cr = c.getBoundingClientRect(), r = a.getBoundingClientRect(); m[sel] = { x: r.left - cr.left, w: r.width }; } }); return m; }
+function segPlay(root, m) {
+  SEG_SEL.forEach((sel) => { const c = root.querySelector(sel), a = c && c.querySelector(":scope > button.on, :scope > button.active"); if (!a || c.querySelector(":scope > .seg-ind")) return;
+    const cs = getComputedStyle(a), ul = parseFloat(cs.borderBottomWidth) >= 2, cr = c.getBoundingClientRect(), r = a.getBoundingClientRect(), x = r.left - cr.left, w = r.width;
+    const ind = document.createElement("span"); ind.className = "seg-ind" + (ul ? " ul" : "");
+    Object.assign(ind.style, ul ? { bottom: "0px", height: "2px", background: cs.borderBottomColor } : { top: r.top - cr.top + "px", height: r.height + "px", background: cs.backgroundColor, boxShadow: cs.boxShadow, borderRadius: cs.borderRadius });
+    ind.style.width = w + "px"; ind.style.transform = `translateX(${x}px)`;
+    c.classList.add("seg-anim"); if (ul) c.classList.add("seg-ul"); c.insertBefore(ind, c.firstChild);
+    const o = m && m[sel]; if (o && Math.abs(o.x - x) > 1 && !RMQ.matches) ind.animate([{ transform: `translateX(${o.x}px)`, width: o.w + "px" }, { transform: `translateX(${x}px)`, width: w + "px" }], { duration: 260, easing: EASE }); });
+}
+// 숫자 카운트(03): data-cnt 숫자가 바뀌면 옛 값 → 새 값으로 올라가거나 내려감
+const CNT_FMT = { hm: (v) => wlHM(v), pct: (v) => Math.round(v) + "%", n: (v) => voF(Math.round(v)) };
+function cntCap(root) { const m = {}; root.querySelectorAll("[data-cnt]").forEach((el) => (m[el.dataset.cnt] = +el.dataset.v)); return m; }
+function cntPlay(root, m) {
+  if (!m || RMQ.matches) return;
+  root.querySelectorAll("[data-cnt]").forEach((el) => { const from = m[el.dataset.cnt], to = +el.dataset.v, f = CNT_FMT[el.dataset.fmt] || CNT_FMT.n; if (from == null || from === to || !isFinite(from)) return;
+    const t0 = performance.now(), D = 520, txt = el.textContent; el.textContent = f(from);
+    const step = (t) => { if (!el.isConnected) return; const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = k < 1 ? f(from + (to - from) * e) : txt; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); });
 }
 // 넘김 방향(09): ‹ › 로 날짜를 넘기면 새 내용이 넘긴 쪽(› = 오른쪽, ‹ = 왼쪽)에서 들어옴
 let navSlide = null;
@@ -9333,14 +9375,15 @@ function hoverCell(grid, cell, clientY) {
   } else {
     grid.querySelectorAll(".drop-ghost").forEach((g) => g.remove());
     grid.querySelectorAll(".drop-hover").forEach((c) => c.classList.remove("drop-hover"));
-    cell.classList.add("drop-hover");
+    cell.classList.add("drop-hover"); if (cell.dataset.date) cell.dataset.dropLab = `${fmtMD(cell.dataset.date)}로 옮김`;
   }
 }
+function landPulse(id) { if (RMQ.matches || !id) return; setTimeout(() => document.querySelectorAll(`#content [data-id="${CSS.escape(id)}"]`).forEach((el) => el.animate([{ transform: "scale(1.06)", boxShadow: "0 6px 16px rgba(0,0,0,.18)" }, { transform: "none", boxShadow: "none" }], { duration: 320, easing: EASE })), 0); }
 function dropOnCell(grid, cell, clientY) {
   const isBand = cell.dataset.band === "1", isMonth = cell.dataset.month === "1";
   const date = cell.dataset.date;
   const startMin = !isBand && !isMonth && dragData.type === "event" ? dropStartMin(cell, clientY) : 0;
-  clearDropUI(grid);
+  clearDropUI(grid); landPulse(dragData.id);
   if (dragData.type === "todo") {
     const td = Store.state.todos.find((x) => x.id === dragData.id);
     const oldDue = td && td.due, pid = td && td.projectId;
