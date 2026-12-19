@@ -1909,6 +1909,16 @@
   }
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
   #toast svg{width:15px;height:15px;stroke:var(--done);}
+  #undo-toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translateX(-50%) translateY(20px);z-index:201;opacity:0;pointer-events:none;
+    display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);background:var(--text);color:var(--bg);padding:8px 8px 8px 16px;border-radius:10px;font-size:13px;font-weight:600;
+    box-shadow:var(--shadow-lg);overflow:hidden;transition:opacity .22s,transform .25s cubic-bezier(.2,.8,.2,1);}
+  #undo-toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+  #undo-toast .ut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  #undo-toast button{flex:none;border:0;border-radius:7px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--bg);background:color-mix(in srgb, var(--bg) 20%, transparent);cursor:pointer;}
+  #undo-toast i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--work);transform-origin:left;}
+  #undo-toast.show i{animation:undo-bar 5s linear forwards;}
+  @keyframes undo-bar{to{transform:scaleX(0);}}
+  @media (max-width:900px){ #undo-toast{bottom:calc(78px + var(--safe-b));} }
 
   /* ============ RESPONSIVE ============ */
   @media (max-width: 900px){
@@ -3536,6 +3546,25 @@ const Store = (() => {
       if (n) emit(); return n;
     },
     rollover() { const today = todayStr(); let n = 0; state.todos.forEach((t) => { if (!t.done && !t.projectId && t.due && t.due < today) { t.rolledFrom = t.due; t.due = today; n++; } }); if (n) emit(); return n; },
+    snapshot() { return JSON.parse(Store.exportJSON()); },
+    // 삭제 되돌리기: 그 삭제가 바꾼 것만 되돌림 (그 사이 다른 데서 고친 항목은 그대로 둠)
+    undoDiff(before, after) {
+      Object.keys(before).forEach((k) => {
+        const B = before[k], A = after[k] || [], C = state[k];
+        if (!Array.isArray(B) || !Array.isArray(C) || !B.every((x) => x && typeof x === "object" && x.id != null)) return;
+        const aMap = new Map(A.map((x) => [x.id, JSON.stringify(x)])), bIds = new Set(B.map((x) => x.id));
+        let res = C.filter((x) => bIds.has(x.id) || !aMap.has(x.id) || JSON.stringify(x) !== aMap.get(x.id));   // 그 삭제로 새로 생긴 것은 빼기
+        B.forEach((x, i) => {
+          const at = res.findIndex((y) => y.id === x.id), bj = JSON.stringify(x);
+          if (at < 0) { if (aMap.has(x.id)) return;                                        // 삭제한 뒤 다른 데서 지운 것은 그대로
+            let pos = 0; for (let j = i - 1; j >= 0; j--) { const q = res.findIndex((y) => y.id === B[j].id); if (q >= 0) { pos = q + 1; break; } }
+            res.splice(pos, 0, JSON.parse(bj)); }
+          else if (aMap.has(x.id) && aMap.get(x.id) !== bj && JSON.stringify(res[at]) === aMap.get(x.id)) res[at] = JSON.parse(bj);
+        });
+        state[k] = res;
+      });
+      emit();
+    },
     replaceAll(next) { if (next && Array.isArray(next.events) && Array.isArray(next.todos)) { state = { version: 2, events: next.events.map(normalizeEvent), todos: next.todos.map(normalizeTodo), projects: Array.isArray(next.projects) ? next.projects.map(normalizeProject) : [], orders: Array.isArray(next.orders) ? next.orders.map(normalizeOrder) : [], archive: Array.isArray(next.archive) ? next.archive.slice(-ST_ARCHIVE_MAX) : [], ...inqPart(next) }; emit(); return true; } return false; },
     exportJSON() { return JSON.stringify({ version: 2, events: state.events, todos: state.todos, projects: state.projects, orders: state.orders, archive: state.archive || [],
       vendors: state.vendors, inquiries: state.inquiries, inqItems: state.inqItems, vorders: state.vorders || [], briefSaved: state.briefSaved || [], briefBlocks: state.briefBlocks || [], worklog: state.worklog || [] }, null, 2); },
@@ -4666,18 +4695,21 @@ function vorClick(e) {
   if (vo.kind !== "var") return;
   const dl = t.closest("[data-vo-del]");
   if (dl) { const k = dl.dataset.voDel; clearTimeout(voArmT);
-    if (voArm !== k) { voArm = k; render(); voArmT = setTimeout(() => { voArm = null; if (ui.view === "timetable") render(); }, 3000); return; }
-    voArm = null; const [kk, id, sid] = k.split(":");
-    if (kk === "vo") { const v = vorById(id); Store.deleteVorder(id); vo.open = null; voSave(); toast(`'${v ? v.item : "출고 건"}'을(를) 삭제했습니다`); }
+    const [kk, id, sid] = k.split(":");
+    if (kk === "fillall" && voArm !== k) { voArm = k; render(); voArmT = setTimeout(() => { voArm = null; if (ui.view === "timetable") render(); }, 3000); return; }
+    voArm = null;
+    if (kk === "vo") { const v = vorById(id), wasOpen = vo.open; undoable(`'${v ? v.item : "출고 건"}' 삭제함`, () => { vo.open = null; voSave(); Store.deleteVorder(id); }, { onUndo: () => { vo.open = wasOpen; voSave(); } }); }
     else if (kk === "fillall") { const v = vorClone(vorById(id)), today = todayStr(); let n = 0;
       Object.keys(v.days).forEach((d) => { const x = v.days[d]; if (d < today && x.req && x.act == null) { x.act = x.req; n++; } });
       if (n) { vorLog(v, `밀린 실출고 ${n}건을 요청대로 입력`); Store.saveVorder(v); toast(`밀린 실출고 ${n}건을 요청대로 입력했습니다 — 다르면 표에서 고치세요`); } }
     else if (kk === "wk") { const v = vorClone(vorById(id)), w1 = ymd(addDays(parseYMD(sid), 6)); let n = 0;
       Object.keys(v.days).forEach((d) => { if (d >= sid && d <= w1) { delete v.days[d]; n++; } });
       v.sup.forEach((s) => Object.keys(s.in).forEach((d) => { if (d >= sid && d <= w1) { delete s.in[d]; n++; } }));
-      vo.hide[id] = [...new Set([...(vo.hide[id] || []), sid])]; voSave();
-      if (n) { vorLog(v, `${voMD(sid)} 주 삭제 (${n}칸)`); Store.saveVorder(v); toast(`${voMD(sid)} 주를 지웠습니다 (${n}칸)`); } else render(); }
-    else if (kk === "sup") { const v = vorClone(vorById(id)); const s = v.sup.find((x) => x.id === sid); v.sup = v.sup.filter((x) => x.id !== sid); if (s) vorLog(v, `직납 자재 빼기: ${s.name}`); Store.saveVorder(v); }
+      const hid0 = (vo.hide[id] || []).slice();
+      undoable(`${voMD(sid)} 주를 지웠습니다${n ? ` (${n}칸)` : ""}`, () => { vo.hide[id] = [...new Set([...hid0, sid])]; voSave(); if (n) { vorLog(v, `${voMD(sid)} 주 삭제 (${n}칸)`); Store.saveVorder(v); } else render(); },
+        { onUndo: () => { vo.hide[id] = hid0; voSave(); } }); }
+    else if (kk === "sup") { const v = vorClone(vorById(id)); const s = v.sup.find((x) => x.id === sid); v.sup = v.sup.filter((x) => x.id !== sid); if (s) vorLog(v, `직납 자재 빼기: ${s.name}`);
+      undoable(`'${s ? s.name : "자재"}' 줄을 뺐습니다`, () => Store.saveVorder(v)); }
     return; }
   if (voArm) { voArm = null; clearTimeout(voArmT); }
   if (t.closest("[data-vo-new]")) { vorNew(); return; }
@@ -5298,8 +5330,7 @@ function renderOrderModal(id, copyFrom) {
   });
   if (!isNew) {
     $("tt-del").addEventListener("click", () => {
-      if (!confirm(`'${saved.item}' 출고 건을 삭제할까요?`)) return;
-      Store.deleteOrder(saved.id); closeModal(); toast("출고 건을 삭제했습니다");
+      closeModal(); undoable(`'${saved.item}' 출고 건 삭제함`, () => Store.deleteOrder(saved.id));
     });
     $("tt-copy").addEventListener("click", () => {
       const f = readForm();
@@ -5888,7 +5919,7 @@ function brPropHtml(p, n, I, opt = {}) {
   const AR = { 생산관리: "pm", 외주관리: "om" }, sid = (I.date || "") + ":" + p.id;
   return `<article class="br-prop" id="br-s-${esc(p.id)}">
     <div class="am"><span class="no">★</span><span class="ar ${AR[p.area] || ""}">${esc(p.area || "")}</span><span>${esc(p.effort || "")}</span></div>
-    <div class="br-act"><button type="button" class="br-ab ${voArm === "bdel:" + sid ? "armed" : ""}" data-br-del="${esc(sid)}">${voArm === "bdel:" + sid ? "한 번 더 누르면 삭제" : "저장 삭제"}</button><button type="button" class="br-ab" data-br-xlsx="${esc("s:" + sid)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc("s:" + sid)}">PPT</button></div>
+    <div class="br-act"><button type="button" class="br-ab" data-br-del="${esc(sid)}">저장 삭제</button><button type="button" class="br-ab" data-br-xlsx="${esc("s:" + sid)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc("s:" + sid)}">PPT</button></div>
     <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${brEvSum(p)}
     ${brPropBody(p, I, { saved: true })}
   </article>`;
@@ -5973,7 +6004,7 @@ function wlBarHtml() {
     ${sel("data-wl-f=\"sys\"", WL_SYS, sysV, "시스템")}
     ${sel("data-wl-f=\"freq\" class=\"" + (wl.freq === "우발" ? "ug" : "") + "\"", ["정기", "우발"], wl.freq, "빈도")}
     <span class="wl-brk"></span><input type="text" id="wl-tx" class="wl-tx" maxlength="200" placeholder="한 일 (예: SRM 생산실적 확인 및 BNC 엑셀 업데이트)" aria-label="한 일" value="${esc(wl.text)}" />
-    ${wl.edit ? `${sel("data-wl-f=\"kind\"", [["", "종류 자동"], ...WL_KINDS], wl.kind, "업무 종류")}<button type="button" class="br-ab ${voArm === "wl:" + wl.edit ? "armed" : ""}" data-wl-del>${voArm === "wl:" + wl.edit ? "한 번 더" : "삭제"}</button><button type="button" class="br-ab" data-wl-cancel>취소</button>` : ""}
+    ${wl.edit ? `${sel("data-wl-f=\"kind\"", [["", "종류 자동"], ...WL_KINDS], wl.kind, "업무 종류")}<button type="button" class="br-ab" data-wl-del>삭제</button><button type="button" class="br-ab" data-wl-cancel>취소</button>` : ""}
     <button type="button" class="br-ab dark" data-wl-save>${wl.edit ? "수정" : "기록"}</button></span>`;
 }
 function wlPill(e, slot) {
@@ -6059,9 +6090,9 @@ function wlClick(t) {
     Object.assign(wl, { date: e.date, start: e.start, auto: false, slots: e.slots || 1, sys: wlSysL(e), freq: e.freq, text: e.text, kind: e.kind || "", edit: e.id, day: e.date }); render();
     const x = document.getElementById("wl-tx"); if (x) { x.focus(); x.scrollIntoView({ block: "nearest" }); } return true; }
   if (t.hasAttribute("data-wl-cancel")) { Object.assign(wl, { edit: null, text: "", kind: "", slots: 1, auto: true }); render(); return true; }
-  if (t.hasAttribute("data-wl-del")) { const k = "wl:" + wl.edit; clearTimeout(voArmT);
-    if (voArm !== k) { voArm = k; render(); voArmT = setTimeout(() => { voArm = null; if (ui.view === "briefing") render(); }, 3000); return true; }
-    voArm = null; Store.wlDelete(wl.edit); Object.assign(wl, { edit: null, text: "", kind: "", slots: 1, auto: true }); toast("기록을 지웠습니다"); return true; }
+  if (t.hasAttribute("data-wl-del")) { const id = wl.edit, e0 = (Store.state.worklog || []).find((x) => x.id === id);
+    Object.assign(wl, { edit: null, text: "", kind: "", slots: 1, auto: true });
+    undoable(`'${e0 ? String(e0.text).slice(0, 24) : "기록"}' 지움`, () => Store.wlDelete(id)); return true; }
   if (t.hasAttribute("data-wl-save")) { wlSave(); return true; }
   if (t.hasAttribute("data-wl-all")) { const n = (Store.state.worklog || []).length; if (!n) { toast("기록이 없습니다"); return true; }
     try { brDownload(wlXlsxAll(), `업무일지_전체_${todayStr()}.xlsx`); toast(`전체 ${n}건을 내려받았습니다`); } catch (err) { toast("만들지 못했습니다: " + err.message); } return true; }
@@ -6256,9 +6287,8 @@ function brClick(e) {
   if (t.hasAttribute("data-br-s")) { br.onlyS = !br.onlyS; br.more = false; render(); return; }
   if (t.dataset.brSave) { const I = br.issue || {}, p = (br.props || []).find((x) => x.id === t.dataset.brSave); if (!p) return;
     Store.saveBrief({ id: (I.date || "") + ":" + p.id, no: I.no || "", date: I.date || "", p: JSON.parse(JSON.stringify(p)) }); toast("저장했습니다 — 아래 '저장한 개선안'에 남습니다"); return; }
-  if (t.dataset.brDel) { const k = "bdel:" + t.dataset.brDel; clearTimeout(voArmT);
-    if (voArm !== k) { voArm = k; render(); voArmT = setTimeout(() => { voArm = null; if (ui.view === "briefing") render(); }, 3000); return; }
-    voArm = null; Store.deleteBrief(t.dataset.brDel); toast("저장한 개선안을 지웠습니다"); return; }
+  if (t.dataset.brDel) { const id = t.dataset.brDel, x = (Store.state.briefSaved || []).find((y) => y.id === id);
+    undoable(`저장한 개선안 '${x ? String(x.p.title || "").slice(0, 20) : ""}' 지움`, () => Store.deleteBrief(id)); return; }
   if (t.dataset.brXlsx || t.dataset.brPpt) { const tg = brTarget(t.dataset.brXlsx || t.dataset.brPpt); if (!tg) return;
     try { if (t.dataset.brXlsx) brDownload(brXlsx([tg]), brFile([tg], "xlsx")); else brDownload(brPptx([tg]), brFile([tg], "pptx")); toast("내려받았습니다"); } catch (err) { toast("만들지 못했습니다: " + err.message); } return; }
   if (t.dataset.brAll) { const I = br.issue || {}, list = (br.props || []).map((p, i) => ({ p, meta: { no: I.no, date: I.date, headline: I.headline }, n: i + 1 })); if (!list.length) return;
@@ -6985,13 +7015,15 @@ function iqAddItemTo(qid, label) {
 }
 function iqDoDelete(k) {
   const [t, a, b] = k.split(":");
-  if (t === "case") { const q = iqQ(a); if (q && (q.files || []).length) attDel(q.files.map((x) => x.path)); Store.deleteInquiry(a); toast(`'${(q && q.title) || "탐색 건"}'을(를) 삭제했습니다`); }
-  else if (t === "p" || t === "l" || t === "h") { const q = iqClone(iqQ(a)); if (!q) return; const f = { p: "people", l: "links", h: "hist" }[t]; q[f] = q[f].filter((x) => x.id !== b); Store.saveInquiry(q); }
+  if (t === "case") { const q = iqQ(a), paths = q ? (q.files || []).map((x) => x.path) : [];
+    undoable(`'${(q && q.title) || "탐색 건"}' 삭제함`, () => Store.deleteInquiry(a), { commit: () => { if (paths.length) attDel(paths); } }); }
+  else if (t === "p" || t === "l" || t === "h") { const q = iqClone(iqQ(a)); if (!q) return; const f = { p: "people", l: "links", h: "hist" }[t]; q[f] = q[f].filter((x) => x.id !== b);
+    undoable({ p: "담당자를", l: "링크를", h: "기록을" }[t] + " 지웠습니다", () => Store.saveInquiry(q)); }
   else if (t === "f") { const q = iqClone(iqQ(a)); if (!q) return; const f = (q.files || []).find((x) => x.id === b); if (!f) return;
-    q.files = q.files.filter((x) => x.id !== b); Store.saveInquiry(q); attDel([f.path]); toast(`'${f.name}' 첨부를 지웠습니다`); }
-  else if (t === "row") { const q = iqClone(iqQ(a)); q.rows = q.rows.filter((x) => x.id !== b); Store.saveInquiry(q); toast("줄을 삭제했습니다 (업체 정보는 남아 있습니다)"); }
+    q.files = q.files.filter((x) => x.id !== b); undoable(`'${f.name}' 첨부를 지웠습니다`, () => Store.saveInquiry(q), { commit: () => attDel([f.path]) }); }
+  else if (t === "row") { const q = iqClone(iqQ(a)); q.rows = q.rows.filter((x) => x.id !== b); undoable("줄을 삭제했습니다 (업체 정보는 남아 있음)", () => Store.saveInquiry(q)); }
   else if (t === "vendor") { const n = inqVendorCases(a).length; if (n) { toast(`탐색 건 ${n}개에서 쓰고 있어 삭제할 수 없습니다 — 그 줄을 먼저 지워 주세요`); return; }
-    const v = vendorById(a); Store.deleteVendor(a); iq.vendor = null; toast(`'${v ? v.name : "업체"}'를 삭제했습니다`); }
+    const v = vendorById(a), was = iq.vendor; undoable(`'${v ? v.name : "업체"}' 삭제함`, () => { iq.vendor = null; Store.deleteVendor(a); }, { onUndo: () => { iq.vendor = was; } }); }
 }
 function inqClick(e) {
   const op = e.target.closest("[data-inq-open]");
@@ -6999,9 +7031,7 @@ function inqClick(e) {
   if (ui.view !== "vendors" || !e.target.closest("#content")) return;
   const t = e.target;
   const dl = t.closest("[data-iq-del]");
-  if (dl) { const k = dl.dataset.iqDel; clearTimeout(iqArmT);
-    if (iqArm === k) { iqArm = null; iqDoDelete(k); render(); return; }
-    iqArm = k; render(); iqArmT = setTimeout(() => { iqArm = null; if (ui.view === "vendors") render(); }, 3000); return; }
+  if (dl) { const k = dl.dataset.iqDel; clearTimeout(iqArmT); iqArm = null; iqDoDelete(k); render(); return; }
   if (iqArm && !dl) { iqArm = null; clearTimeout(iqArmT); }
   const rc = t.closest("[data-iq-recontact]"); if (rc) { const [a, b] = rc.dataset.iqRecontact.split(":"); inqRecontact(a, b); return; }
   const rmc = t.closest("[data-iq-rmc]"); if (rmc) { const [a, b, i] = rmc.dataset.iqRmc.split(":"); const q = iqClone(iqQ(a)); const r = q.rows.find((x) => x.id === b); if (r) { const old = r.contacts[+i]; r.contacts.splice(+i, 1); iqLog(r, `${+i + 1}차 연락 삭제 (${fmtMD(old && old.date)})`); Store.saveInquiry(q); } return; }
@@ -7779,10 +7809,8 @@ function renderModal(kind, data, cat, isEdit) {
   }
   const del = document.getElementById("m-del");
   if (del) del.addEventListener("click", () => {
-    if (!confirm(kind === "event" && document.getElementById("f-repeat") && document.getElementById("f-repeat").value !== "none"
-      ? "반복 일정 전체를 삭제할까요?" : "삭제할까요?")) return;
-    if (kind === "event") Store.deleteEvent(modalState.id); else Store.deleteTodo(modalState.id);
-    closeModal(); toast(kind === "event" ? "일정을 삭제했습니다" : "할 일을 삭제했습니다");
+    const id = modalState.id, rep = kind === "event" && document.getElementById("f-repeat") && document.getElementById("f-repeat").value !== "none", ttl = (document.getElementById("f-title") || {}).value || "";
+    closeModal(); undoable(`'${String(ttl).slice(0, 20)}' ${kind === "event" ? (rep ? "반복 일정 전체" : "일정") : "할 일"} 삭제함`, () => { if (kind === "event") Store.deleteEvent(id); else Store.deleteTodo(id); });
   });
   document.getElementById("m-form").addEventListener("submit", (ev) => {
     ev.preventDefault();
@@ -7939,8 +7967,7 @@ function renderProjectModal(pid) {
   });
   const del = document.getElementById("pj-del");
   if (del) del.addEventListener("click", () => {
-    if (!confirm(`'${p.name}' 프로젝트를 삭제할까요?\n연결된 일정·할 일은 지워지지 않고 일반 항목으로 남습니다.`)) return;
-    Store.deleteProject(p.id); closeModal(); toast("프로젝트를 삭제했습니다");
+    closeModal(); undoable(`'${p.name}' 프로젝트 삭제함 (일정 · 할 일은 남음)`, () => Store.deleteProject(p.id));
   });
   if (isNew) { setTimeout(() => nameEl.focus(), 30); return; }
 
@@ -7999,6 +8026,23 @@ function renderProjects() {
 }
 
 /* ---------- 토스트 ---------- */
+// 삭제 → 바로 지우고 5초간 [되돌리기] (확인 창 · 두 번 누르기 대신). Ctrl+Z도 됨
+let undoQ = null;
+function undoable(label, fn, opt = {}) {
+  undoFinish();
+  const before = Store.snapshot(); fn(); const after = Store.snapshot();
+  undoQ = { before, after, commit: opt.commit, onUndo: opt.onUndo, timer: setTimeout(undoFinish, 5000) };
+  let u = document.getElementById("undo-toast");
+  if (!u) { u = document.createElement("div"); u.id = "undo-toast"; u.setAttribute("role", "status");
+    u.innerHTML = `<span class="ut"></span><button type="button">되돌리기</button><i></i>`; document.body.appendChild(u);
+    u.querySelector("button").addEventListener("click", undoNow); }
+  u.querySelector(".ut").textContent = label; u.classList.remove("show"); void u.offsetWidth; u.classList.add("show");
+  const t = document.getElementById("toast"); if (t) t.classList.remove("show");
+}
+function undoFinish() { if (!undoQ) return; const q = undoQ; undoQ = null; clearTimeout(q.timer); const u = document.getElementById("undo-toast"); if (u) u.classList.remove("show"); if (q.commit) try { q.commit(); } catch (_) {} }
+function undoNow() { if (!undoQ) return; const q = undoQ; undoQ = null; clearTimeout(q.timer); const u = document.getElementById("undo-toast"); if (u) u.classList.remove("show");
+  if (q.onUndo) try { q.onUndo(); } catch (_) {} Store.undoDiff(q.before, q.after); toast("되돌렸습니다"); }
+document.addEventListener("keydown", (e) => { if (undoQ && (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) { e.preventDefault(); undoNow(); } });
 function toast(msg) {
   const t = document.getElementById("toast");
   document.getElementById("toast-text").textContent = msg; t.classList.add("show");
@@ -9431,9 +9475,9 @@ function wireGlobal() {
     if (t.dataset.ww != null) { ui.workweek = t.dataset.ww === "1"; saveUI(); render(); return; }
     if (t.dataset.toggle) { Store.toggleTodo(t.dataset.toggle); return; }
     if (t.dataset.editEvent) { const ev = Store.state.events.find((x) => x.id === t.dataset.editEvent); if (ev) openModal("event", ev); return; }
-    if (t.dataset.delEvent) { Store.deleteEvent(t.dataset.delEvent); toast("일정을 삭제했습니다"); return; }
+    if (t.dataset.delEvent) { const id = t.dataset.delEvent, x = Store.state.events.find((y) => y.id === id); undoable(`'${x ? String(x.title).slice(0, 20) : "일정"}' 삭제함`, () => Store.deleteEvent(id)); return; }
     if (t.dataset.editTodo) { const td = Store.state.todos.find((x) => x.id === t.dataset.editTodo); if (td) openModal("todo", td); return; }
-    if (t.dataset.delTodo) { Store.deleteTodo(t.dataset.delTodo); toast("할 일을 삭제했습니다"); return; }
+    if (t.dataset.delTodo) { const id = t.dataset.delTodo, x = Store.state.todos.find((y) => y.id === id); undoable(`'${x ? String(x.title).slice(0, 20) : "할 일"}' 삭제함`, () => Store.deleteTodo(id)); return; }
     if (t.dataset.calmode) { setCalMode(t.dataset.calmode); return; }
     if (t.dataset.goweek) { ui.calMode = "week"; ui.weekRef = startOfWeek(parseYMD(t.dataset.goweek)); saveUI(); render(); return; }
     if (t.id === "wk-prev") { if (ui.calMode === "month") ui.monthRef = addMonths(ui.monthRef, -1); else ui.weekRef = addDays(ui.weekRef, -7); render(); return; }
