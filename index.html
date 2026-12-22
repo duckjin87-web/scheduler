@@ -663,6 +663,48 @@
   .br-deep .cf{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--text-soft);} .br-deep .cf b{color:var(--text);}
   .br-deep .wq{margin:12px 0 4px;padding:10px 12px;background:var(--surface);border-radius:6px;} .br-deep .wq b{display:block;font-size:12px;color:var(--work);margin-bottom:3px;} .br-deep .wq ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.6;}
   .br-gh2 .u.df{color:var(--text);font-size:13.5px;} .br-gh2 .u.df b{color:var(--text-soft);}
+  /* 데일리 v3: 01 카드뉴스 한 줄 · 깃허브 1순위 적용 예시 */
+  .br-cn-sec{margin-top:20px !important;}
+  .br-cd3{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;}
+  @container (max-width:699px){ .br-cd3{grid-auto-columns:82%;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px;} .br-cd3::-webkit-scrollbar{display:none;} .br-cd{scroll-snap-align:start;} }
+  .br-cd{position:relative;display:grid;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--surface);min-height:300px;}
+  .br-cd > .cv,.br-cd > .flip{grid-area:1/1;padding:18px 16px 14px;display:flex;flex-direction:column;}
+  .br-cd > [hidden]{display:none;}
+  .br-cd .cv{background:#191F28;color:#E8E6E1;}
+  .br-cd .cv .tp{display:flex;justify-content:space-between;font:600 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.04em;opacity:.75;}
+  .br-cd .cv h4{font-family:var(--brs);font-weight:800;font-size:19px;line-height:1.4;letter-spacing:-.02em;margin:16px 0 0;}
+  .br-cd .cv .fd{margin:10px 0 0;font-size:14px;line-height:1.55;opacity:.85;}
+  .br-cd .cv .sr{font:600 11px/1.4 ui-monospace,Consolas,monospace;opacity:.75;margin-top:auto;padding-top:14px;padding-right:96px;min-height:36px;display:flex;align-items:center;}
+  .br-cd .flip .k{font-size:11.5px;font-weight:800;color:var(--work);}
+  .br-cd .flip ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:p;border-top:1px solid var(--text);}
+  .br-cd .flip li{counter-increment:p;display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:9px 0;border-bottom:1px solid var(--border);font-weight:700;font-size:14.5px;line-height:1.45;}
+  .br-cd .flip li::before{content:counter(p);font-family:var(--brs);font-weight:800;color:var(--work);}
+  .br-cd .flip .go{margin-top:auto;padding:10px 84px 2px 0;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;font-weight:700;} .br-cd .flip .go > a{color:var(--work);}
+  .br-cd .tg{position:absolute;right:12px;bottom:12px;min-height:32px;padding:0 12px;border:1px solid rgba(232,230,225,.45);background:transparent;color:#E8E6E1;font-size:12.5px;border-radius:6px;cursor:pointer;}
+  .br-cd.on .tg{color:var(--text);border-color:var(--border);}
+  .br-lk .th{font-size:11.5px;color:var(--text-faint);padding:2px 0;}
+  .br-ghp{margin-top:10px;border:1px solid var(--border);border-top:3px solid var(--work);border-radius:8px;padding:14px 14px 12px;background:var(--surface);}
+  .br-ghp .gk{display:block;font-size:11.5px;font-weight:800;color:var(--work);margin-bottom:2px;}
+  .br-ghp .rp{font-family:ui-monospace,Consolas,monospace;font-size:14.5px;font-weight:600;}
+  .br-ghp .gd{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--text-soft);}
+  .br-ghp .gt{margin:14px 0 8px;font-family:var(--brs);font-weight:800;font-size:16px;line-height:1.4;}
+  .br-ghp .flow{display:flex;flex-direction:column;gap:18px;}
+  .br-ghp .st{position:relative;border:1px solid var(--border);border-radius:6px;padding:8px 10px;background:var(--surface-2);}
+  .br-ghp .st + .st::before{content:"↓";position:absolute;top:-17px;left:14px;font-size:13px;line-height:16px;color:var(--work);}
+  .br-ghp .st .sk{display:block;font:600 11px/1.4 ui-monospace,Consolas,monospace;color:var(--work);}
+  .br-ghp .st b{display:block;font-size:13.5px;line-height:1.45;margin-top:1px;} .br-ghp .st p{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:var(--text-soft);}
+  .br-ghp .mock{position:relative;margin-top:18px;border:1px solid var(--text);border-radius:6px;overflow:visible;}
+  .br-ghp .mock::before{content:"↓";position:absolute;top:-17px;left:14px;color:var(--work);font-size:13px;}
+  .br-ghp .mh{display:flex;align-items:center;gap:5px;padding:6px 10px;background:#191F28;color:#E8E6E1;font:600 11px/1.4 ui-monospace,Consolas,monospace;border-radius:5px 5px 0 0;}
+  .br-ghp .mh i{width:7px;height:7px;border-radius:50%;background:rgba(232,230,225,.35);} .br-ghp .mh span{margin-left:6px;}
+  .br-ghp .mb{padding:6px 10px;} .br-ghp .mb p{margin:0;padding:5px 0;border-bottom:1px dashed var(--border);font-size:13px;line-height:1.5;} .br-ghp .mb p:last-child{border-bottom:0;}
+  .br-ghp .mb p span{display:inline-block;min-width:44px;font-weight:700;color:var(--work);margin-right:4px;}
+  .br-ghp .mn{margin:0;padding:7px 10px;font-size:12px;line-height:1.5;color:var(--text-soft);border-top:1px solid var(--border);background:var(--surface-2);border-radius:0 0 5px 5px;}
+  .br-ghp .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px;}
+  .br-ghp .ba div{font-size:12.5px;line-height:1.5;padding:8px 10px;border-radius:6px;background:var(--surface-2);color:var(--text-soft);}
+  .br-ghp .ba div.af{background:var(--work-soft);color:var(--text);} .br-ghp .ba span{display:block;font-size:11px;font-weight:800;color:var(--work);margin-bottom:2px;}
+  .br-ghp .cau{margin:10px 0 0;font-size:11.5px;color:var(--text-soft);}
+  .br-gh2 .gx{display:block;padding:4px 0 0;font-size:12.5px;} .br-gh2 .us{display:block;margin-top:2px;}
   /* 개선 리포트 v2 */
   .br-kick2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--border);padding-bottom:8px;}
   .br-kick2 b{font-size:14px;} .br-kick2 .br-mono{font-size:12px;color:var(--text-soft);}
@@ -2915,7 +2957,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-19 · 움직임 개선 (삭제 되돌리기 · 펼치기 · 넘김 · 정렬 · 아이콘 · 탭 · 숫자 · 드래그)";
+const APP_VERSION = "2026-12-22 · 데일리 개편 반영 (카드뉴스 한 줄 · 깃허브 적용 예시)";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -5635,7 +5677,7 @@ const stSrcHtml = (keys) => { const ks = stSrc(keys);
 const BR_SRC = { daily: "https://claude.ai/artifact/Fh26GrwEBi4jVMYj8ro7Gr", improve: "https://claude.ai/artifact/52vwUMJJG6rR1KTGFER38M" };
 const BR_CATS = ["적용사례", "리포트", "포럼·세미나", "논문", "뉴스", "블로그"];
 const br = { tab: "daily", data: null, at: 0, loading: false, err: "", idx: 0, rg: "전체", cg: "전체", q: "", flip: {}, svOpen: {}, fg: "전체", onlyS: false, ghOpen: {},
-  open: {}, artIn: {}, more: false, ghAll: false, card: 0, deep: {}, pOpen: {}, pIssue: null, ptab: "bl", blAll: false, bs: "", bm: "", bmemo: "", sumOpen: false };
+  open: {}, artIn: {}, ghUse: {}, more: false, ghAll: false, card: 0, deep: {}, pOpen: {}, pIssue: null, ptab: "bl", blAll: false, bs: "", bm: "", bmemo: "", sumOpen: false };
 document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.dataset && d.dataset.brSv) br.svOpen[d.dataset.brSv] = d.open; if (d && d.dataset && d.dataset.brMore) br.ghOpen[d.dataset.brMore] = d.open; }, true);   // 저장한 개선안 펼침 상태 유지
 try { const t = localStorage.getItem("scheduler:brief-tab"); if (t === "improve" || t === "work") br.tab = t; } catch (_) {}
 let brStatus = {}; try { brStatus = JSON.parse(localStorage.getItem("scheduler:report-status") || "{}"); } catch (_) {}
@@ -5706,14 +5748,14 @@ const brNum = (x) => { const s = String((x.title || "") + " " + (x.sum || "")).r
 const brIsFor = (x) => !!brUrl(x.url) && !/github\.com/.test(x.url) && (!!(x.article && x.article.length) || !/[가-힣]/.test(x.src || ""));
 const brTrU = (u) => "https://translate.google.com/translate?sl=auto&tl=ko&hl=ko&u=" + encodeURIComponent(u);
 const brLks = (x) => { const a = Array.isArray(x.article) && x.article.length, f = brIsFor(x); if (!a && !f) return "";
-  return `<span class="br-lk">${a ? `<button type="button" data-br-art="${esc(x.url)}">기사로 읽기</button>` : ""}${f ? `<a href="${esc(brTrU(x.orig || x.url))}" target="_blank" rel="noopener">한글로 원문 보기</a>` : ""}</span>`; };
+  return `<span class="br-lk">${a ? `<button type="button" data-br-art="${esc(x.url)}">기사로 읽기</button>` : ""}${f ? `<a href="${esc(brUrl(x.orig || x.url))}" target="_blank" rel="noopener">원문 열어 번역 ↗</a><span class="th">열린 뒤 메뉴 ⋮ → 번역</span>` : ""}</span>`; };
 function brArtHtml() {
   if (!br.art) return ""; let x = null; (((br.data || {}).daily || {}).daily || []).some((d) => (d.items || []).some((y) => (y.url === br.art ? ((x = y), true) : false)));
   if (!x || !Array.isArray(x.article)) return "";
   return `<div class="br-av" data-br-artx role="dialog" aria-modal="true" aria-label="기사로 읽기"><div class="box"><div class="hd"><span>기사로 읽기</span><button type="button" data-br-artx aria-label="닫기">×</button></div>
     <p class="am">${esc(BR_SHORTF[x.field] || x.field || "")} · ${esc(x.src || "")}${x.date ? ` · ${esc(x.date)}` : ""}${x.ev ? ` · ${esc(brEvL(x.ev))}` : ""}</p><h2>${esc(x.title)}</h2>${x.article.map((q) => `<p>${esc(q)}</p>`).join("")}
-    <div class="br-lk">${brA(x.orig || x.url, x.orig ? "원출처 보기 →" : "원문 보기 →")}<a href="${esc(brTrU(x.orig || x.url))}" target="_blank" rel="noopener">한글로 원문 보기</a></div>
-    <p class="an">원문을 읽고 한국어로 다시 쓴 기사형 요약입니다. 전문 번역이 아니며, 전문은 '한글로 원문 보기'(구글 번역)로 볼 수 있습니다.</p></div></div>`;
+    <div class="br-lk">${brA(x.orig || x.url, x.orig ? "원출처 보기 →" : "원문 보기 →")}<span class="th">한글로 보려면 원문을 연 뒤 메뉴 ⋮ → 번역</span></div>
+    <p class="an">원문을 읽고 한국어로 다시 쓴 기사형 요약입니다. 전문 번역이 아니며, 전문은 원문을 연 뒤 브라우저 메뉴(⋮)의 '번역'으로 볼 수 있습니다.</p></div></div>`;
 }
 const brEvChip = (x) => (x.ev ? `<span class="ev ${brStrong(x) ? "s" : ""}">${esc(brEvL(x.ev))}</span>` : "");
 function brDaily2Html(L, t) {
@@ -5741,19 +5783,26 @@ function brDaily2Html(L, t) {
       ${rows.length ? `<dl class="rm">${rows.map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>` : ""}
       ${op && x.sum ? `<p class="rb">${esc(x.sum)}</p>` : ""}
       ${ao ? `<div class="ra"><p class="rah">${esc(x.title)}</p>${x.article.map((q) => `<p>${esc(q)}</p>`).join("")}<p class="an">원문을 읽고 한국어로 다시 쓴 기사형 요약입니다 (전문 번역 아님).</p></div>` : ""}
-      <div class="br-lk lk">${x.sum ? `<button type="button" class="rx" data-br-open="${esc(k)}" aria-expanded="${op}">${op ? "요약 접기 ▴" : "요약 펼치기 ▾"}</button>` : ""}${art ? `<button type="button" class="ain" data-br-ain="${esc(x.url)}" aria-expanded="${ao}">${ao ? "기사 접기 ▴" : "기사 바로 읽기 ▾"}</button>` : ""}${brUrl(x.url) ? `<a href="${brUrl(x.url)}" target="_blank" rel="noopener">원문 →</a>` : ""}${brUrl(x.orig) ? `<a href="${brUrl(x.orig)}" target="_blank" rel="noopener">원출처 →</a>` : ""}${brIsFor(x) ? `<a href="${esc(brTrU(x.orig || x.url))}" target="_blank" rel="noopener">한글로 원문 보기</a>` : ""}</div></article>`; };
-  // 오른쪽: 카드뉴스
-  const ci = Math.max(0, Math.min(br.card, T.length - 1)), cx = T[ci], on = cx && br.flip[dk + ci], cn = cx ? brNum(cx) : "";
-  const card = cx ? `<div class="br-cn ${on ? "on" : ""}" id="br-cn">${on ? `<div class="flip"><span class="k">핵심 3줄</span><ol>${brPts(cx).map((q) => `<li>${esc(q)}</li>`).join("")}</ol><div class="go">${brA(cx.orig || cx.url, cx.orig ? "원출처 보기 →" : "원문 보기 →")}${brLks(cx)}</div></div>`
-      : `<div class="cv"><div class="tp"><span>카드뉴스 ${ci + 1}/${T.length}</span><span>${esc(String(t.date).slice(5).replace("-", "."))}</span></div>${cn ? `<p class="bn">${esc(cn)}</p>` : `<span class="sp0"></span>`}<h4>${esc(cx.title)}</h4><div class="sr">${fl(cx)} · ${esc(cx.src || "")}${cx.ev ? ` · ${esc(brEvL(cx.ev))}` : ""}</div></div>`}
-      <button type="button" class="tg" data-br-flip="${esc(dk)}${ci}">${on ? "표지" : "핵심 3줄"}</button></div>
-    <div class="br-cnav"><button type="button" data-br-card="${ci - 1}" ${ci <= 0 ? "disabled" : ""} aria-label="이전 카드">‹</button><span>${T.map((_, k) => `<i class="${k === ci ? "on" : ""}"></i>`).join("")}</span><button type="button" data-br-card="${ci + 1}" ${ci >= T.length - 1 ? "disabled" : ""} aria-label="다음 카드">›</button></div>` : "";
+      <div class="br-lk lk">${x.sum ? `<button type="button" class="rx" data-br-open="${esc(k)}" aria-expanded="${op}">${op ? "요약 접기 ▴" : "요약 펼치기 ▾"}</button>` : ""}${art ? `<button type="button" class="ain" data-br-ain="${esc(x.url)}" aria-expanded="${ao}">${ao ? "기사 접기 ▴" : "기사 바로 읽기 ▾"}</button>` : ""}${brUrl(x.url) ? `<a href="${brUrl(x.url)}" target="_blank" rel="noopener">원문 →</a>` : ""}${brUrl(x.orig) ? `<a href="${brUrl(x.orig)}" target="_blank" rel="noopener">원출처 →</a>` : ""}${brIsFor(x) ? `<a href="${brUrl(x.orig || x.url)}" target="_blank" rel="noopener">원문 열어 번역 ↗</a><span class="th">열린 뒤 메뉴 ⋮ → 번역</span>` : ""}</div></article>`; };
+  // 01 오늘의 카드뉴스: 맨 위 한 줄에 카드 3장 (각 카드 '핵심 3줄'로 뒤집기)
+  const cards = T.map((x, k) => { const on = !!br.flip[dk + k];
+    return `<div class="br-cd ${on ? "on" : ""}"><div class="cv" ${on ? "hidden" : ""}><div class="tp"><span>${fl(x)}${x.date ? ` · ${esc(x.date)}` : ""}</span><span>${k + 1}/${T.length}</span></div><h4>${esc(x.title)}</h4><p class="fd">${esc(key1(x))}</p><div class="sr">${esc(x.src || "")}${x.ev ? ` · ${esc(brEvL(x.ev))}` : ""}</div></div>
+      <div class="flip" ${on ? "" : "hidden"}><span class="k">핵심 3줄</span><ol>${brPts(x).map((q) => `<li>${esc(q)}</li>`).join("")}</ol><div class="go">${brA(x.orig || x.url, x.orig ? "원출처 보기 →" : "원문 보기 →")}${brLks(x)}</div></div>
+      <button type="button" class="tg" data-br-flip="${esc(dk)}${k}" aria-expanded="${on}">${on ? "표지" : "핵심 3줄"}</button></div>`; }).join("");
   // 이번 주 반복 주제
   const th = {}; I.forEach((x) => { if (x.theme && (x.seq || 0) >= 2) th[x.theme] = Math.max(th[x.theme] || 0, x.seq); });
   const RP = Object.entries(th).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  // 깃허브: 바로 → 참고, 3개만
-  const G1 = G.filter((g) => g.fit === "바로"), GG = [...G1, ...G.filter((g) => g.fit !== "바로")], gl = br.ghAll ? GG : GG.slice(0, 3);
-  const ghRow = (g, k) => `<li><span class="rk">${String(g.rank || k + 1).padStart(2, "0")}</span><span>${brA(g.url, esc(g.repo), "rp")}${g.desc ? `<span class="u df"><b>기능</b>${esc(g.desc)}</span>` : ""}${g.use ? `<span class="u"><b class="${g.fit === "바로" ? "now" : ""}">${g.fit === "바로" ? "써 볼 곳" : "참고"}</b>${esc(g.use)}</span>` : ""}</span></li>`;
+  // 05 깃허브: 1순위(적용 예시가 있으면 그것) 크게 + 나머지는 기능 · '참고 사항 보기'
+  const G1 = G.filter((g) => g.fit === "바로"), PK = G.find((g) => g.demo) || [...G].sort((a, b) => (a.rank || 99) - (b.rank || 99))[0];
+  const GG = [...G1, ...G.filter((g) => g.fit !== "바로")].filter((g) => g !== PK);
+  const ghPick = (g) => { const m = g.demo;
+    return `<div class="br-ghp"><span class="gk">1순위${m ? " · 적용 예시" : ""}</span>${brA(g.url, esc(g.repo), "rp")}${g.desc ? `<p class="gd">${esc(g.desc)}</p>` : ""}${m ? `${m.title ? `<p class="gt">${esc(m.title)}</p>` : ""}
+      <div class="flow">${(m.steps || []).map((x, i) => `<div class="st"><span class="sk">${i + 1} · ${esc(x.k || "")}</span><b>${esc(x.t || "")}</b>${x.d ? `<p>${esc(x.d)}</p>` : ""}</div>`).join("")}</div>
+      ${m.out ? `<div class="mock"><div class="mh"><i></i><i></i><i></i><span>${esc(m.out.label || "결과 화면(예상)")}</span></div><div class="mb">${(m.out.lines || []).map((l) => { const q = String(l).split("|"); return q.length > 1 ? `<p><span>${esc(q[0])}</span>${esc(q.slice(1).join("|"))}</p>` : `<p>${esc(l)}</p>`; }).join("")}</div>${m.out.note ? `<p class="mn">${esc(m.out.note)}</p>` : ""}</div>` : ""}
+      ${m.before || m.after ? `<div class="ba">${m.before ? `<div><span>지금</span>${esc(m.before)}</div>` : ""}${m.after ? `<div class="af"><span>쓰면</span>${esc(m.after)}</div>` : ""}</div>` : ""}
+      ${m.caution ? `<p class="cau">${esc(m.caution)}</p>` : ""}` : g.use ? `<p class="gd"><b>참고</b> ${esc(g.use)}</p>` : ""}</div>`; };
+  const ghRow = (g, k) => { const op = !!br.ghUse[dk + g.repo];
+    return `<li><span class="rk">${String(g.rank || k + 1).padStart(2, "0")}</span><span>${brA(g.url, esc(g.repo), "rp")}${g.desc ? `<span class="u df"><b>기능</b>${esc(g.desc)}</span>` : ""}${g.use ? `<button type="button" class="br-lnk gx" data-br-gu="${esc(dk + g.repo)}" aria-expanded="${op}">${op ? "참고 접기 ▴" : "참고 사항 보기 ▾"}</button>${op ? `<span class="u us"><b class="${g.fit === "바로" ? "now" : ""}">${g.fit === "바로" ? "써 볼 곳" : "참고"}</b>${esc(g.use)}</span>` : ""}` : ""}</span></li>`; };
   // 오늘 근거
   const ec = {}; I.forEach((x) => { if (x.ev) { const k = brEvL(x.ev); ec[k] = (ec[k] || 0) + 1; } });
   const sN = I.filter(brStrong).length, eo = ["프리프린트", "설문", "보도", "회사 발표"];
@@ -5772,8 +5821,8 @@ function brDaily2Html(L, t) {
     <header class="br-mast2"><div><h2>AI·제조 데일리</h2><p class="br-meta">${meta}</p></div>
       <div class="br-qw"><input type="search" id="br-q" class="br-q" placeholder="지난 소식 검색 (최근 ${L.length}일 ${total}건)" aria-label="지난 소식 검색" value="${esc(br.q)}" /></div></header>
     <div id="br-res" class="br-res">${brSearchHtml(L)}</div>
+    ${T.length ? `<section class="br-cn-sec"><div class="br-sh"><h3><span class="br-no">01</span>오늘의 카드뉴스</h3><span>${T.length}건</span></div><div class="br-cd3">${cards}</div></section>` : ""}
     <div class="br-lay2"><div class="br-main">
-      ${T.length ? `<section class="br-t3"><p class="br-lbl"><span class="br-no">01</span>오늘의 3줄 · 누르면 카드로</p><ol>${T.map((x, k) => `<li><button type="button" data-br-card="${k}" data-br-t3 class="${k === ci ? "on" : ""}"><span class="n">${k + 1}</span><span class="h">${esc(x.title)}</span><span class="p">${esc(key1(x))}</span><span class="mm">${esc(x.src || "")}${x.ev ? ` · ${esc(brEvL(x.ev))}` : ""}${(x.seq || 0) >= 2 ? ` · 이 주제 ${esc(x.seq)}번째` : ""}</span></button>${brLks(x) ? `<div class="t3l">${brLks(x)}</div>` : ""}</li>`).join("")}</ol></section>` : ""}
       ${deep}
       <section><div class="br-sh"><h3><span class="br-no">03</span>주목할 소식 <span class="br-mono">${F.length}</span></h3><span>기사 바로 읽기 · 요약 펼치기</span></div>${chips ? `<div class="br-chips">${chips}</div>` : ""}
         <div class="br-rcs">${vis.map(rcard).join("") || `<p class="muted">해당 소식이 없습니다.</p>`}</div>
@@ -5781,12 +5830,10 @@ function brDaily2Html(L, t) {
       ${S.length ? `<section><div class="br-sh"><h3><span class="br-no">04</span>짧은 소식</h3><span>업무 단계와 거리가 먼 소식</span></div><p class="br-short">${S.map((x) => `${brA(x.url, esc(x.title))}<small>${esc(x.src || "")}</small>`).join(`<i>·</i>`)}</p></section>` : ""}
     </div>
     <aside class="br-rail">
-      ${card ? `<div class="br-cbox">${card}</div>` : ""}
-      ${RP.length ? `<div><div class="br-sh2"><h3>이번 주 반복 주제</h3><span>리포트 후보</span></div><div class="br-rep">${RP.map(([k, v]) => `<p><span>${esc(k)}</span><b>${v}</b></p>`).join("")}</div></div>` : ""}
-      ${G.length ? `<div><div class="br-sh2"><h3><span class="br-no">05</span>깃허브 급상승</h3><span>바로 ${G1.length} · 참고 ${G.length - G1.length}</span></div><ol class="br-gh2">${gl.map(ghRow).join("")}</ol>${GG.length > 3 ? `<button type="button" class="br-lnk" data-br-gh>${br.ghAll ? "접기 ▴" : `${GG.length - 3}개 더 보기 ▾`}</button>` : ""}</div>` : ""}
-      ${Object.keys(ec).length ? `<p class="br-evd"><b>오늘 근거</b> 실측·논문 ${sN}${eo.filter((k) => ec[k]).map((k) => ` · ${k} ${ec[k]}`).join("")}<br><small>실측·논문은 측정·심사된 근거, 회사 발표·보도는 원출처 확인 전.</small></p>` : ""}
+      ${RP.length ? `<div><div class="br-sh2"><h3>반복 주제</h3><span>업무 리포트 후보</span></div><div class="br-rep">${RP.slice(0, 4).map(([k, v]) => `<p><span>${esc(k)}</span><b>${v}</b></p>`).join("")}</div></div>` : ""}
+      ${G.length ? `<div><div class="br-sh2"><h3><span class="br-no">05</span>깃허브 급상승</h3><span>1순위 + ${GG.length}개</span></div>${PK ? ghPick(PK) : ""}<ol class="br-gh2">${GG.map(ghRow).join("")}</ol></div>` : ""}
     </aside></div>
-    <p class="br-note">업무 연결과 개선안은 월·수 06:50 업무 개선 리포트에서 다룹니다.</p></article>`;
+    <p class="br-note">${Object.keys(ec).length ? `오늘 근거: 실측·논문 ${sN}${eo.filter((k) => ec[k]).map((k) => ` · ${k} ${ec[k]}`).join("")}. ` : ""}<b>실측</b>·<b>논문</b>은 측정·심사된 근거, 회사 발표·보도는 원출처 확인 전. 업무 연결과 개선안은 월·수 06:50 업무 개선 리포트에서 다룹니다.</p></article>`;
 }
 function brDailyHtml(D) {
   const L = (D.daily || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -6282,9 +6329,11 @@ function brClick(e) {
   if (ui.view !== "briefing") return;
   const w = e.target.closest("[data-wl-tm],[data-wl-now],[data-wl-wk],[data-wl-day],[data-wl-grid],[data-wl-c],[data-wl-e],[data-wl-cancel],[data-wl-del],[data-wl-save],[data-wl-xlsx],[data-wl-all]");
   if (w && wlClick(w)) return;
-  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s],[data-br-open],[data-br-more],[data-br-gh],[data-br-card],[data-br-deep],[data-br-go],[data-br-pop],[data-br-cyc],[data-br-ptab],[data-br-blall],[data-br-sumx],[data-br-bs],[data-br-bm],[data-br-bsave],[data-br-art],[data-br-artx],[data-br-ain]"); if (!t) return;
+  const t = e.target.closest("[data-br-tab],[data-br-reload],[data-br-day],[data-br-flip],[data-br-rg],[data-br-cg],[data-br-jump],[data-br-save],[data-br-del],[data-br-xlsx],[data-br-ppt],[data-br-all],[data-br-fg],[data-br-s],[data-br-open],[data-br-more],[data-br-gh],[data-br-card],[data-br-deep],[data-br-go],[data-br-pop],[data-br-cyc],[data-br-ptab],[data-br-blall],[data-br-sumx],[data-br-bs],[data-br-bm],[data-br-bsave],[data-br-art],[data-br-artx],[data-br-ain],[data-br-gu]"); if (!t) return;
   if (t.dataset.brArt) { br.art = t.dataset.brArt; render(); const b = document.querySelector(".br-av .box"); if (b) { b.scrollTop = 0; const c = b.querySelector("button[data-br-artx]"); if (c) c.focus(); } return; }
   if (t.hasAttribute("data-br-artx")) { if (t.classList.contains("br-av") && e.target.closest(".box")) return; br.art = null; render(); return; }
+  if (t.dataset.brGu) { const k = t.dataset.brGu, el = () => { const b = [...document.querySelectorAll("[data-br-gu]")].find((x) => x.dataset.brGu === k); return b && b.parentElement.querySelector(".us"); };
+    foldToggle(!!br.ghUse[k], el, () => { br.ghUse[k] = !br.ghUse[k]; render(); }); return; }
   if (t.dataset.brAin) { const u = t.dataset.brAin, card = () => { const b = [...document.querySelectorAll("[data-br-ain]")].find((x) => x.dataset.brAin === u); return b && b.closest(".br-rc").querySelector(".ra"); };
     foldToggle(!!br.artIn[u], card, () => { br.artIn[u] = !br.artIn[u]; render(); }); return; }
   if (t.dataset.brOpen) { const k = t.dataset.brOpen, el = () => { const b = [...document.querySelectorAll("[data-br-open]")].find((x) => x.dataset.brOpen === k); const c = b && b.closest(".br-rc, .br-row"); return c && c.querySelector(".rb, .b"); };
