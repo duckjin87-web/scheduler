@@ -2957,7 +2957,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-22 · 데일리 개편 반영 (카드뉴스 한 줄 · 깃허브 적용 예시)";
+const APP_VERSION = "2026-12-23 · 완료 일정 · 할 일을 지우지 않고 캘린더에 남김";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -3535,16 +3535,11 @@ const Store = (() => {
     updateTodo(id, patch) { const t = state.todos.find((x) => x.id === id); if (t) Object.assign(t, normalizeTodo({ ...t, ...patch })); emit(); },
     toggleTodo(id) { const t = state.todos.find((x) => x.id === id); if (t) { t.done = !t.done; t.doneAt = t.done ? Date.now() : null; } emit(); },
     toggleEvent(id) { const e = state.events.find((x) => x.id === id); if (e) { e.done = !e.done; e.doneAt = e.done ? Date.now() : null; } emit(); },
+    // 완료한 일정 · 할 일은 지우지 않음 → 캘린더에 완료(삭선) 상태로 계속 남김 (예전엔 완료 1주일 뒤 자동 삭제했음)
+    //  예전에 지우면서 남긴 통계용 기록(archive)만 개수를 제한함. 통계는 남아 있는 항목 + 그 기록을 함께 셈
     purgeOld() {
-      const cut = Date.now() - 7 * 86400000; let n = 0;
-      // 지우기 전에 통계용 기록(제목·분류·원래 날짜·지연일)만 남김
-      const arch = (list, kind) => list.forEach((x) => { if (!x.projectId && x.done && x.doneAt && x.doneAt < cut) { const r = statRecordOf(x, kind); if (r) { delete r.open; delete r.id; (state.archive = state.archive || []).push(r); } } });
-      arch(state.todos, "todo"); arch(state.events.filter((e) => !e.allDay), "event");
-      if (state.archive && state.archive.length > ST_ARCHIVE_MAX) state.archive = state.archive.slice(-ST_ARCHIVE_MAX);
-      // 프로젝트 단계는 진행률 계산에 필요하므로 자동 삭제하지 않음
-      const kt = state.todos.filter((t) => t.projectId || !(t.done && t.doneAt && t.doneAt < cut)); n += state.todos.length - kt.length; state.todos = kt;
-      const ke = state.events.filter((e) => e.projectId || !(e.done && e.doneAt && e.doneAt < cut)); n += state.events.length - ke.length; state.events = ke;
-      if (n) emit(); return n;
+      if (state.archive && state.archive.length > ST_ARCHIVE_MAX) { state.archive = state.archive.slice(-ST_ARCHIVE_MAX); emit(); }
+      return 0;
     },
     // 어제까지 처리 못한 미완료 항목을 오늘로 이월(같은 시간 유지, 원래 날짜 rolledFrom 기록 → D+N)
     autoCarry() {
@@ -6414,7 +6409,7 @@ function renderStats() {
     <div class="tt-kpi" title="끝난 일 중 원래 기한 안에 끝낸 비율 — 계획이 얼마나 현실적인지"><div class="k">계획 정확도</div><div class="v">${acc == null ? "—" : stPct(acc)}</div></div>
     <button type="button" class="tt-kpi st-kpi-btn ${stuckAll.length ? "bad" : ""}" data-st-stuck title="기간과 관계없이 지금 밀려 있는 전부 — 눌러서 목록 보기"><div class="k">지금 밀려 있는 것 ›</div><div class="v">${stuckAll.length}건</div><div class="st-kpi-sub">일반 ${stN("plain")} · 프로젝트 ${stN("proj")} · 출고 ${stN("order")}</div></button>
     <div class="tt-kpi ${ord.lateOrders ? "warn" : ""}"><div class="k">계획보다 밀린 출고 건</div><div class="v">${ord.lateOrders}/${ord.orders}</div></div></div>`;
-  if (recs.length < 10) h += `<div class="st-note">분석할 기록이 아직 ${recs.length}건입니다. 2~3주 쓰면서 끝난 일을 체크하면 패턴이 더 정확해집니다. (완료 후 1주일 지나 자동 정리되는 항목도 통계용 기록은 남겨 둡니다)</div>`;
+  if (recs.length < 10) h += `<div class="st-note">분석할 기록이 아직 ${recs.length}건입니다. 2~3주 쓰면서 끝난 일을 체크하면 패턴이 더 정확해집니다. (완료한 일정 · 할 일은 지우지 않고 캘린더에 완료 상태로 남깁니다)</div>`;
 
   // 제안
   h += `<section class="st-sec"><h3>개선 제안 <small>내 기록의 패턴 + 연구 근거 · 근거를 누르면 논문이 열립니다</small></h3>`;
@@ -8966,12 +8961,13 @@ function pinItemsHtml() {
     </div>`;
   }).join("") : `<div class="pin-empty">오늘 일정 없음</div>`;
 
-  // 완료 섹션 — 되돌리기(체크 해제) 가능, 1주일 지난 항목은 자동 삭제됨
+  // 완료 섹션 — 되돌리기(체크 해제) 가능. 최근 7일 안에 완료한 것만 (그 전 것도 캘린더 · 할 일 '완료'에는 그대로 남음)
+  const doneCut = Date.now() - 7 * 86400000, recentDone = (x) => x.done && (x.doneAt || 0) >= doneCut;
   const doneItems = [
-    ...Store.state.todos.filter((t) => t.done).map((t) => ({ kind: "todo", id: t.id, title: t.title, pri: t.priority, cat: t.cat, at: t.doneAt || 0 })),
-    ...Store.state.events.filter((e) => e.done).map((e) => ({ kind: "event", id: e.id, title: e.title, pri: e.priority, cat: e.cat, at: e.doneAt || 0 })),
+    ...Store.state.todos.filter(recentDone).map((t) => ({ kind: "todo", id: t.id, title: t.title, pri: t.priority, cat: t.cat, at: t.doneAt || 0 })),
+    ...Store.state.events.filter(recentDone).map((e) => ({ kind: "event", id: e.id, title: e.title, pri: e.priority, cat: e.cat, at: e.doneAt || 0 })),
   ].sort((a, b) => b.at - a.at);
-  h += `<div class="pin-divider pin-fold" data-pin-donetoggle style="cursor:pointer">완료 · ${doneItems.length} ${pinState.doneOpen ? "▲" : "▼"}</div>`;
+  h += `<div class="pin-divider pin-fold" data-pin-donetoggle style="cursor:pointer" title="최근 7일 안에 완료한 항목">완료 · ${doneItems.length} ${pinState.doneOpen ? "▲" : "▼"}</div>`;
   if (pinState.doneOpen) {
     h += doneItems.length ? doneItems.map((d) => `
       <div class="pin-todo done k-${d.kind === "todo" ? "todo" : "ev"} ${d.cat} pri-${d.pri}" data-k="${d.kind === "todo" ? "t" : "e"}:${d.id}" title="${esc(d.title)} — 완료 · 체크 해제 시 복원">
@@ -9712,10 +9708,10 @@ function wireGlobal() {
   loadPrefs(); applyPrefs();                           // 위젯 설정(테마/투명도/대비/세부 글자/알림)
   Store.subscribe(render); Store.load();
   snapDaily();                                        // 이 기기 자동 백업: 하루 한 번, 이월·정리 전에
-  Store.purgeOld();                                   // 완료 후 1주일 지난 항목 자동 삭제
+  Store.purgeOld();                                   // 통계용 예전 기록 개수만 정리 (완료 항목은 지우지 않음)
   Store.autoCarry();                                  // 어제까지 미완료 항목을 오늘로 이월(D+N)
   Store.ttAutoShift();                                // 타임테이블: 체크 안 된 지난 공정을 지난 일수만큼 밀기
-  setInterval(() => Store.purgeOld(), 60 * 60 * 1000); // 1시간마다 정리
+  setInterval(() => Store.purgeOld(), 60 * 60 * 1000); // 1시간마다 (통계용 기록 개수만)
   wireGlobal(); wirePin();
   render();
   syncInit();                                         // 클라우드 동기화 (로그인돼 있으면 서버와 맞춤)
