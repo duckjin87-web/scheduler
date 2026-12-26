@@ -706,12 +706,12 @@
   .br-ghp .cau{margin:10px 0 0;font-size:11.5px;color:var(--text-soft);}
   .br-gh2 .gx{display:block;padding:4px 0 0;font-size:12.5px;} .br-gh2 .us{display:block;margin-top:2px;}
   /* 브리핑 색 · 모양 (원본 개편): 남색 · 하늘색, 흰 카드 · 부드러운 그림자 · 알약 태그, 제목은 고딕 */
-  :is(.br-d2,.br-i2){--work:#11567F;--work-soft:#E4F3FB;--bacc:#249EDC;--surface:#FFFFFF;--border:#DDE4EB;--bcov:#0B2540;--bcovn:#75CDD7;--bcovi:#EAF2F8;
+  :is(.br-d2,.br-i2){--bbg:#F3F6F9;--work:#11567F;--work-soft:#E4F3FB;--bacc:#249EDC;--surface:#FFFFFF;--border:#DDE4EB;--bcov:#0B2540;--bcovn:#75CDD7;--bcovi:#EAF2F8;
     --brs:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
     --bsh:0 0 1.5px rgba(12,27,43,.16),0 10px 8px -7px rgba(12,27,43,.06),0 1px 2px rgba(12,27,43,.06);
     --bf1:#B23D72;--bf2:#1371AD;--bf3:#A35400;--bf4:#5E43A0;--bf5:#0D7366;}
-  :root[data-theme="dark"] :is(.br-d2,.br-i2){--work:#6FC8EE;--work-soft:#132C40;--bacc:#29B5E8;--surface:#101A28;--border:#22303F;--bcov:#0E2236;--bsh:0 0 0 1px rgba(255,255,255,.04);--bf1:#F08DB8;--bf2:#6FC8EE;--bf3:#FFB366;--bf4:#B9A2EE;--bf5:#5FD0BF;}
-  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) :is(.br-d2,.br-i2){--work:#6FC8EE;--work-soft:#132C40;--bacc:#29B5E8;--surface:#101A28;--border:#22303F;--bcov:#0E2236;--bsh:0 0 0 1px rgba(255,255,255,.04);--bf1:#F08DB8;--bf2:#6FC8EE;--bf3:#FFB366;--bf4:#B9A2EE;--bf5:#5FD0BF;} }
+  :root[data-theme="dark"] :is(.br-d2,.br-i2){--bbg:#0A111C;--work:#6FC8EE;--work-soft:#132C40;--bacc:#29B5E8;--surface:#101A28;--border:#22303F;--bcov:#0E2236;--bsh:0 0 0 1px rgba(255,255,255,.04);--bf1:#F08DB8;--bf2:#6FC8EE;--bf3:#FFB366;--bf4:#B9A2EE;--bf5:#5FD0BF;}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) :is(.br-d2,.br-i2){--bbg:#0A111C;--work:#6FC8EE;--work-soft:#132C40;--bacc:#29B5E8;--surface:#101A28;--border:#22303F;--bcov:#0E2236;--bsh:0 0 0 1px rgba(255,255,255,.04);--bf1:#F08DB8;--bf2:#6FC8EE;--bf3:#FFB366;--bf4:#B9A2EE;--bf5:#5FD0BF;} }
   :is(.br-d2,.br-i2) :is(.br-mast2 h2,.br-hl,.br-sh h3,.br-rc .rt,.br-cd h4,.br-deep h4,.br-pc h3,.br-ghp .gt){font-family:var(--brs);font-weight:800;letter-spacing:-.035em;}
   .br-d2 .br-mast2 h2{display:flex;align-items:center;gap:9px;} .br-d2 .br-mast2 h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--bacc);flex:none;}
   .br-i2 .br-kick2 b{display:inline-flex;align-items:center;gap:7px;} .br-i2 .br-kick2 b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--bacc);}
@@ -750,6 +750,17 @@
   .br-cand{margin-top:22px !important;} .br-cand ul{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--border);background:var(--surface);}
   .br-cand li{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14.5px;line-height:1.55;} .br-cand li:last-child{border-bottom:0;}
   .br-cand .m{display:block;font-size:12px;font-weight:800;color:var(--work);} .br-cand b{display:block;} .br-cand .cw{display:block;font-size:13px;color:var(--text-soft);margin-top:2px;}
+  .br-scene{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0 0;}
+  @container (min-width:520px){ .br-scene{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} }
+  .br-scene div{padding:11px 13px;border-radius:8px;background:var(--bbg,var(--surface-2));font-size:14.5px;line-height:1.65;}
+  .br-scene b{display:block;font-size:12px;font-weight:800;margin-bottom:2px;} .br-scene .now b{color:var(--urgent);} .br-scene .aft b{color:var(--done);}
+  .br-doh{display:block;margin-top:12px;font-size:12px;font-weight:800;color:var(--text-soft);}
+  .br-doit{margin:2px 0 0;padding:0;list-style:none;counter-reset:d;}
+  .br-doit li{counter-increment:d;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:5px 0;font-size:14.5px;line-height:1.55;}
+  .br-doit li::before{content:counter(d);font:700 11.5px/18px ui-monospace,Consolas,monospace;color:var(--work);border:1px solid var(--bacc,var(--work));border-radius:50%;width:20px;height:20px;text-align:center;margin-top:1px;}
+  .br-why{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--text-soft);} .br-why b{color:var(--text);}
+  .br-terms{margin:8px 0 0;font-size:13px;color:var(--text-soft);line-height:1.6;} .br-terms dt{font-weight:800;color:var(--text);margin-top:4px;} .br-terms dd{margin:0;}
+  .br-pb .otitle{margin:4px 0 8px;font-size:13px;color:var(--text-soft);}
   /* 개선 리포트 v2 */
   .br-kick2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--border);padding-bottom:8px;}
   .br-kick2 b{font-size:14px;} .br-kick2 .br-mono{font-size:12px;color:var(--text-soft);}
@@ -3002,7 +3013,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-25 · 브리핑 색 · 배치 개편 반영 (남색 · 흰 카드 · 주요 결과 · 사례 하이라이트)";
+const APP_VERSION = "2026-12-26 · 업무 개선 리포트 현업 요약 반영";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -5950,6 +5961,20 @@ function brEvSum(p) {
   const strong = BR_STRONG.filter((k) => c[k]), rest = keys.filter((k) => !BR_STRONG.includes(k)).map((k) => `${brEvL(k)} ${c[k]}`);
   return `<p class="evs">근거 · ${strong.length ? `<b>${strong.map((k) => `${k} ${c[k]}`).join(" · ")}</b>` : `<span class="wk">실측·논문 없음</span>`}${rest.length ? " · " + rest.join(" · ") : ""}</p>`;
 }
+// 보고서 번호를 현업 말로: 라이브러리 A-19 → 참고 사례 19, B → 참고 방법, 괄호 속 번호 목록은 지움 (원본과 같은 규칙)
+const brDc = (t) => String(t ?? "").replace(/라이브러리\s*A-(\d+)/g, "참고 사례 $1").replace(/라이브러리\s*B-(\d+)/g, "참고 방법 $1")
+  .replace(/\s*\((?:근거:\s*)?(?:[AB]-\d+[\s,·]*)+\)/g, "").replace(/\b([AB])-(\d+)\b/g, (m, a, n) => (a === "A" ? "참고 사례 " : "참고 방법 ") + n);
+// 현업 요약(plain): 한 줄 → 지금은/바꾸면 → 이번 주 할 일 → 왜 해볼 만한가 → 용어. 없으면 예전처럼 제목 · 효과 · 근거 · 목표
+function brPlainHtml(p, tag = "h3") {
+  const q = p.plain || {}, k0 = (p.kpi || [])[0];
+  if (!q.one) return `<${tag}>${esc(brDc(p.title))}</${tag}><p class="eff">${esc(brDc(p.effect || ""))}</p>${brEvSum(p)}${k0 ? `<p class="goal">목표 · ${esc(k0.name)} <b>${esc(brDc(k0.target || ""))}</b></p>` : ""}`;
+  const terms = (q.terms || []).filter((x) => x && x.t);
+  return `<${tag}>${esc(q.one)}</${tag}>
+    ${q.now || q.after ? `<div class="br-scene">${q.now ? `<div class="now"><b>지금은</b>${esc(q.now)}</div>` : ""}${q.after ? `<div class="aft"><b>바꾸면</b>${esc(q.after)}</div>` : ""}</div>` : ""}
+    ${(q.do || []).length ? `<span class="br-doh">이번 주 할 일</span><ol class="br-doit">${q.do.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    ${q.why ? `<p class="br-why"><b>왜 해볼 만한가</b> · ${esc(q.why)}${q.ev ? ` <span class="ev ${BR_STRONG.includes(q.ev) ? "s" : ""}">${esc(brEvL(q.ev))}</span>` : ""}</p>` : ""}
+    ${terms.length ? `<dl class="br-terms">${terms.map((x) => `<dt>${esc(x.t)}</dt><dd>${esc(x.d || "")}</dd>`).join("")}</dl>` : ""}`;
+}
 const brEffS = (t) => { const m = String(t || "").match(/(\d+)\s*주/); return m ? m[1] + "주" : ""; };
 function brImproveHtml(D) {
   const I = D.issue || {}, PS = brOrder(D), r = I.range || {}, st = I.stats || {}, AR = { 생산관리: "pm", 외주관리: "om" };
@@ -5960,7 +5985,7 @@ function brImproveHtml(D) {
   let act = 0;
   const todo = PS.map((p, k) => { const key = (I.date || "") + ":" + p.id, v = brStatus[key] || "", lab = (BR_STATES.find((x) => x[0] === v) || BR_STATES[0])[1]; if (v === "doing" || v === "done") act++;
     const sw = br.cycJust === key ? " swap" : "";
-    return `<div class="td"><span><span class="l ${AR[p.area] || ""}">${String(k + 1).padStart(2, "0")} ${esc(String(p.area || "").replace("관리", ""))}${brEffS(p.effort) ? ` · ${brEffS(p.effort)}` : ""}</span><a href="#" data-br-jump="${esc(p.id)}">${esc(p.first || p.title)}</a></span><button type="button" class="cy ${esc(v)}${sw}" data-br-cyc="${esc(key)}" aria-label="${esc(p.title)} 진행 상태: ${lab}, 눌러서 바꾸기">${lab}</button></div>`; }).join("");
+    return `<div class="td"><span><span class="l ${AR[p.area] || ""}">${String(k + 1).padStart(2, "0")} ${esc(String(p.area || "").replace("관리", ""))}${brEffS(p.effort) ? ` · ${brEffS(p.effort)}` : ""}</span><a href="#" data-br-jump="${esc(p.id)}">${esc(brDc(p.first || p.title))}</a></span><button type="button" class="cy ${esc(v)}${sw}" data-br-cyc="${esc(key)}" aria-label="${esc(p.title)} 진행 상태: ${lab}, 눌러서 바꾸기">${lab}</button></div>`; }).join("");
   // 막힘 기록 (최근 4주 단계별 횟수)
   const since = Date.now() - 28 * 864e5, BK = (Store.state.briefBlocks || []).filter((x) => +new Date(x.at) >= since), bc = {};
   BK.forEach((x) => { bc[x.stage] = (bc[x.stage] || 0) + 1; });
@@ -5974,23 +5999,23 @@ function brImproveHtml(D) {
     ${BL.map(([k, v]) => `<div class="sig"><span>${esc(k)}</span><span class="b"><i style="width:${(v / bmx) * 100}%"></i></span><span class="c">${v}</span></div>`).join("")}</div>`;
   const Ln = (D.learn || []).slice(0, 8), mx = Math.max(1, ...Ln.map((x) => x.n || 1)), A = D.archive || [], B = D.backlog || [];
   const tab = br.ptab === "arc" ? "arc" : "bl";
-  const bl = B.slice(0, br.blAll ? 30 : 6).map((b) => `<div class="bk"><div><b>${esc(b.theme)}</b><div class="m">${esc(b.stage || "")} · 신호 ${esc(b.n || 1)}회${b.ev ? ` · 가장 강한 근거 ${esc(brEvL(b.ev))}` : ""}${b.last ? ` · 최근 ${esc(b.last)}` : ""}</div>${b.note ? `<div class="m">${esc(b.note)}</div>` : ""}</div><span class="s ${/채택|준비됨/.test(b.status || "") ? "on" : ""}">${esc(b.status || "후보")}</span></div>`).join("");
+  const bl = B.slice(0, br.blAll ? 30 : 6).map((b) => `<div class="bk"><div><b>${esc(b.theme)}</b><div class="m">${esc(b.stage || "")} · 신호 ${esc(b.n || 1)}회${b.ev ? ` · 가장 강한 근거 ${esc(brEvL(b.ev))}` : ""}${b.last ? ` · 최근 ${esc(b.last)}` : ""}</div>${b.note ? `<div class="m">${esc(brDc(b.note))}</div>` : ""}</div><span class="s ${/채택|준비됨/.test(b.status || "") ? "on" : ""}">${esc(b.status || "후보")}</span></div>`).join("");
   return `<article class="br-paper br-i2">
     <div class="br-kick2"><b>업무 개선 리포트</b><span class="br-mono">${esc(kno)}</span></div>
     <h2 class="br-hl">${esc(I.headline || "업무 개선 리포트")}</h2>
-    ${I.summary ? `<p class="br-sum2 ${br.sumOpen ? "open" : ""}">${esc(I.summary)}</p>${String(I.summary).length >= 90 ? `<button type="button" class="br-lnk" data-br-sumx aria-expanded="${!!br.sumOpen}">${br.sumOpen ? "접기 ▴" : `왜 이 ${PS.length}개인가 ▾`}</button>` : ""}` : ""}
+    ${I.summary ? `<p class="br-sum2 ${br.sumOpen ? "open" : ""}">${esc(brDc(I.summary))}</p>${String(I.summary).length >= 90 ? `<button type="button" class="br-lnk" data-br-sumx aria-expanded="${!!br.sumOpen}">${br.sumOpen ? "접기 ▴" : `왜 이 ${PS.length}개인가 ▾`}</button>` : ""}` : ""}
     <div class="br-lay3">
       <div class="a-todo br-box"><div class="br-sh2"><h3>이번 주 할 일</h3><span class="br-mono">${PS.length ? `${act}/${PS.length} 진행` : ""}</span></div>${todo || `<p class="muted">이번 호 할 일이 없습니다.</p>`}</div>
       <div class="a-props">
         <div class="br-pcs">${PS.map((p, k) => brCardHtml(p, k + 1, I)).join("") || `<p class="muted">이번 호 개선안이 없습니다. 근거가 충분한 주제가 없어서 다음 후보로 남겼습니다.</p>`}</div>
-        ${(D.candidates || []).length ? `<section class="br-cand"><div class="br-sh2"><h3>다음 후보</h3><span>근거가 더 쌓이면 개선안으로</span></div><ul>${D.candidates.map((c) => `<li><span class="m">${esc(c.area || "")}</span><b>${esc(c.title || "")}</b>${c.why ? `<span class="cw">${esc(c.why)}</span>` : ""}${c.need ? `<span class="cw">필요한 것 · ${esc(c.need)}</span>` : ""}</li>`).join("")}</ul></section>` : ""}
+        ${(D.candidates || []).length ? `<section class="br-cand"><div class="br-sh2"><h3>다음 후보</h3><span>근거가 더 쌓이면 개선안으로</span></div><ul>${D.candidates.map((c) => `<li><span class="m">${esc(c.area || "")}</span><b>${esc(c.title || "")}</b>${c.why ? `<span class="cw">${esc(brDc(c.why))}</span>` : ""}${c.need ? `<span class="cw">필요한 것 · ${esc(c.need)}</span>` : ""}</li>`).join("")}</ul></section>` : ""}
         ${B.length || A.length ? `<section class="br-tabs2"><div class="tb">${B.length ? `<button type="button" data-br-ptab="bl" class="${tab === "bl" ? "on" : ""}">다음 후보 <small>${B.length}</small></button>` : ""}${A.length ? `<button type="button" data-br-ptab="arc" class="${tab === "arc" || !B.length ? "on" : ""}">지난 호 <small>${A.length}</small></button>` : ""}<span>근거가 더 쌓이면 개선안으로</span></div>
           ${tab === "bl" && B.length ? `<div class="br-bl">${bl}${B.length > 6 ? `<button type="button" class="br-lnk" data-br-blall>${br.blAll ? "접기 ▴" : `${Math.min(30, B.length) - 6}개 더 보기 ▾`}</button>` : ""}</div>`
             : `<div class="br-acc">${A.map((a) => `<details><summary>${brMD(a.date)} ${esc(a.no || "")}<small>${esc(a.takeaway || "")}</small></summary><ol>${(a.titles || a.top || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol></details>`).join("")}</div>`}</section>` : ""}
         ${brSavedHtml()}
       </div>
       <div class="a-side">
-        ${Ln.length ? `<div class="br-acc2"><div class="br-sh2"><h3>누적 신호</h3><span>쌓인 횟수</span></div>${Ln.map((x) => `<div class="sig" title="${esc(x.note || "")}"><span>${esc(x.t)}</span><span class="b"><i style="width:${((x.n || 1) / mx) * 100}%"></i></span><span class="c">${esc(x.n || 1)}</span></div>`).join("")}</div>` : ""}
+        ${Ln.length ? `<div class="br-acc2"><div class="br-sh2"><h3>누적 신호</h3><span>쌓인 횟수</span></div>${Ln.map((x) => `<div class="sig" title="${esc(brDc(x.note || ""))}"><span>${esc(x.t)}</span><span class="b"><i style="width:${((x.n || 1) / mx) * 100}%"></i></span><span class="c">${esc(x.n || 1)}</span></div>`).join("")}</div>` : ""}
       </div>
     </div>
     <p class="br-note">근거 소식은 평일 데일리 뉴스에서 가져옵니다. 화면 예시의 업체·제품·값은 가상입니다.</p></article>`;
@@ -6000,9 +6025,9 @@ function brCardHtml(p, n, I) {
   const AR = { 생산관리: "pm", 외주관리: "om" }, sid = (I.date || "") + ":" + p.id, saved = (Store.state.briefSaved || []).some((x) => x.id === sid), op = !!(br.pOpen || {})[p.id], k0 = (p.kpi || [])[0];
   return `<article class="br-pc ${op ? "open" : ""}" id="br-p-${esc(p.id)}">
     <div class="am"><span class="no">${String(n).padStart(2, "0")}</span><span class="ar ${AR[p.area] || ""}">${esc(p.area || "")}</span>${p.effort ? `<span>${esc(p.effort)}</span>` : ""}</div>
-    <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${brEvSum(p)}${k0 ? `<p class="goal">목표 · ${esc(k0.name)} <b>${esc(k0.target || "")}</b></p>` : ""}
+    ${brPlainHtml(p)}
     ${op ? brPropBody(p, I) : ""}
-    <div class="br-act"><button type="button" class="br-lnk" data-br-pop="${esc(p.id)}" aria-expanded="${op}">${op ? "접기 ▴" : "펼치기 ▾"}</button><span class="br-sp"></span><button type="button" class="br-ab ${saved ? "on" : ""} ${br.popSave === p.id ? "pop" : ""}" data-br-save="${esc(p.id)}" ${saved ? "disabled" : ""}><span class="st">${saved ? "★" : "☆"}</span> ${saved ? "저장됨" : "저장"}</button><button type="button" class="br-ab" data-br-xlsx="${esc(p.id)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc(p.id)}">PPT</button></div>
+    <div class="br-act"><button type="button" class="br-lnk" data-br-pop="${esc(p.id)}" aria-expanded="${op}">${op ? "자세히 접기 ▴" : "자세히 — 근거 · 절차 · 흐름도 · 효과 측정 ▾"}</button><span class="br-sp"></span><button type="button" class="br-ab ${saved ? "on" : ""} ${br.popSave === p.id ? "pop" : ""}" data-br-save="${esc(p.id)}" ${saved ? "disabled" : ""}><span class="st">${saved ? "★" : "☆"}</span> ${saved ? "저장됨" : "저장"}</button><button type="button" class="br-ab" data-br-xlsx="${esc(p.id)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc(p.id)}">PPT</button></div>
   </article>`;
 }
 function brFlowHtml(steps) {
@@ -6011,22 +6036,23 @@ function brFlowHtml(steps) {
 }
 function brPropBody(p, I, opt = {}) {
   const e = p.evidence || {}, dr = p.direction || {}, steps = (p.arch && p.arch.steps) || [], key = (I.date || "") + ":" + p.id, v = brStatus[key] || "";
-  const kpi = `<ul class="br-kpi">${(p.kpi || []).map((k2) => `<li><b>${esc(k2.name)}</b><span>${esc(k2.how || "")}</span><span>지금 ${esc(k2.now || "-")} → 목표 <em>${esc(k2.target || "")}</em></span></li>`).join("")}</ul>`;
+  const kpi = `<ul class="br-kpi">${(p.kpi || []).map((k2) => `<li><b>${esc(k2.name)}</b><span>${esc(k2.how || "")}</span><span>지금 ${esc(k2.now || "-")} → 목표 <em>${esc(brDc(k2.target || ""))}</em></span></li>`).join("")}</ul>`;
   return `<div class="br-pb">
+    ${p.plain && p.plain.one ? `<p class="otitle">정식 제목 · ${esc(brDc(p.title))}</p>` : ""}
     ${p.where ? `<p class="where">업무 단계 · ${esc(p.where)}</p>` : ""}
     <h4><span>1</span>근거</h4>
-    <div class="two"><div><p class="lab">이번 기간 소식</p><ul class="evl">${(e.recent || []).map((x) => `<li><span class="m">${esc(x.date || "")} · ${esc(x.src || "")}</span><span class="tt">${brA(x.url, esc(x.title))}</span><span class="pt">${esc(x.point || "")}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div>
-      <div><p class="lab">누적 근거</p><ul class="evl">${(e.cumulative || []).map((x) => `<li><span class="tt">${esc(x.t)}</span><span class="m">${esc(x.from || "")}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div></div>
+    <div class="two"><div><p class="lab">이번 기간 소식</p><ul class="evl">${(e.recent || []).map((x) => `<li><span class="m">${esc(x.date || "")} · ${esc(x.src || "")}</span><span class="tt">${brA(x.url, esc(x.title))}</span><span class="pt">${esc(brDc(x.point || ""))}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div>
+      <div><p class="lab">누적 근거</p><ul class="evl">${(e.cumulative || []).map((x) => `<li><span class="tt">${esc(brDc(x.t))}</span><span class="m">${esc(brDc(x.from || ""))}</span></li>`).join("") || `<li class="muted">없음</li>`}</ul></div></div>
     ${(p.tools || []).length ? `<div class="oss"><p class="lab">써볼 오픈소스 · 깃허브 급상승에서</p><ul class="evl">${p.tools.map((t) => `<li><span class="tt">${brA(t.url, esc(t.repo), "rp")}</span><span class="pt">${esc(t.why || "")}</span>${t.caution ? `<span class="m">주의 · ${esc(t.caution)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
     <h4><span>2</span>방향</h4>
-    <div class="ps"><div class="now"><p class="lab">지금 문제</p><p>${esc(dr.problem || "")}</p></div><div class="goal"><p class="lab">바뀐 뒤 모습</p><p>${esc(dr.goal || "")}</p></div></div>
-    ${(dr.principles || []).length ? `<div class="pr">${dr.principles.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+    <div class="ps"><div class="now"><p class="lab">지금 문제</p><p>${esc(brDc(dr.problem || ""))}</p></div><div class="goal"><p class="lab">바뀐 뒤 모습</p><p>${esc(brDc(dr.goal || ""))}</p></div></div>
+    ${(dr.principles || []).length ? `<div class="pr">${dr.principles.map((x) => `<span>${esc(brDc(x))}</span>`).join("")}</div>` : ""}
     <h4><span>3</span>변경 절차</h4>
-    <div class="br-scroll"><table class="proc"><thead><tr><th></th><th>단계</th><th>할 일</th><th>시스템</th><th>담당</th><th>시점</th></tr></thead><tbody>${(p.procedure || []).map((s2, k) => `<tr><td class="sn">${k + 1}</td><td class="stp">${esc(s2.step)}</td><td>${esc(s2.what)}<span class="ck">완료 기준 · ${esc(s2.check || "")}${s2.out ? ` · 산출물 ${esc(s2.out)}` : ""}</span></td><td>${esc(s2.sys || "")}</td><td>${esc(s2.who || "")}</td><td>${esc(s2.when || "")}</td></tr>`).join("")}</tbody></table></div>
+    <div class="br-scroll"><table class="proc"><thead><tr><th></th><th>단계</th><th>할 일</th><th>시스템</th><th>담당</th><th>시점</th></tr></thead><tbody>${(p.procedure || []).map((s2, k) => `<tr><td class="sn">${k + 1}</td><td class="stp">${esc(s2.step)}</td><td>${esc(brDc(s2.what))}<span class="ck">완료 기준 · ${esc(brDc(s2.check || ""))}${s2.out ? ` · 산출물 ${esc(s2.out)}` : ""}</span></td><td>${esc(s2.sys || "")}</td><td>${esc(s2.who || "")}</td><td>${esc(s2.when || "")}</td></tr>`).join("")}</tbody></table></div>
     <div class="two fk"><div><h4><span>4</span>업무예상 프로세스</h4>${steps.length ? brFlowHtml(steps) : `<p class="muted">없음</p>`}</div><div><h4><span>5</span>효과 측정</h4>${kpi}</div></div>
     ${p.mock && p.mock.rows ? `<div class="mock"><p class="lab">화면 예시 · ${esc(p.mock.path || p.mock.title || "")}</p><div class="br-scroll"><table><thead><tr>${(p.mock.cols || []).map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${p.mock.rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>` : ""}
-    ${(p.risks || []).length ? `<h4><span>6</span>주의할 점</h4><ul class="risk">${p.risks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-    <div class="go"><div><b>이번 주 첫 단계</b>${esc(p.first || "")}</div>${opt.saved ? `<select data-br-st="${esc(key)}" aria-label="진행 상태">${BR_STATES.map(([k2, l]) => `<option value="${k2}" ${v === k2 ? "selected" : ""}>${l}</option>`).join("")}</select>` : `<small>상태는 '이번 주 할 일'에서</small>`}</div>
+    ${(p.risks || []).length ? `<h4><span>6</span>주의할 점</h4><ul class="risk">${p.risks.map((x) => `<li>${esc(brDc(x))}</li>`).join("")}</ul>` : ""}
+    <div class="go"><div><b>이번 주 첫 단계</b>${esc(brDc(p.first || ""))}</div>${opt.saved ? `<select data-br-st="${esc(key)}" aria-label="진행 상태">${BR_STATES.map(([k2, l]) => `<option value="${k2}" ${v === k2 ? "selected" : ""}>${l}</option>`).join("")}</select>` : `<small>상태는 '이번 주 할 일'에서</small>`}</div>
   </div>`;
 }
 // 저장한 개선안 (원본 그대로 전체 펼침)
@@ -6035,7 +6061,7 @@ function brPropHtml(p, n, I, opt = {}) {
   return `<article class="br-prop" id="br-s-${esc(p.id)}">
     <div class="am"><span class="no">★</span><span class="ar ${AR[p.area] || ""}">${esc(p.area || "")}</span><span>${esc(p.effort || "")}</span></div>
     <div class="br-act"><button type="button" class="br-ab" data-br-del="${esc(sid)}">저장 삭제</button><button type="button" class="br-ab" data-br-xlsx="${esc("s:" + sid)}">엑셀</button><button type="button" class="br-ab" data-br-ppt="${esc("s:" + sid)}">PPT</button></div>
-    <h3>${esc(p.title)}</h3><p class="eff">${esc(p.effect || "")}</p>${brEvSum(p)}
+    ${brPlainHtml(p)}
     ${brPropBody(p, I, { saved: true })}
   </article>`;
 }
@@ -6261,6 +6287,10 @@ function brXlsx(list) {
     full(`업무 개선 리포트 · ${meta.no || meta.date || ""} · ${p.area || ""} · ${"★".repeat(p.imp || 1)}${"☆".repeat(3 - Math.min(3, p.imp || 1))} · ${p.effort || ""}`, 5);
     if (p.effect) full(`효과: ${p.effect}`, 5);
     if (p.where) full(`업무 단계: ${p.where}`, 5);
+    const q = p.plain || {};
+    if (q.one) { sec("현업 요약"); row(["한 줄", q.one], 1); if (q.now) row(["지금은", q.now], 1); if (q.after) row(["바꾸면", q.after], 1);
+      (q.do || []).forEach((x, i) => row([i ? "" : "이번 주 할 일", `${i + 1}. ${x}`], 1)); if (q.why) row(["왜 해볼 만한가", q.why + (q.ev ? ` (${brEvL(q.ev)})` : "")], 1);
+      (q.terms || []).filter((x) => x && x.t).forEach((x, i) => row([i ? "" : "용어", `${x.t} — ${x.d || ""}`], 1)); }
     sec("1. 근거");
     head(["구분", "날짜", "출처", "제목", "근거가 되는 이유", "링크", "", ""]);
     (e.recent || []).forEach((x) => row(["이번 기간 소식", x.date, x.src, x.title, x.point, x.url]));
@@ -6323,6 +6353,13 @@ function brPptx(list) {
       box(L, 3.25, Wd, 1.0, { t: p.effect || "", sz: 17 }),
       ...(p.where ? [box(L, 4.25, Wd, 0.6, { runs: [{ t: "업무 단계  ", b: true, c: C.sub }, { t: p.where, c: C.sub }], sz: 13 })] : []),
       ...(p.first ? [box(L, 5.15, Wd, 1.55, [{ t: "이번 주 첫 단계", sz: 12, b: true, c: C.sub }, { t: p.first, sz: 15, sp: 4 }], { fill: C.tint, pad: 0.18 })] : [])]);
+    // 1-1) 현업 요약 (원본의 쉬운 말 요약)
+    const q = p.plain || {};
+    if (q.one) slide([...top(meta, "현업 요약", p.title), box(L, 1.45, Wd, 0.7, { t: q.one, sz: 22, b: true }),
+      box(L, 2.25, 5.95, 1.9, [{ t: "지금은", sz: 12, b: true, c: C.bad }, { t: q.now || "", sz: 13, sp: 4 }], { line: C.line, pad: 0.15 }),
+      box(L + 6.15, 2.25, 5.95, 1.9, [{ t: "바꾸면", sz: 12, b: true, c: C.ok }, { t: q.after || "", sz: 13, sp: 4 }], { line: C.line, pad: 0.15 }),
+      box(L, 4.3, Wd, 1.45, [{ t: "이번 주 할 일", sz: 12, b: true, c: C.sub }, ...(q.do || []).map((x, i) => ({ t: `${i + 1}. ${x}`, sz: 13, sp: 3 }))]),
+      ...(q.why ? [box(L, 5.85, Wd, 1.1, [{ runs: [{ t: "왜 해볼 만한가  ", b: true, c: C.work }, { t: q.why + (q.ev ? `  (${brEvL(q.ev)})` : "") }], sz: 12 }], { fill: C.tint, pad: 0.14 })] : [])]);
     // 2) 근거
     const rec = (e.recent || []).flatMap((x) => [{ runs: [{ t: `${x.date || ""} · ${x.src || ""}  `, c: C.sub, sz: 11 }, { t: x.title || "", b: true }], sz: 13, sp: 8 }, { t: x.point || "", sz: 12, c: C.ink }]);
     const cum = (e.cumulative || []).flatMap((x) => [{ t: x.t || "", sz: 13, b: true, sp: 8 }, { t: x.from || "", sz: 11, c: C.sub }]);
