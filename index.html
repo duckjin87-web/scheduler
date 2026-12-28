@@ -1973,14 +1973,16 @@
   .pin-wl .lb b{font-size:10px;background:var(--work);color:#fff;border-radius:999px;padding:0 5px;margin-left:2px;} .pin-wl .lb b:empty{display:none;}
   .pin-wl button[data-pwl-tm]{flex:none;width:17px;height:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;font-size:13px;line-height:1;padding:0;cursor:pointer;}
   .pin-wl .tm{flex:none;font-family:ui-monospace,Consolas,monospace;font-size:12px;min-width:36px;text-align:center;cursor:pointer;} .pin-wl .tm.man{color:var(--high);}
-  .pin-wl .sy{flex:1 1 0;min-width:0;height:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;font-size:11.5px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
+  .pin-wl select{min-width:0;height:25px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;font-size:11.5px;padding:0 2px;text-overflow:ellipsis;cursor:pointer;}
+  .pin-wl .r1 select{flex:2 1 0;} .pin-wl .r1 select[id$="-wl-fq"]{flex:0 0 54px;}
+  .pin-wl .rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;} .pin-wl .rs select{width:100%;}
+  .pin-wl .rs select.on{border-color:var(--work);font-weight:700;} .pin-wl select:is(.ug,.bad){border-color:var(--urgent);color:var(--urgent);font-weight:700;}
   .pin-wl .r2 input{flex:1;min-width:0;height:28px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:6px;font-size:12px;padding:0 8px;outline:none;}
   .pin-wl .r2 input:focus{border-color:var(--work);}
   .pin-wl{flex:none;}
   .pin-wl .wlx{gap:6px;flex:none;max-height:min(330px,calc(100vh - 120px));overflow-y:auto;} .pin-wl .wlx-r{grid-template-columns:minmax(0,1fr);gap:3px;} .pin-wl .wlx-l{font-size:10.5px;padding:0;}
-  .pin-wl .wlx-g{gap:3px;flex-wrap:wrap;overflow:visible;} .pin-wl .wlx-c{min-height:24px;padding:0 6px;font-size:11.5px;border-radius:5px;} .pin-wl .wlx-fq button{min-height:24px;padding:0 6px;font-size:11.5px;}
-  .pin-wl .wlx:not(.open) .pre .wlx-l,.pin-wl .sys .wlx-l{display:none;}
-  .pin-wl .wlx-r textarea,.pin-wl .wlx-r input{font-size:12px;min-height:26px;padding:4px 7px;} .pin-wl .wlx-ug{padding:7px 8px;gap:6px;} .pin-wl .wlx-mm{padding:6px 8px;font-size:12px;} .pin-wl .wlx-save{min-height:28px;font-size:12px;}
+  .pin-wl .wlx-g{gap:3px;flex-wrap:wrap;overflow:visible;} .pin-wl .wlx-c{min-height:24px;padding:0 6px;font-size:11.5px;border-radius:5px;}
+  .pin-wl .wlx-r textarea,.pin-wl .wlx-r input{font-size:12px;min-height:26px;padding:4px 7px;} .pin-wl .wlx-mm{padding:6px 8px;font-size:12px;}
   .pin-wl .r2 button{flex:none;height:28px;border:none;background:var(--work);color:#fff;border-radius:6px;font-size:11.5px;font-weight:700;padding:0 10px;cursor:pointer;}
   .pin-widget.collapsed .pin-wl, body.pip-collapsed #pip-wl{display:none;}
   #pip-wl{position:sticky;top:38px;z-index:9;box-shadow:0 1px 0 var(--border);}   /* 항상-위 창: 제목줄 바로 아래에 일지 두 줄 고정 (top은 제목줄 높이로 다시 맞춤) */
@@ -3035,7 +3037,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-26 · 업무 일지 버튼 입력 · 연락 주제 · 우발 상세";
+const APP_VERSION = "2026-12-28 · 고정 팝업 일지 드롭다운";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -6119,7 +6121,7 @@ function wlTrim(o) { const r = { ...o }; ["mins", "topic", "req", "cause", "stat
 const WL_PRE = [{ n: "실적 옮겨 적기", sys: "SRM+엑셀", t: "실적 옮겨 적기 (SRM→엑셀)", mins: 15 }, { n: "제조 PR→PO", sys: "SAP", t: "제조 PR→PO 전환", mins: 15 }, { n: "이동계획 PO", sys: "SAP", t: "이동계획 PO 전환", mins: 15 }];
 const WL_OPT = { topic: ["실적·일정", "수량·출고", "서류", "사진·사양", "견적·단가", "기타"], req: ["영업", "생산", "품질", "기획", "외주처", "구매", "기타"],
   cause: ["정보 누락", "사양·계획 변경", "긴급 요청", "시스템 오류", "협력사 지연", "재작업", "기타"], status: ["완료", "대기", "넘김"], recur: ["처음", "가끔", "자주"] };
-const WL_X0 = { mins: 0, topic: "", req: "", cause: "", detail: "", status: "", recur: "", vendor: "", preset: "", mmOff: false, miss: false, sysOpen: false };
+const WL_X0 = { mins: 0, topic: "", req: "", cause: "", detail: "", status: "", recur: "", vendor: "", preset: "", mmOff: false, miss: false };
 Object.assign(wl, WL_X0);
 const wlIsContact = (st) => /메일|Teams/.test(st.sys), wlIsUg = (st) => st.freq === "우발";
 // 최근 30일에 같은 시스템 · 같은 내용으로 3번 이상 적은 일은 버튼으로 (많은 순 3개)
@@ -6138,14 +6140,31 @@ function wlMm(st) {   // 내용과 시스템이 다르면 한 줄로 물어봄 (
 }
 const wlMissT = (m) => (m.length ? `남은 칸: ${m.map((x) => x[1]).join(", ")}` : "");
 const wlOpen = (st) => !!(String(st.text || "").trim() || st.preset || st.edit || wlIsUg(st) || st.miss);
+// 고정 팝업: 고르는 칸은 모두 시간 옆 · 아래 드롭다운 (고정 버튼 3개만 버튼으로 둠)
+function wlPopSelHtml(st) {
+  const miss = wlMiss(st), ug = wlIsUg(st), ct = wlIsContact(st), L = wlLearned();
+  const sel = (k, l, O, v) => `<select data-wls="${k}" aria-label="${l}" class="${v ? "on" : ""} ${st.miss && miss.some((x) => x[2] === k) ? "bad" : ""}"><option value="">${l}${k === "topic" || k === "cause" ? " *" : ""}</option>${O.map((o) => { const [a, b] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(a)}" ${String(v) === String(a) ? "selected" : ""}>${esc(b)}</option>`; }).join("")}</select>`;
+  const M = [10, 15, 20, 30, 45, 60, 90, 120]; if (st.mins && !M.includes(st.mins)) M.push(st.mins);
+  return (ug ? sel("cause", "원인", WL_OPT.cause, st.cause) : "") + (ct ? sel("topic", "주제", WL_OPT.topic, st.topic) : "") + (ct || ug ? sel("req", "요청자", WL_OPT.req, st.req) : "")
+    + (ug ? sel("status", "처리", WL_OPT.status, st.status) + sel("recur", "재발", WL_OPT.recur, st.recur) : "") + sel("mins", "걸린 시간", M.map((m) => [m, m + "분"]), st.mins || "")
+    + (!ug && L.length ? sel("preset", "자주 적은 일", L.map((x) => [x.sys + "|" + x.t, x.n]), L.some((x) => x.sys + "|" + x.t === st.preset) ? st.preset : "") : "");
+}
+function wlPopHtml(st) {
+  const mm = wlOpen(st) && wlMm(st), miss = wlMiss(st), B = (k, on, l) => `<button type="button" class="wlx-c ${on ? "on" : ""}" data-wlx="${esc(k)}" aria-pressed="${!!on}">${esc(l)}</button>`;
+  return `<div class="wlx-r pre"><span class="wlx-g">${WL_PRE.map((x) => B("preset|" + x.sys + "|" + x.t, st.preset === x.sys + "|" + x.t, x.n)).join("")}</span></div>`
+    + (mm ? `<div class="wlx-mm"><span>${mm.h}</span><span class="wlx-g">${B("mm|fix", true, mm.to + "로 바꾸기")}${B("mm|keep", false, "그대로")}</span></div>` : "")
+    + (wlOpen(st) ? `<p class="wlx-miss" ${miss.length ? "" : "hidden"}>${wlMissT(miss)}</p>` : "")
+    + (wlIsUg(st) ? `<div class="wlx-r ${st.miss && miss.some((x) => x[2] === "detail") ? "bad" : ""}"><textarea data-wlx-in="detail" maxlength="500" rows="2" aria-label="상세 내용" placeholder="상세 내용 * (무슨 일이 왜 생겼고 무엇을 했는지)"></textarea></div><div class="wlx-r"><input type="text" data-wlx-in="vendor" maxlength="80" aria-label="업체 · 품목" placeholder="업체·품목 (예: A사 / 제품 A)" autocomplete="off" /></div>` : "");
+}
 function wlExtHtml(st, pop) {
+  if (pop) return wlPopHtml(st);
   const open = wlOpen(st), miss = wlMiss(st), bad = (k) => st.miss && miss.some((x) => x[2] === k) ? "bad" : "";
   const chip = (k, v, on, l, c = "") => `<button type="button" class="wlx-c ${on ? "on" : ""} ${c}" data-wlx="${esc(k + "|" + v)}" aria-pressed="${!!on}">${esc(l == null ? v : l)}</button>`;
   const row = (l, h, c = "") => `<div class="wlx-r ${c}"><span class="wlx-l">${l}</span><span class="wlx-g">${h}</span></div>`;
   const opts = (k, l, c = "") => row(l, WL_OPT[k].map((v) => chip(k, v, st[k] === v, null, c)).join(""), bad(k));
-  const P = [...WL_PRE, ...(pop && !open ? [] : wlLearned())];
+  const P = [...WL_PRE, ...wlLearned()];
   let h = row("자주 하는 일", P.map((x) => chip("preset", x.sys + "|" + x.t, st.preset === x.sys + "|" + x.t, x.n)).join(""), "pre");
-  if (!pop || st.sysOpen) h += row("시스템", WL_SYS.map((x) => chip("sys", x, st.sys === x)).join(""), "sys");
+  h += row("시스템", WL_SYS.map((x) => chip("sys", x, st.sys === x)).join(""), "sys");
   if (!open) return h;
   const mm = wlMm(st);
   if (mm) h += `<div class="wlx-mm"><span>${mm.h}</span><span class="wlx-g">${chip("mm", "fix", true, mm.to + "로 바꾸기")}${chip("mm", "keep", false, "그대로")}</span></div>`;
@@ -6157,7 +6176,7 @@ function wlExtHtml(st, pop) {
     <div class="wlx-r"><label class="wlx-l">업체·품목</label><input type="text" data-wlx-in="vendor" maxlength="80" aria-label="업체 · 품목" placeholder="예: A사 / 제품 A" autocomplete="off" /></div></div>`;
   const ms = wlIsUg(st) ? [15, 30, 60, 90] : [10, 15, 20, 30];
   h += row("실제 걸린 시간", ms.map((m) => chip("mins", m, st.mins === m, m + "분")).join("") + `<span class="wlx-m"><input type="number" min="1" max="720" inputmode="numeric" data-wlx-in="mins" aria-label="걸린 시간 직접 입력 (분)" placeholder="직접" />분</span>`);
-  if (wlIsUg(st)) h += `<button type="button" class="wlx-save" data-wlx="save|">${st.edit ? "수정" : pop ? "입력" : "기록"}</button>`;
+  if (wlIsUg(st)) h += `<button type="button" class="wlx-save" data-wlx="save|">${st.edit ? "수정" : "기록"}</button>`;
   return h;
 }
 // 모양이 바뀔 때만 다시 그림. 상세 칸에 적는 중에는 '남은 칸'만 고침 (칸을 새로 그리면 한글 조합이 끊김)
@@ -6174,8 +6193,8 @@ function wlExtPaint(box, st, pop) {
 function wlxDo(st, key) {   // 버튼 하나 누름 → 상태만 바꿈
   const i = key.indexOf("|"), k = key.slice(0, i), v = key.slice(i + 1);
   if (k === "preset") { if (st.preset === v) Object.assign(st, { preset: "", text: "", mins: 0 });
-    else { const x = [...WL_PRE, ...wlLearned()].find((y) => y.sys + "|" + y.t === v); if (x) Object.assign(st, { preset: v, sys: x.sys, text: x.t, mins: x.mins, mmOff: false, sysOpen: false }); } }
-  else if (k === "sys") Object.assign(st, { sys: v, mmOff: false, sysOpen: false });
+    else { const x = [...WL_PRE, ...wlLearned()].find((y) => y.sys + "|" + y.t === v); if (x) Object.assign(st, { preset: v, sys: x.sys, text: x.t, mins: x.mins, mmOff: false }); } }
+  else if (k === "sys") Object.assign(st, { sys: v, mmOff: false });
   else if (k === "mm") { const m = wlMm(st); if (v === "fix" && m) st.sys = m.to; else st.mmOff = true; }
   else if (k === "freq") st.freq = v;
   else if (k === "mins") st.mins = st.mins === +v ? 0 : +v;
@@ -9448,20 +9467,24 @@ const pwl = { auto: true, start: "", sys: "Teams", freq: "정기", text: "", fla
 function pinWlMount(doc, px) {
   const box = doc.getElementById(px + "-wl"); if (!box) return;
   box.innerHTML = `<div class="r1"><span class="lb" title="업무 일지 · 오늘 기록 수">일지 <b id="${px}-wl-n"></b></span><button type="button" data-pwl-tm="-30" aria-label="30분 앞으로">‹</button><b class="tm" id="${px}-wl-t" title="지금 시각 기준"></b><button type="button" data-pwl-tm="30" aria-label="30분 뒤로">›</button>
-    <button type="button" class="sy" id="${px}-wl-sys" aria-label="시스템 고르기"></button><span id="${px}-wl-fq"></span></div>
+    <select id="${px}-wl-sys" data-wls="sys" aria-label="시스템">${WL_SYS.map((x) => `<option>${x}</option>`).join("")}</select><select id="${px}-wl-fq" data-wls="freq" aria-label="빈도"><option>정기</option><option>우발</option></select></div>
+    <div class="rs" id="${px}-wl-sel"></div>
     <div class="r2"><input type="text" id="${px}-wl-tx" maxlength="200" placeholder="한 일 입력 후 Enter" autocomplete="off" aria-label="한 일" /><button type="button" id="${px}-wl-go">입력</button></div><div class="wlx" id="${px}-wl-ext"></div>`;
   const $ = (id) => doc.getElementById(px + id), tx = $("-wl-tx");
-  $("-wl-sys").addEventListener("click", () => { pwl.sysOpen = !pwl.sysOpen; pinWlRefresh(doc, px); });
+  box.addEventListener("change", (e) => { const k = e.target.dataset.wls, v = e.target.value; if (!k) return;
+    if (k === "preset") { if (v) wlxDo(pwl, "preset|" + v); else Object.assign(pwl, { preset: "", text: "", mins: 0 }); tx.value = pwl.text; }
+    else if (k === "sys" || k === "freq") wlxDo(pwl, k + "|" + v); else pwl[k] = k === "mins" ? +v || 0 : v;
+    pinWlRefresh(doc, px); if (String(pwl.text).trim()) wlxFocus($("-wl-ext"), tx, pwl); });
   tx.addEventListener("input", () => { wlxText(pwl, tx.value); pinWlRefresh(doc, px); });
   box.addEventListener("input", (e) => { if (e.target.dataset.wlxIn) { wlxIn(pwl, e.target); pinWlRefresh(doc, px); } });
   box.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.target.dataset.wlxIn && (e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } });
   box.addEventListener("click", (e) => { const c = e.target.closest("[data-wlx]");
-    if (c) { if (c.dataset.wlx.startsWith("save|")) { go(); return; } wlxDo(pwl, c.dataset.wlx); tx.value = pwl.text; pinWlRefresh(doc, px); wlxFocus($("-wl-ext"), tx, pwl); return; }
+    if (c) { wlxDo(pwl, c.dataset.wlx); tx.value = pwl.text; pinWlRefresh(doc, px); wlxFocus($("-wl-ext"), tx, pwl); return; }
     const b = e.target.closest("[data-pwl-tm]"); if (!b) return;
     const m = wlM(pwl.auto ? wlNow() : pwl.start) + +b.dataset.pwlTm; if (m >= 8 * 60 && m < 20 * 60) { pwl.start = wlT(m); pwl.auto = m === wlM(wlNow()); } pinWlRefresh(doc, px); });
   $("-wl-t").addEventListener("click", () => { pwl.auto = true; pinWlRefresh(doc, px); });   // 시간 누르면 지금 시각으로
   const go = () => { pwl.text = tx.value; const text = tx.value.trim(); if (!text) { tx.focus(); return; }
-    if (wlMiss(pwl).length) { pwl.miss = true; tx.focus(); pinWlRefresh(doc, px); wlxFocus($("-wl-ext"), tx, pwl, true); return; }
+    if (wlMiss(pwl).length) { pwl.miss = true; tx.focus(); pinWlRefresh(doc, px); const bad = $("-wl-sel").querySelector("select.bad"); if (bad) bad.focus(); else wlxFocus($("-wl-ext"), tx, pwl, true); return; }
     const start = pwl.auto ? wlNow() : pwl.start;
     Store.wlAdd({ date: todayStr(), start, slots: 1, sys: String(pwl.sys).split("+"), freq: pwl.freq, text, kind: "", ...wlxRec(pwl, start) });
     if (!pwl.auto && wlFull(todayStr(), start)) { const nx = wlM(start) + 30; if (nx < 20 * 60) pwl.start = wlT(nx); }      // 손으로 옮긴 시간이면 다음 칸으로
@@ -9478,8 +9501,9 @@ function pinWlRefresh(doc, px) {
   if (!pwl.auto && wlM(pwl.start) === wlM(wlNow())) pwl.auto = true;
   t.textContent = pwl.auto ? wlNow() : pwl.start; t.classList.toggle("man", !pwl.auto); t.title = pwl.auto ? "지금 시각 기준" : "손으로 옮긴 시간 · 누르면 지금 시각으로";
   const n = (Store.state.worklog || []).filter((e) => e.date === todayStr()).length; doc.getElementById(px + "-wl-n").textContent = n ? String(n) : "";
-  const sy = doc.getElementById(px + "-wl-sys"), fq = doc.getElementById(px + "-wl-fq"), fh = wlFreqHtml(pwl);
-  if (sy) { sy.textContent = pwl.sys + (pwl.sysOpen ? " ▴" : " ▾"); sy.setAttribute("aria-expanded", !!pwl.sysOpen); } if (fq && fq._h !== fh) { fq.innerHTML = fh; fq._h = fh; }
+  const sy = doc.getElementById(px + "-wl-sys"), fq = doc.getElementById(px + "-wl-fq"), sb = doc.getElementById(px + "-wl-sel"), sh = wlPopSelHtml(pwl);
+  if (sy && sy.value !== pwl.sys) sy.value = pwl.sys; if (fq) { fq.value = pwl.freq; fq.classList.toggle("ug", pwl.freq === "우발"); }
+  if (sb && sb._h !== sh) { const a = doc.activeElement, k = a && sb.contains(a) && a.dataset.wls; sb.innerHTML = sh; sb._h = sh; const x = k && sb.querySelector(`[data-wls="${k}"]`); if (x) x.focus({ preventScroll: true }); }
   const tx = doc.getElementById(px + "-wl-tx"); if (tx && tx.value !== pwl.text && doc.activeElement !== tx) tx.value = pwl.text;
   wlExtPaint(doc.getElementById(px + "-wl-ext"), pwl, true);
 }
