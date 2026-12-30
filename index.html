@@ -683,6 +683,13 @@
   .br-cd .tg{position:absolute;right:12px;bottom:12px;min-height:32px;padding:0 12px;border:1px solid rgba(232,230,225,.45);background:transparent;color:#E8E6E1;font-size:12.5px;border-radius:6px;cursor:pointer;}
   .br-cd.on .tg{color:var(--text);border-color:var(--border);}
   .br-lk .th{font-size:11.5px;color:var(--text-faint);padding:2px 0;}
+  .br-aiu{display:grid;gap:12px;margin-top:10px;} .br-aiu .ag{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--bsh);padding:12px 16px 6px;}
+  .br-aiu .ak{display:inline-block;font-size:11.5px;font-weight:700;color:var(--bf2);background:color-mix(in srgb,var(--bf2) 11%,var(--surface));padding:0 10px;line-height:22px;border-radius:999px;}
+  .br-aiu ul{list-style:none;margin:6px 0 0;padding:0;} .br-aiu li{padding:10px 0;border-top:1px solid var(--border);} .br-aiu li:first-child{border-top:0;}
+  .br-aiu .ah{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;} .br-aiu .ah b{font-size:12.5px;color:var(--text-soft);font-weight:600;} .br-aiu .ah a{font-weight:700;font-size:15.5px;}
+  .br-aiu .as{font-size:11px;font-weight:600;padding:0 8px;line-height:18px;border-radius:999px;color:var(--bf5);background:color-mix(in srgb,var(--bf5) 12%,var(--surface));} .br-aiu .as.u{background:transparent;color:var(--text-soft);border:1px solid var(--border);}
+  .br-aiu p{margin:3px 0 0;font-size:14px;line-height:1.55;} .br-aiu .am{display:block;font-size:12px;color:var(--text-soft);margin-top:2px;}
+  mark.br-kw{background:color-mix(in srgb,var(--bacc) 22%,transparent);color:inherit;padding:0 2px;border-radius:3px;}
   .br-ghp{margin-top:10px;border:1px solid var(--border);border-top:3px solid var(--work);border-radius:8px;padding:14px 14px 12px;background:var(--surface);}
   .br-ghp .gk{display:block;font-size:11.5px;font-weight:800;color:var(--work);margin-bottom:2px;}
   .br-ghp .rp{font-family:ui-monospace,Consolas,monospace;font-size:14.5px;font-weight:600;}
@@ -1975,8 +1982,10 @@
   .pin-wl .tm{flex:none;font-family:ui-monospace,Consolas,monospace;font-size:12px;min-width:36px;text-align:center;cursor:pointer;} .pin-wl .tm.man{color:var(--high);}
   .pin-wl select{min-width:0;height:25px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;font-size:11.5px;padding:0 2px;text-overflow:ellipsis;cursor:pointer;}
   .pin-wl .r1 select{flex:2 1 0;} .pin-wl .r1 select[id$="-wl-fq"]{flex:0 0 54px;}
-  .pin-wl .rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;} .pin-wl .rs select{width:100%;}
-  .pin-wl .rs select.on{border-color:var(--work);font-weight:700;} .pin-wl select:is(.ug,.bad){border-color:var(--urgent);color:var(--urgent);font-weight:700;}
+  .pin-wl .rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;} .pin-wl .rs select{width:100%;} .pin-wl .rs:empty,.pin-wl .wlx:empty{display:none;}
+  .pin-wl .s2{display:contents;} .pin-wl .s2 select{flex:0 1 74px;height:28px;} .pin-wl .s2 select[data-wls="mins"]{flex-basis:58px;}
+  .pin-wl .wlx-dv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:4px;}
+  .pin-wl :is(.rs,.s2) select.on{border-color:var(--work);font-weight:700;} .pin-wl select:is(.ug,.bad){border-color:var(--urgent);color:var(--urgent);font-weight:700;}
   .pin-wl .r2 input{flex:1;min-width:0;height:28px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:6px;font-size:12px;padding:0 8px;outline:none;}
   .pin-wl .r2 input:focus{border-color:var(--work);}
   .pin-wl{flex:none;}
@@ -3037,7 +3046,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-28 · 고정 팝업 일지 드롭다운";
+const APP_VERSION = "2026-12-30 · 데일리 AI 플랫폼 · 팝업 일지 두 줄";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -5837,6 +5846,8 @@ function brArtHtml() {
 function brRelOf(L, x) { if (!(x.theme || x.lens)) return []; const out = [];
   (L || []).forEach((d) => (d.items || []).forEach((y) => { if (y !== x && y.url !== x.url && (y.imp || 1) >= 2 && ((x.theme && y.theme === x.theme) || (x.lens && y.lens === x.lens))) out.push([d.date, y]); }));
   return out.slice(0, 2); }
+// 깃허브 기능 설명의 핵심 낱말 강조 (kw)
+const brHl = (t, kw) => { const h = esc(t), K = (kw || []).filter(Boolean).map((k) => esc(k)).sort((a, b) => b.length - a.length); return K.length ? h.replace(new RegExp(K.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g"), (m) => `<mark class="br-kw">${m}</mark>`) : h; };
 const brEvChip = (x) => (x.ev ? `<span class="ev ${brStrong(x) ? "s" : ""}">${esc(brEvL(x.ev))}</span>` : "");
 function brDaily2Html(L, t) {
   const I = t.items || [], G = t.gh || [], dk = t.date;
@@ -5885,7 +5896,7 @@ function brDaily2Html(L, t) {
       ${m.before || m.after ? `<div class="ba">${m.before ? `<div><span>지금</span>${esc(m.before)}</div>` : ""}${m.after ? `<div class="af"><span>쓰면</span>${esc(m.after)}</div>` : ""}</div>` : ""}
       ${m.caution ? `<p class="cau">${esc(m.caution)}</p>` : ""}` : g.use ? `<p class="gd"><b>참고</b> ${esc(g.use)}</p>` : ""}</div>`; };
   const ghRow = (g, k) => { const op = !!br.ghUse[dk + g.repo];
-    return `<li><span class="rk">${String(g.rank || k + 1).padStart(2, "0")}</span><span>${brA(g.url, esc(g.repo), "rp")}${g.desc ? `<span class="u df"><b>기능</b>${esc(g.desc)}</span>` : ""}${g.use ? `<button type="button" class="br-lnk gx" data-br-gu="${esc(dk + g.repo)}" aria-expanded="${op}">${op ? "참고 접기 ▴" : "참고 사항 보기 ▾"}</button>${op ? `<span class="u us"><b class="${g.fit === "바로" ? "now" : ""}">${g.fit === "바로" ? "써 볼 곳" : "참고"}</b>${esc(g.use)}</span>` : ""}` : ""}</span></li>`; };
+    return `<li><span class="rk">${String(g.rank || k + 1).padStart(2, "0")}</span><span>${brA(g.url, esc(g.repo), "rp")}${g.desc ? `<span class="u df"><b>기능</b>${brHl(g.desc, g.kw)}</span>` : ""}${g.use ? `<button type="button" class="br-lnk gx" data-br-gu="${esc(dk + g.repo)}" aria-expanded="${op}">${op ? "참고 접기 ▴" : "참고 사항 보기 ▾"}</button>${op ? `<span class="u us"><b class="${g.fit === "바로" ? "now" : ""}">${g.fit === "바로" ? "써 볼 곳" : "참고"}</b>${esc(g.use)}</span>` : ""}` : ""}</span></li>`; };
   // 오늘 근거
   const ec = {}; I.forEach((x) => { if (x.ev) { const k = brEvL(x.ev); ec[k] = (ec[k] || 0) + 1; } });
   const sN = I.filter(brStrong).length, eo = ["프리프린트", "설문", "보도", "회사 발표"];
@@ -5900,6 +5911,9 @@ function brDaily2Html(L, t) {
         <div class="ft"><div><b>지난 ${esc(P.dow || "")}요일과 비교</b><p>${esc(P.vs || "")}${prev ? ` <a href="#" data-br-go="${esc(prev.date)}">(${brMD(prev.date)} 테마 보기)</a>` : ""}</p></div>
           <div><b>바탕 소식</b><ol>${(P.refs || []).map((x) => `<li>${brA(x.url, esc(x.t))}${x.ev ? `<span>${esc(brEvL(x.ev))}</span>` : ""}</li>`).join("")}</ol></div></div></div>` : ""}
       <button type="button" class="br-lnk" data-br-deep="${esc(dk)}" aria-expanded="${dOpen}">${dOpen ? "접기 ▴" : "해석 · 인사이트 · 바탕 소식 펼치기 ▾"}</button></div></section>` : "";
+  // 04 AI 플랫폼 · 모델 업데이트: 모델 → 플랫폼 → 서비스 묶음 (없는 날은 칸 없이 번호를 당김)
+  const A = Array.isArray(t.aiup) ? t.aiup : [], AT = ["모델", "플랫폼", "서비스"], no = (n) => String(A.length ? n : n - 1).padStart(2, "0");
+  const ai = A.length ? `<section class="br-ais"><div class="br-sh"><h3><span class="br-no">04</span>AI 플랫폼·모델 업데이트 <span class="br-mono">${A.length}</span></h3></div><div class="br-aiu">${[...AT, ...new Set(A.map((x) => x.type || "기타").filter((k) => !AT.includes(k)))].map((k) => [k, A.filter((x) => (x.type || "기타") === k)]).filter((g) => g[1].length).map(([k, g]) => `<div class="ag"><span class="ak">${esc(k)}</span><ul>${g.map((x) => `<li><div class="ah">${x.org ? `<b>${esc(x.org)}</b>` : ""}${brA(x.url, esc(x.name || ""))}${x.status ? `<span class="as ${/미확인|테스트/.test(x.status) ? "u" : ""}">${esc(x.status)}</span>` : ""}</div>${x.what ? `<p>${esc(x.what)}</p>` : ""}<span class="am">${[x.src, x.date, x.ev && brEvL(x.ev)].filter(Boolean).map(esc).join(" · ")}</span></li>`).join("")}</ul></div>`).join("")}</div></section>` : "";
   return `<article class="br-paper br-d2">
     <header class="br-mast2"><div><h2>AI·제조 데일리</h2><p class="br-meta">${meta}</p></div>
       <div class="br-qw"><input type="search" id="br-q" class="br-q" placeholder="지난 소식 검색 (최근 ${L.length}일 ${total}건)" aria-label="지난 소식 검색" value="${esc(br.q)}" /></div></header>
@@ -5910,11 +5924,12 @@ function brDaily2Html(L, t) {
       <section><div class="br-sh"><h3><span class="br-no">03</span>주목할 소식 <span class="br-mono">${F.length}</span></h3><span>기사 바로 읽기 · 요약 펼치기</span></div>${chips ? `<div class="br-chips">${chips}</div>` : ""}
         <div class="br-rcs">${vis.map(rcard).join("") || `<p class="muted">해당 소식이 없습니다.</p>`}</div>
         ${F.length > 5 ? `<button type="button" class="br-lnk" data-br-more>${br.more ? "접기 ▴" : `${F.length - 5}건 더 보기 ▾`}</button>` : ""}</section>
-      ${S.length ? `<section><div class="br-sh"><h3><span class="br-no">04</span>짧은 소식</h3><span>업무 단계와 거리가 먼 소식</span></div><p class="br-short">${S.map((x) => `${brA(x.url, esc(x.title))}<small>${esc(x.src || "")}</small>`).join(`<i>·</i>`)}</p></section>` : ""}
+      ${ai}
+      ${S.length ? `<section><div class="br-sh"><h3><span class="br-no">${no(5)}</span>짧은 소식</h3><span>업무 단계와 거리가 먼 소식</span></div><p class="br-short">${S.map((x) => `${brA(x.url, esc(x.title))}<small>${esc(x.src || "")}</small>`).join(`<i>·</i>`)}</p></section>` : ""}
     </div>
     <aside class="br-rail">
       ${RP.length ? `<div><div class="br-sh2"><h3>반복 주제</h3><span>업무 리포트 후보</span></div><div class="br-rep">${RP.slice(0, 4).map(([k, v]) => `<p><span>${esc(k)}</span><b>${v}</b></p>`).join("")}</div></div>` : ""}
-      ${G.length ? `<div><div class="br-sh2"><h3><span class="br-no">05</span>깃허브 급상승</h3><span>1순위 + ${GG.length}개</span></div>${PK ? ghPick(PK) : ""}<ol class="br-gh2">${GG.map(ghRow).join("")}</ol></div>` : ""}
+      ${G.length ? `<div><div class="br-sh2"><h3><span class="br-no">${no(6)}</span>깃허브 급상승</h3><span>1순위 + ${GG.length}개</span></div>${PK ? ghPick(PK) : ""}<ol class="br-gh2">${GG.map(ghRow).join("")}</ol></div>` : ""}
     </aside></div>
     <p class="br-note">${Object.keys(ec).length ? `오늘 근거: 실측·논문 ${sN}${eo.filter((k) => ec[k]).map((k) => ` · ${k} ${ec[k]}`).join("")}. ` : ""}<b>실측</b>·<b>논문</b>은 측정·심사된 근거, 회사 발표·보도는 원출처 확인 전. 업무 연결과 개선안은 월·수 06:50 업무 개선 리포트에서 다룹니다.</p></article>`;
 }
@@ -5969,6 +5984,7 @@ function brSearchHtml(L) {
   const q = br.q.trim().toLowerCase(); if (!q) return "";
   const out = [];
   L.forEach((d) => { (d.items || []).forEach((x) => { if ([x.title, x.sum, x.src, x.field, x.kind, x.theme].join(" ").toLowerCase().includes(q)) out.push({ ...x, _d: brMD(d.date) }); });
+    (d.aiup || []).forEach((x) => { if ([x.org, x.name, x.what, x.type].join(" ").toLowerCase().includes(q)) out.push({ _d: brMD(d.date), imp: 1, field: "AI", src: x.src, ev: x.ev, title: `${x.org || ""} ${x.name || ""}`.trim(), sum: x.what, url: x.url }); });
     (d.gh || []).forEach((g) => { if ([g.repo, g.desc, g.use, g.tag].join(" ").toLowerCase().includes(q)) out.push({ _d: brMD(d.date), imp: 1, region: "해외", cat: "깃허브", src: g.src || "GitHub", title: g.repo, sum: [g.desc, g.use ? `${g.fit === "바로" ? "써 볼 곳" : "참고"}: ${g.use}` : ""].filter(Boolean).join(" — "), url: g.url }); }); });
   return out.slice(0, 40).map(brItem).join("") || `<p class="muted">찾는 소식이 없습니다.</p>`;
 }
@@ -6140,21 +6156,23 @@ function wlMm(st) {   // 내용과 시스템이 다르면 한 줄로 물어봄 (
 }
 const wlMissT = (m) => (m.length ? `남은 칸: ${m.map((x) => x[1]).join(", ")}` : "");
 const wlOpen = (st) => !!(String(st.text || "").trim() || st.preset || st.edit || wlIsUg(st) || st.miss);
-// 고정 팝업: 고르는 칸은 모두 시간 옆 · 아래 드롭다운 (고정 버튼 3개만 버튼으로 둠)
-function wlPopSelHtml(st) {
+// 고정 팝업: 고르는 칸은 모두 드롭다운. 고정 업무 3개는 시스템 목록 안에. part "row" = 연락 · 우발 칸 줄, "in" = 한 일 입력칸 왼쪽
+const wlPreKey = (st) => (WL_PRE.some((x) => x.sys + "|" + x.t === st.preset) ? "preset|" + st.preset : "");
+function wlPopSelHtml(st, part) {
   const miss = wlMiss(st), ug = wlIsUg(st), ct = wlIsContact(st), L = wlLearned();
   const sel = (k, l, O, v) => `<select data-wls="${k}" aria-label="${l}" class="${v ? "on" : ""} ${st.miss && miss.some((x) => x[2] === k) ? "bad" : ""}"><option value="">${l}${k === "topic" || k === "cause" ? " *" : ""}</option>${O.map((o) => { const [a, b] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(a)}" ${String(v) === String(a) ? "selected" : ""}>${esc(b)}</option>`; }).join("")}</select>`;
   const M = [10, 15, 20, 30, 45, 60, 90, 120]; if (st.mins && !M.includes(st.mins)) M.push(st.mins);
-  return (ug ? sel("cause", "원인", WL_OPT.cause, st.cause) : "") + (ct ? sel("topic", "주제", WL_OPT.topic, st.topic) : "") + (ct || ug ? sel("req", "요청자", WL_OPT.req, st.req) : "")
-    + (ug ? sel("status", "처리", WL_OPT.status, st.status) + sel("recur", "재발", WL_OPT.recur, st.recur) : "") + sel("mins", "걸린 시간", M.map((m) => [m, m + "분"]), st.mins || "")
-    + (!ug && L.length ? sel("preset", "자주 적은 일", L.map((x) => [x.sys + "|" + x.t, x.n]), L.some((x) => x.sys + "|" + x.t === st.preset) ? st.preset : "") : "");
+  const mins = sel("mins", "걸린 시간", M.map((m) => [m, m + "분"]), st.mins || "");
+  if (part === "in") return (ct || ug ? "" : mins) + (!ug && L.length ? sel("preset", "자주 적은 일", L.map((x) => [x.sys + "|" + x.t, x.n]), L.some((x) => x.sys + "|" + x.t === st.preset) ? st.preset : "") : "");
+  if (!ct && !ug) return "";
+  return (ug ? sel("cause", "원인", WL_OPT.cause, st.cause) : "") + (ct ? sel("topic", "주제", WL_OPT.topic, st.topic) : "") + sel("req", "요청자", WL_OPT.req, st.req)
+    + (ug ? sel("status", "처리", WL_OPT.status, st.status) + sel("recur", "재발", WL_OPT.recur, st.recur) : "") + mins;
 }
 function wlPopHtml(st) {
   const mm = wlOpen(st) && wlMm(st), miss = wlMiss(st), B = (k, on, l) => `<button type="button" class="wlx-c ${on ? "on" : ""}" data-wlx="${esc(k)}" aria-pressed="${!!on}">${esc(l)}</button>`;
-  return `<div class="wlx-r pre"><span class="wlx-g">${WL_PRE.map((x) => B("preset|" + x.sys + "|" + x.t, st.preset === x.sys + "|" + x.t, x.n)).join("")}</span></div>`
-    + (mm ? `<div class="wlx-mm"><span>${mm.h}</span><span class="wlx-g">${B("mm|fix", true, mm.to + "로 바꾸기")}${B("mm|keep", false, "그대로")}</span></div>` : "")
-    + (wlOpen(st) ? `<p class="wlx-miss" ${miss.length ? "" : "hidden"}>${wlMissT(miss)}</p>` : "")
-    + (wlIsUg(st) ? `<div class="wlx-r ${st.miss && miss.some((x) => x[2] === "detail") ? "bad" : ""}"><textarea data-wlx-in="detail" maxlength="500" rows="2" aria-label="상세 내용" placeholder="상세 내용 * (무슨 일이 왜 생겼고 무엇을 했는지)"></textarea></div><div class="wlx-r"><input type="text" data-wlx-in="vendor" maxlength="80" aria-label="업체 · 품목" placeholder="업체·품목 (예: A사 / 제품 A)" autocomplete="off" /></div>` : "");
+  return (mm ? `<div class="wlx-mm"><span>${mm.h}</span><span class="wlx-g">${B("mm|fix", true, mm.to + "로 바꾸기")}${B("mm|keep", false, "그대로")}</span></div>` : "")
+    + (wlOpen(st) && (miss.length || wlIsUg(st)) ? `<p class="wlx-miss" ${miss.length ? "" : "hidden"}>${wlMissT(miss)}</p>` : "")
+    + (wlIsUg(st) ? `<div class="wlx-dv"><div class="wlx-r ${st.miss && miss.some((x) => x[2] === "detail") ? "bad" : ""}"><textarea data-wlx-in="detail" maxlength="500" rows="2" aria-label="상세 내용" placeholder="상세 내용 * (왜 생겼고 무엇을 했는지)"></textarea></div><div class="wlx-r"><input type="text" data-wlx-in="vendor" maxlength="80" aria-label="업체 · 품목" placeholder="업체·품목" autocomplete="off" /></div></div>` : "");
 }
 function wlExtHtml(st, pop) {
   if (pop) return wlPopHtml(st);
@@ -9467,13 +9485,14 @@ const pwl = { auto: true, start: "", sys: "Teams", freq: "정기", text: "", fla
 function pinWlMount(doc, px) {
   const box = doc.getElementById(px + "-wl"); if (!box) return;
   box.innerHTML = `<div class="r1"><span class="lb" title="업무 일지 · 오늘 기록 수">일지 <b id="${px}-wl-n"></b></span><button type="button" data-pwl-tm="-30" aria-label="30분 앞으로">‹</button><b class="tm" id="${px}-wl-t" title="지금 시각 기준"></b><button type="button" data-pwl-tm="30" aria-label="30분 뒤로">›</button>
-    <select id="${px}-wl-sys" data-wls="sys" aria-label="시스템">${WL_SYS.map((x) => `<option>${x}</option>`).join("")}</select><select id="${px}-wl-fq" data-wls="freq" aria-label="빈도"><option>정기</option><option>우발</option></select></div>
+    <select id="${px}-wl-sys" data-wls="sys" aria-label="업무 · 시스템"><optgroup label="시스템">${WL_SYS.map((x) => `<option value="${x}">${x}</option>`).join("")}</optgroup><optgroup label="자주 하는 일">${WL_PRE.map((x) => `<option value="${esc("preset|" + x.sys + "|" + x.t)}">${esc(x.n)}</option>`).join("")}</optgroup></select><select id="${px}-wl-fq" data-wls="freq" aria-label="빈도"><option>정기</option><option>우발</option></select></div>
     <div class="rs" id="${px}-wl-sel"></div>
-    <div class="r2"><input type="text" id="${px}-wl-tx" maxlength="200" placeholder="한 일 입력 후 Enter" autocomplete="off" aria-label="한 일" /><button type="button" id="${px}-wl-go">입력</button></div><div class="wlx" id="${px}-wl-ext"></div>`;
+    <div class="r2"><span class="s2" id="${px}-wl-sel2"></span><input type="text" id="${px}-wl-tx" maxlength="200" placeholder="한 일 · Enter" autocomplete="off" aria-label="한 일" /><button type="button" id="${px}-wl-go">입력</button></div><div class="wlx" id="${px}-wl-ext"></div>`;
   const $ = (id) => doc.getElementById(px + id), tx = $("-wl-tx");
   box.addEventListener("change", (e) => { const k = e.target.dataset.wls, v = e.target.value; if (!k) return;
     if (k === "preset") { if (v) wlxDo(pwl, "preset|" + v); else Object.assign(pwl, { preset: "", text: "", mins: 0 }); tx.value = pwl.text; }
-    else if (k === "sys" || k === "freq") wlxDo(pwl, k + "|" + v); else pwl[k] = k === "mins" ? +v || 0 : v;
+    else if (k === "sys") { if (v.startsWith("preset|")) wlxDo(pwl, v); else { if (wlPreKey(pwl)) Object.assign(pwl, { preset: "", text: "", mins: 0 }); wlxDo(pwl, "sys|" + v); } tx.value = pwl.text; }
+    else if (k === "freq") wlxDo(pwl, k + "|" + v); else pwl[k] = k === "mins" ? +v || 0 : v;
     pinWlRefresh(doc, px); if (String(pwl.text).trim()) wlxFocus($("-wl-ext"), tx, pwl); });
   tx.addEventListener("input", () => { wlxText(pwl, tx.value); pinWlRefresh(doc, px); });
   box.addEventListener("input", (e) => { if (e.target.dataset.wlxIn) { wlxIn(pwl, e.target); pinWlRefresh(doc, px); } });
@@ -9484,12 +9503,12 @@ function pinWlMount(doc, px) {
     const m = wlM(pwl.auto ? wlNow() : pwl.start) + +b.dataset.pwlTm; if (m >= 8 * 60 && m < 20 * 60) { pwl.start = wlT(m); pwl.auto = m === wlM(wlNow()); } pinWlRefresh(doc, px); });
   $("-wl-t").addEventListener("click", () => { pwl.auto = true; pinWlRefresh(doc, px); });   // 시간 누르면 지금 시각으로
   const go = () => { pwl.text = tx.value; const text = tx.value.trim(); if (!text) { tx.focus(); return; }
-    if (wlMiss(pwl).length) { pwl.miss = true; tx.focus(); pinWlRefresh(doc, px); const bad = $("-wl-sel").querySelector("select.bad"); if (bad) bad.focus(); else wlxFocus($("-wl-ext"), tx, pwl, true); return; }
+    if (wlMiss(pwl).length) { pwl.miss = true; tx.focus(); pinWlRefresh(doc, px); const bad = box.querySelector("select.bad"); if (bad) bad.focus(); else wlxFocus($("-wl-ext"), tx, pwl, true); return; }
     const start = pwl.auto ? wlNow() : pwl.start;
     Store.wlAdd({ date: todayStr(), start, slots: 1, sys: String(pwl.sys).split("+"), freq: pwl.freq, text, kind: "", ...wlxRec(pwl, start) });
     if (!pwl.auto && wlFull(todayStr(), start)) { const nx = wlM(start) + 30; if (nx < 20 * 60) pwl.start = wlT(nx); }      // 손으로 옮긴 시간이면 다음 칸으로
-    Object.assign(pwl, WL_X0, { freq: "정기", text: "" }); tx.focus(); tx.value = ""; tx.placeholder = `✓ ${start} 기록됨 · 다음 일 입력 후 Enter`; clearTimeout(pwl.flash);
-    pwl.flash = setTimeout(() => { ["pip", "pin"].forEach((p2) => { const d = p2 === "pip" ? pipWin && pipWin.document : document; const x = d && d.getElementById(p2 + "-wl-tx"); if (x) x.placeholder = "한 일 입력 후 Enter"; }); }, 2500);
+    Object.assign(pwl, WL_X0, { freq: "정기", text: "" }); tx.focus(); tx.value = ""; tx.placeholder = `✓ ${start} 기록됨`; clearTimeout(pwl.flash);
+    pwl.flash = setTimeout(() => { ["pip", "pin"].forEach((p2) => { const d = p2 === "pip" ? pipWin && pipWin.document : document; const x = d && d.getElementById(p2 + "-wl-tx"); if (x) x.placeholder = "한 일 · Enter"; }); }, 2500);
     pinWlRefresh(doc, px); tx.focus(); };
   $("-wl-go").addEventListener("click", go);
   tx.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
@@ -9501,9 +9520,9 @@ function pinWlRefresh(doc, px) {
   if (!pwl.auto && wlM(pwl.start) === wlM(wlNow())) pwl.auto = true;
   t.textContent = pwl.auto ? wlNow() : pwl.start; t.classList.toggle("man", !pwl.auto); t.title = pwl.auto ? "지금 시각 기준" : "손으로 옮긴 시간 · 누르면 지금 시각으로";
   const n = (Store.state.worklog || []).filter((e) => e.date === todayStr()).length; doc.getElementById(px + "-wl-n").textContent = n ? String(n) : "";
-  const sy = doc.getElementById(px + "-wl-sys"), fq = doc.getElementById(px + "-wl-fq"), sb = doc.getElementById(px + "-wl-sel"), sh = wlPopSelHtml(pwl);
-  if (sy && sy.value !== pwl.sys) sy.value = pwl.sys; if (fq) { fq.value = pwl.freq; fq.classList.toggle("ug", pwl.freq === "우발"); }
-  if (sb && sb._h !== sh) { const a = doc.activeElement, k = a && sb.contains(a) && a.dataset.wls; sb.innerHTML = sh; sb._h = sh; const x = k && sb.querySelector(`[data-wls="${k}"]`); if (x) x.focus({ preventScroll: true }); }
+  const sy = doc.getElementById(px + "-wl-sys"), fq = doc.getElementById(px + "-wl-fq"), sv = wlPreKey(pwl) || pwl.sys;
+  if (sy && sy.value !== sv) sy.value = sv; if (fq) { fq.value = pwl.freq; fq.classList.toggle("ug", pwl.freq === "우발"); }
+  [["-wl-sel", "row"], ["-wl-sel2", "in"]].forEach(([id, part]) => { const sb = doc.getElementById(px + id), sh = wlPopSelHtml(pwl, part); if (!sb || sb._h === sh) return; const a = doc.activeElement, k = a && sb.contains(a) && a.dataset.wls; sb.innerHTML = sh; sb._h = sh; const x = k && sb.querySelector(`[data-wls="${k}"]`); if (x) x.focus({ preventScroll: true }); });
   const tx = doc.getElementById(px + "-wl-tx"); if (tx && tx.value !== pwl.text && doc.activeElement !== tx) tx.value = pwl.text;
   wlExtPaint(doc.getElementById(px + "-wl-ext"), pwl, true);
 }
