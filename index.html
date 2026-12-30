@@ -457,14 +457,15 @@
   .br-sv .br-prop{margin-top:6px;border-top-width:1px;}
   .br-nav[hidden]{display:none !important;}
   @media (max-width:460px){ .bottom-nav button{white-space:nowrap;font-size:9.5px;letter-spacing:-.03em;} }
-  .br-wrap{max-width:1200px;margin:0 auto;--brs:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",Batang,Georgia,serif;}
+  .br-wrap{max-width:1440px;margin:0 auto;--brs:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",Batang,Georgia,serif;}
   .br-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
   .br-tabs{display:inline-flex;gap:2px;background:var(--surface-2);border-radius:10px;padding:3px;}
-  .br-tabs button{border:0;background:transparent;border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:800;color:var(--text-soft);display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;}
+  .br-tabs button{border:0;background:transparent;border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:800;color:var(--text-soft);display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap;line-height:1.25;}
+  @media (max-width:760px){ .br-tabs{display:flex;flex:1 1 100%;} .br-tabs button{flex:1 1 auto;padding:7px 4px;} }
   .br-tabs button small{font-size:11px;font-weight:600;color:var(--text-faint);}
   .br-tabs button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08);}
   .br-sp{flex:1;} .br-at{font-size:12px;color:var(--text-faint);}
-  .br-paper{container-type:inline-size;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,3vw,34px) clamp(16px,4vw,44px) 26px;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+  .br-paper{container-type:inline-size;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,2.4vw,30px) clamp(16px,2.4vw,32px) 26px;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
   .br-paper a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--border-strong);}
   .br-paper a:hover{text-decoration-color:currentColor;}
   .br-mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:4px 14px;}
@@ -1826,7 +1827,8 @@
   .seg-anim{position:relative;} .seg-anim > button{position:relative;z-index:1;}
   .seg-anim > button.on,.seg-anim > button.active{background:transparent !important;box-shadow:none !important;}
   .seg-anim.seg-ul > button.on{border-bottom-color:transparent !important;}
-  .seg-ind{position:absolute;left:0;z-index:0;pointer-events:none;}
+  .seg-anim > button.on,.seg-anim > button.active{z-index:0;}
+  .seg-ind{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;} .seg-ind.ul{top:auto;bottom:-2px;height:2px;}
   @media (prefers-reduced-motion: no-preference){
     :where(.btn-primary,.btn-sub,.br-ab,.week-nav button,.br-tabs button,.br-chips button,.wl-days button,.vo-chip,.iq-del,.cy,.wl-tm button,.vo-editbtn,.pip-b,.pin-head button,.br-nav2 button,.br-cnav button,.step-btn,.seg button,.icon-btn,.tab,.bottom-nav button){transition:transform .08s ease;}
     :where(.btn-primary,.btn-sub,.br-ab,.week-nav button,.br-tabs button,.br-chips button,.wl-days button,.vo-chip,.iq-del,.cy,.wl-tm button,.vo-editbtn,.pip-b,.pin-head button,.br-nav2 button,.br-cnav button,.step-btn,.seg button,.icon-btn,.tab,.bottom-nav button):active:not(:disabled){transform:scale(.96);}
@@ -3046,7 +3048,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-30 · 데일리 AI 플랫폼 · 팝업 일지 두 줄";
+const APP_VERSION = "2026-12-31 · 브리핑 탭 음영 맞춤 · 넓은 화면";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -8386,18 +8388,19 @@ function checkThen(box, fn) {
   if (!box || RMQ.matches || box.classList.contains("done")) { fn(); return; }
   if (box._ck) return; box._ck = 1; box.classList.add("ck-now"); box.innerHTML = IC.check; setTimeout(fn, 200);
 }
-// 탭 밑줄(02): 다시 그려도 선택 표시가 옛 탭 → 새 탭으로 미끄러짐 (각 탭 줄의 선택 색 · 밑줄을 그대로 옮겨 씀)
-const SEG_SEL = [".br-tabs", ".vo-tabs .seg", ".br-tabs2 .tb"];
-function segCap(root) { const m = {}; SEG_SEL.forEach((sel) => { const c = root.querySelector(sel), a = c && c.querySelector(":scope > button.on, :scope > button.active");
+// 탭 밑줄(02): 다시 그려도 선택 표시가 옛 탭 → 새 탭으로 미끄러짐. 표시는 선택된 버튼 안에 꽉 차게 들어가므로 글꼴 · 글자 크기(화면 배율)가 바뀌어도 버튼과 어긋나지 않음
+const SEG_SEL = [".br-tabs", ".vo-tabs .seg", ".br-tabs2 .tb"], SEG_ON = ":scope > button.on, :scope > button.active";
+function segCap(root) { const m = {}; SEG_SEL.forEach((sel) => { const c = root.querySelector(sel), a = c && c.querySelector(SEG_ON);
   if (a) { const cr = c.getBoundingClientRect(), r = a.getBoundingClientRect(); m[sel] = { x: r.left - cr.left, w: r.width }; } }); return m; }
 function segPlay(root, m) {
-  SEG_SEL.forEach((sel) => { const c = root.querySelector(sel), a = c && c.querySelector(":scope > button.on, :scope > button.active"); if (!a || c.querySelector(":scope > .seg-ind")) return;
-    const cs = getComputedStyle(a), ul = parseFloat(cs.borderBottomWidth) >= 2, cr = c.getBoundingClientRect(), r = a.getBoundingClientRect(), x = r.left - cr.left, w = r.width;
-    const ind = document.createElement("span"); ind.className = "seg-ind" + (ul ? " ul" : "");
-    Object.assign(ind.style, ul ? { bottom: "0px", height: "2px", background: cs.borderBottomColor } : { top: r.top - cr.top + "px", height: r.height + "px", background: cs.backgroundColor, boxShadow: cs.boxShadow, borderRadius: cs.borderRadius });
-    ind.style.width = w + "px"; ind.style.transform = `translateX(${x}px)`;
-    c.classList.add("seg-anim"); if (ul) c.classList.add("seg-ul"); c.insertBefore(ind, c.firstChild);
-    const o = m && m[sel]; if (o && Math.abs(o.x - x) > 1 && !RMQ.matches) ind.animate([{ transform: `translateX(${o.x}px)`, width: o.w + "px" }, { transform: `translateX(${x}px)`, width: w + "px" }], { duration: 260, easing: EASE }); });
+  SEG_SEL.forEach((sel) => { const c = root.querySelector(sel), a = c && c.querySelector(SEG_ON); if (!a || a.querySelector(":scope > .seg-ind")) return;
+    const cs = getComputedStyle(a), ul = parseFloat(cs.borderBottomWidth) >= 2, r = a.getBoundingClientRect(), x = r.left - c.getBoundingClientRect().left;
+    const ind = document.createElement("span"); ind.className = "seg-ind" + (ul ? " ul" : ""); ind.setAttribute("aria-hidden", "true");
+    Object.assign(ind.style, ul ? { background: cs.borderBottomColor } : { background: cs.backgroundColor, boxShadow: cs.boxShadow, borderRadius: cs.borderRadius });
+    c.classList.add("seg-anim"); if (ul) c.classList.add("seg-ul"); a.insertBefore(ind, a.firstChild);
+    const o = m && m[sel]; if (!o || !r.width || Math.abs(o.x - x) <= 1 || RMQ.matches) return;
+    const pc = (v) => (v / r.width) * 100 + "%";                                   // 버튼 너비 대비 비율이라 화면 배율과 무관
+    ind.animate([{ left: pc(o.x - x), width: pc(o.w) }, { left: "0%", width: "100%" }], { duration: 260, easing: EASE }); });
 }
 // 숫자 카운트(03): data-cnt 숫자가 바뀌면 옛 값 → 새 값으로 올라가거나 내려감
 const CNT_FMT = { hm: (v) => wlHM(v), pct: (v) => Math.round(v) + "%", n: (v) => voF(Math.round(v)) };
