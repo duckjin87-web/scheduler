@@ -1983,7 +1983,7 @@
   .pin-wl select{min-width:0;height:25px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;font-size:11.5px;padding:0 2px;text-overflow:ellipsis;cursor:pointer;}
   .pin-wl .r1 select{flex:2 1 0;} .pin-wl .r1 select[id$="-wl-fq"]{flex:0 0 54px;}
   .pin-wl .rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;} .pin-wl .rs select{width:100%;} .pin-wl .rs:empty,.pin-wl .wlx:empty{display:none;}
-  .pin-wl .s2{display:contents;} .pin-wl .s2 select{flex:0 1 74px;height:28px;} .pin-wl .s2 select[data-wls="mins"]{flex-basis:58px;}
+  .pin-wl .s2{display:contents;} .pin-wl .s2 select{flex:0 0 86px;height:28px;} .pin-wl .s2 select[data-wls="mins"]{flex-basis:54px;}
   .pin-wl .wlx-dv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:4px;}
   .pin-wl :is(.rs,.s2) select.on{border-color:var(--work);font-weight:700;} .pin-wl select:is(.ug,.bad){border-color:var(--urgent);color:var(--urgent);font-weight:700;}
   .pin-wl .r2 input{flex:1;min-width:0;height:28px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:6px;font-size:12px;padding:0 8px;outline:none;}
@@ -6163,7 +6163,7 @@ function wlPopSelHtml(st, part) {
   const sel = (k, l, O, v) => `<select data-wls="${k}" aria-label="${l}" class="${v ? "on" : ""} ${st.miss && miss.some((x) => x[2] === k) ? "bad" : ""}"><option value="">${l}${k === "topic" || k === "cause" ? " *" : ""}</option>${O.map((o) => { const [a, b] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(a)}" ${String(v) === String(a) ? "selected" : ""}>${esc(b)}</option>`; }).join("")}</select>`;
   const M = [10, 15, 20, 30, 45, 60, 90, 120]; if (st.mins && !M.includes(st.mins)) M.push(st.mins);
   const mins = sel("mins", "걸린 시간", M.map((m) => [m, m + "분"]), st.mins || "");
-  if (part === "in") return (ct || ug ? "" : mins) + (!ug && L.length ? sel("preset", "자주 적은 일", L.map((x) => [x.sys + "|" + x.t, x.n]), L.some((x) => x.sys + "|" + x.t === st.preset) ? st.preset : "") : "");
+  if (part === "in") return (ct || ug ? "" : mins.replace(">걸린 시간</option>", ">시간</option>")) + (!ug && L.length ? sel("preset", "자주 적은 일", L.map((x) => [x.sys + "|" + x.t, x.n]), L.some((x) => x.sys + "|" + x.t === st.preset) ? st.preset : "") : "");
   if (!ct && !ug) return "";
   return (ug ? sel("cause", "원인", WL_OPT.cause, st.cause) : "") + (ct ? sel("topic", "주제", WL_OPT.topic, st.topic) : "") + sel("req", "요청자", WL_OPT.req, st.req)
     + (ug ? sel("status", "처리", WL_OPT.status, st.status) + sel("recur", "재발", WL_OPT.recur, st.recur) : "") + mins;
