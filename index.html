@@ -287,9 +287,19 @@
   /* 캘린더 뷰만 flex 컬럼(주간 스크롤이 높이를 채움). 다른 뷰는 일반 블록 → 내용 높이대로 스크롤 */
   .app.cal-view .content{padding:0;display:flex;flex-direction:column;}
   .app.cal-view .week-scroll{border:none;border-radius:0;}
-  /* 스크롤바 전부 숨김 (스크롤 기능은 유지) */
+  /* 작은 칸의 스크롤바는 숨김 (스크롤 기능은 유지). 내용이 긴 화면은 아래에서 다시 보이게 함 */
   *{scrollbar-width:none;-ms-overflow-style:none;}
   *::-webkit-scrollbar{width:0;height:0;display:none;}
+  /* 긴 화면 오른쪽 스크롤 막대: 본문 · 주간 캘린더 · 타임테이블 · 기사 창. 넘칠 때만 나오고 끌어서 이동 (PC). 휴대폰은 기기 기본 막대 */
+  :is(.content,.week-scroll,.tt-scroll,.br-av .box){scrollbar-width:auto;-ms-overflow-style:auto;}
+  @media (hover:hover) and (pointer:fine){
+    :is(.content,.week-scroll,.tt-scroll,.br-av .box)::-webkit-scrollbar{display:block;width:14px;height:12px;}
+    :is(.content,.week-scroll,.tt-scroll,.br-av .box)::-webkit-scrollbar-track{background:color-mix(in srgb,var(--text) 5%,transparent);}
+    :is(.content,.week-scroll,.tt-scroll,.br-av .box)::-webkit-scrollbar-thumb{min-height:48px;background:color-mix(in srgb,var(--text) 30%,transparent);border:3px solid transparent;border-radius:8px;background-clip:padding-box;}
+    :is(.content,.week-scroll,.tt-scroll,.br-av .box)::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--text) 48%,transparent);}
+    :is(.content,.week-scroll,.tt-scroll,.br-av .box)::-webkit-scrollbar-thumb:active{background-color:var(--work);}
+    :is(.content,.week-scroll,.tt-scroll,.br-av .box)::-webkit-scrollbar-corner{background:transparent;}
+  }
   .gutter{flex:0 0 10px;cursor:col-resize;position:relative;display:none;touch-action:none;}
   .gutter::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--border);transform:translateX(-50%);}
   .gutter::after{content:"⋮";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--text-faint);font-size:14px;line-height:1;}
@@ -819,7 +829,7 @@
     .br-deep .ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .br-pb .two.fk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} }
   @container (min-width:880px){ .br-lay2{grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start;}
     .br-lay3{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;grid-template-areas:"props todo" "props side";column-gap:32px;row-gap:22px;align-items:start;} }
-  @container (min-width:1000px){ .br-pcs{grid-template-columns:repeat(2,minmax(0,1fr));} .br-pcs > .br-pc.open{grid-column:1/-1;} }
+  @container (min-width:1000px){ .br-pcs{grid-template-columns:repeat(2,minmax(0,1fr));} .br-pcs > :is(.br-pc.open,.br-pc:only-child){grid-column:1/-1;} }
   @media (max-width:760px){ .br-pb .two{grid-template-columns:minmax(0,1fr);} }
 
   /* 업무 일지 */
@@ -3044,7 +3054,7 @@
 /* =========================================================================
    스케줄러 — 반응형 단일 페이지 앱 (localStorage 저장)
    ========================================================================= */
-const APP_VERSION = "2026-12-31 · 데일리 v3: 오늘 한눈에 · 본문 바로 보기";
+const APP_VERSION = "2026-12-31 · 오른쪽 스크롤 막대 · 리포트 한 건 넓게";
 
 /* ---------- 유틸 ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
